@@ -19,10 +19,10 @@ complete or accepted.
   `requirements.txt` and verify clean installation from a fresh checkout.
 - [x] Initialize version control, define branch/commit conventions and exclude datasets,
   model artifacts, credentials and runtime data from source control.
-- [ ] Add structured application logging, configuration validation and environment
+- [x] Add structured application logging, configuration validation and environment
   overrides; fail closed when safety configuration is missing or invalid.
-- [ ] Implement global emergency stop, visible status, and audit entries for stop/start.
-- [ ] Document the isolated lab topology, owner, approved test network and recovery steps
+- [x] Implement global emergency stop, visible status, and audit entries for stop/start.
+- [x] Document the isolated lab topology, owner, approved test network and recovery steps
   before enabling any lab traffic or real control adapter.
 
 ## 1. Requirements, dataset inventory and labels

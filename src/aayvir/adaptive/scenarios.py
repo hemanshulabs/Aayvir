@@ -4,6 +4,8 @@ from uuid import uuid4
 
 from pydantic import BaseModel, Field
 
+from aayvir.core.safety import emergency_stop_manager
+
 
 class Scenario(BaseModel):
     scenario_id: str = Field(default_factory=lambda: f"SCN-{uuid4().hex[:12].upper()}")
@@ -13,8 +15,17 @@ class Scenario(BaseModel):
     simulated_features: dict[str, float | int]
 
 
-def validate_scenario(scenario: Scenario, allowed_targets: set[str], emergency_stop: bool) -> None:
-    if emergency_stop:
+def validate_scenario(
+    scenario: Scenario,
+    allowed_targets: set[str],
+    emergency_stop: bool | None = None,
+) -> None:
+    """Validate scenario bounds against allow-list and global emergency stop state."""
+    stop_active = emergency_stop if emergency_stop is not None else emergency_stop_manager.is_engaged()
+    if stop_active:
         raise RuntimeError("Scenario execution disabled by emergency stop")
+
     if scenario.target not in allowed_targets:
-        raise ValueError("Scenario target is outside the configured lab allow-list")
+        raise ValueError(
+            f"Scenario target '{scenario.target}' is outside the configured lab allow-list: {allowed_targets}"
+        )
