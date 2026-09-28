@@ -1,0 +1,42 @@
+app:
+  name: AAYVIR
+  environment: development
+  demo_mode: true
+  timezone: UTC
+storage:
+  database_url: sqlite:///./aayvir.db
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  model_registry: models/registry
+  logs: logs
+  reports: reports
+safety:
+  allowed_targets: [127.0.0.1, localhost]
+  max_scenario_duration_seconds: 30
+  max_scenarios_per_batch: 5
+  emergency_stop: false
+models:
+  random_seed: 42
+  test_size: 0.2
+  validation_size: 0.2
+  confidence_threshold: 0.6
+  families:
+    - reconnaissance_scanning
+    - brute_force
+    - dos
+    - ddos
+    - web_attacks
+    - botnet
+    - infiltration
+    - exploitation
+severity:
+  thresholds:
+    medium: 25
+    high: 50
+    critical: 75
+mtd:
+  enabled: true
+  rotate_on_severity: [high, critical]
+  alias_prefix: ext-

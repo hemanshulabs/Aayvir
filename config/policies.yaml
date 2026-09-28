@@ -1,0 +1,20 @@
+# Policy definitions for simulated decisions only; adapters are not connected yet.
+policies:
+  - id: PB-GENERAL-LOW
+    version: 1
+    families: ["*"]
+    severities: [low]
+    actions: [increase_monitoring]
+    status: active
+  - id: PB-GENERAL-MEDIUM
+    version: 1
+    families: ["*"]
+    severities: [medium]
+    actions: [rate_limit, increase_monitoring]
+    status: active
+  - id: PB-THREAT-HIGH
+    version: 1
+    families: ["*"]
+    severities: [high, critical]
+    actions: [restrict_access, isolate_simulated_target, increase_monitoring]
+    status: active

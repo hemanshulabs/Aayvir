@@ -1,0 +1,10 @@
+# Final label mapping is intentionally pending inspection of the actual dataset files.
+families:
+  reconnaissance_scanning: {display_name: Reconnaissance / Scanning, datasets: [CIC-IDS2017, UNSW-NB15]}
+  brute_force: {display_name: Brute Force, datasets: [CIC-IDS2017, CSE-CIC-IDS2018]}
+  dos: {display_name: DoS, datasets: [CIC-IDS2017, CSE-CIC-IDS2018]}
+  ddos: {display_name: DDoS, datasets: [CIC-DDoS2019, CSE-CIC-IDS2018]}
+  web_attacks: {display_name: Web Attacks, datasets: [CIC-IDS2017, CSE-CIC-IDS2018]}
+  botnet: {display_name: Botnet, datasets: [CTU-13, CIC-IDS2017]}
+  infiltration: {display_name: Infiltration, datasets: [CIC-IDS2017, CSE-CIC-IDS2018]}
+  exploitation: {display_name: Exploitation, datasets: [UNSW-NB15]}

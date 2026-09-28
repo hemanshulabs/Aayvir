@@ -1,0 +1,81 @@
+# ==============================================================================
+# AAYVIR Source Control Exclusions
+# ==============================================================================
+
+# Virtual Environment
+.venv/
+env/
+venv/
+ENV/
+
+# Python & Build Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+*.wheel
+*.egg
+
+# Secrets, Environment & Credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.cert
+*.crt
+*.pfx
+
+# Datasets (Strictly excluded - do not commit raw or processed datasets)
+data/raw/**
+data/interim/**
+data/processed/**
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+*.pcap
+*.pcapng
+*.parquet
+*.feather
+
+# Model Artifacts (Strictly excluded - preserve only directory structures)
+models/registry/**
+!models/registry/.gitkeep
+*.joblib
+*.pkl
+*.pickle
+*.onnx
+*.pt
+*.pth
+*.h5
+*.bin
+
+# Runtime Data, Logs, SQLite Databases & Output Artifacts
+logs/**
+!logs/.gitkeep
+artifacts/**
+!artifacts/.gitkeep
+reports/**
+!reports/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
