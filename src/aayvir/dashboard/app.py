@@ -6,9 +6,8 @@ from pathlib import Path
 import subprocess
 import sys
 from time import monotonic, sleep
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 
+import httpx
 import pandas as pd
 import streamlit as st
 
@@ -18,83 +17,130 @@ if _SRC_DIR not in sys.path:
 
 from aayvir.core.config import load_settings
 
+DEFAULT_LOCAL_API_URL = "http://127.0.0.1:8000"
+DEFAULT_CLOUD_API_URL = "https://aayvir.onrender.com"
+
+
+def _normalize_api_url(raw_url: str) -> str:
+    cleaned = raw_url.strip().strip('"').strip("'").rstrip("/")
+    if not cleaned:
+        return ""
+    if "://" not in cleaned:
+        scheme = "http" if cleaned.startswith(("127.0.0.1", "localhost")) else "https"
+        cleaned = f"{scheme}://{cleaned}"
+    return cleaned
+
 
 def _resolve_api_base_url() -> str:
-    env_url = os.environ.get("AAYVIR_API_URL", "").strip()
+    override = _normalize_api_url(str(st.session_state.get("aayvir_api_url_override", "")))
+    if override:
+        return override
+    env_url = _normalize_api_url(os.environ.get("AAYVIR_API_URL", ""))
     if env_url:
-        return env_url.rstrip("/")
+        return env_url
     try:
-        secret_url = str(st.secrets.get("AAYVIR_API_URL", "")).strip()
-        if secret_url:
-            return secret_url.rstrip("/")
+        for key in ("AAYVIR_API_URL", "aayvir_api_url"):
+            secret_url = _normalize_api_url(str(st.secrets.get(key, "")))
+            if secret_url:
+                return secret_url
     except Exception:
         pass
-    return "http://127.0.0.1:8000"
-
-
-API_BASE_URL = _resolve_api_base_url()
+    return DEFAULT_LOCAL_API_URL
 
 
 @st.cache_resource(show_spinner=False)
-def _ensure_local_api(base_url: str) -> bool:
-    """Start the local FastAPI backend automatically when running standalone (e.g. Streamlit Cloud)."""
-    if base_url != "http://127.0.0.1:8000":
-        return False
+def _local_api_state() -> dict[str, object]:
+    return {"proc": None, "error": ""}
+
+
+def _ensure_local_api(base_url: str) -> tuple[bool, str]:
+    """Start the local FastAPI backend automatically when targeting 127.0.0.1:8000."""
+    if base_url != DEFAULT_LOCAL_API_URL:
+        return False, ""
     try:
-        with urlopen(f"{base_url}/health", timeout=1):
-            return True
-    except (URLError, TimeoutError):
+        response = httpx.get(f"{base_url}/health", timeout=2.0)
+        if response.is_success:
+            return True, ""
+    except httpx.HTTPError:
         pass
 
-    repo_root = str(Path(__file__).resolve().parents[3])
-    env = os.environ.copy()
-    env["PYTHONPATH"] = _SRC_DIR
-    subprocess.Popen(
-        [
-            sys.executable,
-            "-m",
-            "uvicorn",
-            "aayvir.api.main:app",
-            "--host",
-            "127.0.0.1",
-            "--port",
-            "8000",
-            "--log-level",
-            "warning",
-        ],
-        cwd=repo_root,
-        env=env,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    deadline = monotonic() + 12.0
+    state = _local_api_state()
+    proc = state.get("proc")
+    if proc is None or proc.poll() is not None:
+        repo_root = str(Path(__file__).resolve().parents[3])
+        env = os.environ.copy()
+        env["PYTHONPATH"] = _SRC_DIR
+        proc = subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "aayvir.api.main:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                "8000",
+                "--log-level",
+                "warning",
+            ],
+            cwd=repo_root,
+            env=env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        state["proc"] = proc
+        state["error"] = ""
+
+    deadline = monotonic() + 25.0
     while monotonic() < deadline:
+        if proc.poll() is not None:
+            err_text = ""
+            if proc.stderr is not None:
+                err_text = (proc.stderr.read() or "").strip()
+            state["error"] = err_text[-800:] if err_text else f"uvicorn exited with code {proc.returncode}"
+            return False, str(state["error"])
         try:
-            with urlopen(f"{base_url}/health", timeout=1):
-                return True
-        except (URLError, TimeoutError):
-            sleep(0.25)
-    return False
+            response = httpx.get(f"{base_url}/health", timeout=1.5)
+            if response.is_success:
+                return True, ""
+        except httpx.HTTPError:
+            sleep(0.3)
+    return False, str(state.get("error", ""))
 
 
-def api_request(path: str, *, method: str = "GET", payload: dict | None = None, timeout: int = 15):
-    request = Request(
-        f"{API_BASE_URL}{path}",
-        data=json.dumps(payload).encode("utf-8") if payload is not None else None,
-        headers={"Content-Type": "application/json"},
-        method=method,
-    )
+def api_request(
+    path: str,
+    *,
+    method: str = "GET",
+    payload: dict | None = None,
+    timeout: float = 60.0,
+    ignore_statuses: tuple[int, ...] = (),
+):
     try:
-        with urlopen(request, timeout=timeout) as response:
-            return json.load(response)
-    except HTTPError as exc:
+        response = httpx.request(
+            method,
+            f"{API_BASE_URL}{path}",
+            json=payload,
+            headers={"User-Agent": "AAYVIR-Dashboard/1.0"},
+            timeout=timeout,
+            follow_redirects=True,
+        )
+        response.raise_for_status()
+        return response.json()
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code in ignore_statuses:
+            return None
         try:
-            detail = json.load(exc).get("detail", exc.reason)
+            detail = exc.response.json().get("detail", exc.response.reason_phrase)
         except ValueError:
-            detail = exc.reason
-        st.error(f"Aayvir API returned HTTP {exc.code}: {detail}")
-    except (URLError, TimeoutError):
-        st.error(f"Could not reach the Aayvir API at {API_BASE_URL}. Check that it is running.")
+            detail = exc.response.reason_phrase or str(exc.response.status_code)
+        st.error(f"Aayvir API returned HTTP {exc.response.status_code}: {detail}")
+    except (httpx.HTTPError, OSError) as exc:
+        st.error(
+            f"Could not reach the Aayvir API at {API_BASE_URL} "
+            f"({type(exc).__name__}: {exc}). Check that it is running."
+        )
     return None
 
 
@@ -160,9 +206,14 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-_ensure_local_api(API_BASE_URL)
+API_BASE_URL = _resolve_api_base_url()
+_, _local_api_error = _ensure_local_api(API_BASE_URL)
 settings = load_settings()
-status = api_request("/api/safety/status")
+if API_BASE_URL != DEFAULT_LOCAL_API_URL:
+    with st.spinner(f"Connecting to Aayvir API at {API_BASE_URL} (waking server if idle)..."):
+        status = api_request("/api/safety/status")
+else:
+    status = api_request("/api/safety/status")
 model_status = api_request("/api/models/status") if status is not None else None
 loaded_models = (
     {family: model_status["active_versions"][family] for family in model_status["loaded_families"]}
@@ -189,7 +240,23 @@ outcome_labels = {
 }
 
 if status is None:
-    st.warning("Aayvir is offline. Start the local API and refresh this page.")
+    st.warning(f"Aayvir API is offline or unreachable at `{API_BASE_URL}`.")
+    if _local_api_error:
+        st.code(_local_api_error, language="text")
+    with st.container(border=True):
+        st.markdown("#### Connect to your Aayvir API")
+        suggested_url = DEFAULT_CLOUD_API_URL if API_BASE_URL == DEFAULT_LOCAL_API_URL else API_BASE_URL
+        manual_url = st.text_input("Aayvir API URL", value=suggested_url, key="manual_api_url_input")
+        c_conn1, c_conn2 = st.columns([1, 2])
+        with c_conn1:
+            if st.button("Connect / Wake API", type="primary", use_container_width=True):
+                st.session_state["aayvir_api_url_override"] = manual_url
+                st.rerun()
+        with c_conn2:
+            st.caption(
+                "On Streamlit Cloud, add `AAYVIR_API_URL = \"https://aayvir.onrender.com\"` "
+                "under App Settings → Secrets to connect automatically on every load."
+            )
 else:
     if is_stopped:
         st.warning(f"Simulations paused. {status['last_reason']}")
@@ -448,7 +515,7 @@ with reports_tab:
 
     with st.expander("Model results"):
         st.caption("See which models are loaded and open their saved evaluation scores.")
-        benchmark = api_request("/api/models/benchmark") if status is not None else None
+        benchmark = api_request("/api/models/benchmark", ignore_statuses=(503,)) if status is not None else None
         if benchmark:
             rows = [
                 {
@@ -472,6 +539,8 @@ with reports_tab:
             st.dataframe(pd.DataFrame(rows), use_container_width=True)
         elif benchmark == []:
             st.info("The training report contains no benchmark results.")
+        elif status is not None:
+            st.info("Saved evaluation report is not present on this API server yet.")
 
     with st.expander("Lab checks"):
         st.caption("Check simulated controls and the configured safety limits.")
@@ -547,6 +616,7 @@ with reports_tab:
                 st.success(f"Pruned {deleted} records using the previewed cutoff.")
 
     with st.expander("System status"):
+        st.write(f"**API endpoint:** `{API_BASE_URL}`")
         if status is not None:
             st.write(f"**Safety:** {status['status_label'].title()}")
             st.write(f"**Allowed targets:** {', '.join(settings.safety.allowed_targets)}")
