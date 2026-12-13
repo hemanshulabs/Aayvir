@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aayvir-api
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -e .
+    startCommand: uvicorn aayvir.api.main:app --app-dir src --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: PYTHONPATH
+        value: src
+      - key: AAYVIR_APP_DEMO_MODE
+        value: "true"
+      - key: AAYVIR_SAFETY_ALLOWED_TARGETS
+        value: "127.0.0.1,localhost"
