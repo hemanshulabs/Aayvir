@@ -1,18 +1,85 @@
 """Evaluator and client-facing testing dashboard with interactive simulation controls."""
 
 import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from time import monotonic, sleep
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 import pandas as pd
 import streamlit as st
 
+_SRC_DIR = str(Path(__file__).resolve().parents[2])
+if _SRC_DIR not in sys.path:
+    sys.path.insert(0, _SRC_DIR)
+
 from aayvir.core.config import load_settings
+
+
+def _resolve_api_base_url() -> str:
+    env_url = os.environ.get("AAYVIR_API_URL", "").strip()
+    if env_url:
+        return env_url.rstrip("/")
+    try:
+        secret_url = str(st.secrets.get("AAYVIR_API_URL", "")).strip()
+        if secret_url:
+            return secret_url.rstrip("/")
+    except Exception:
+        pass
+    return "http://127.0.0.1:8000"
+
+
+API_BASE_URL = _resolve_api_base_url()
+
+
+@st.cache_resource(show_spinner=False)
+def _ensure_local_api(base_url: str) -> bool:
+    """Start the local FastAPI backend automatically when running standalone (e.g. Streamlit Cloud)."""
+    if base_url != "http://127.0.0.1:8000":
+        return False
+    try:
+        with urlopen(f"{base_url}/health", timeout=1):
+            return True
+    except (URLError, TimeoutError):
+        pass
+
+    repo_root = str(Path(__file__).resolve().parents[3])
+    env = os.environ.copy()
+    env["PYTHONPATH"] = _SRC_DIR
+    subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "aayvir.api.main:app",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            "8000",
+            "--log-level",
+            "warning",
+        ],
+        cwd=repo_root,
+        env=env,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    deadline = monotonic() + 12.0
+    while monotonic() < deadline:
+        try:
+            with urlopen(f"{base_url}/health", timeout=1):
+                return True
+        except (URLError, TimeoutError):
+            sleep(0.25)
+    return False
 
 
 def api_request(path: str, *, method: str = "GET", payload: dict | None = None, timeout: int = 15):
     request = Request(
-        f"http://127.0.0.1:8000{path}",
+        f"{API_BASE_URL}{path}",
         data=json.dumps(payload).encode("utf-8") if payload is not None else None,
         headers={"Content-Type": "application/json"},
         method=method,
@@ -27,7 +94,7 @@ def api_request(path: str, *, method: str = "GET", payload: dict | None = None, 
             detail = exc.reason
         st.error(f"Aayvir API returned HTTP {exc.code}: {detail}")
     except (URLError, TimeoutError):
-        st.error("Could not reach the Aayvir API at http://127.0.0.1:8000. Check that it is running.")
+        st.error(f"Could not reach the Aayvir API at {API_BASE_URL}. Check that it is running.")
     return None
 
 
@@ -93,6 +160,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+_ensure_local_api(API_BASE_URL)
 settings = load_settings()
 status = api_request("/api/safety/status")
 model_status = api_request("/api/models/status") if status is not None else None
