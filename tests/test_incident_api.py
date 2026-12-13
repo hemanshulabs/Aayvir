@@ -391,3 +391,54 @@ def test_retention_api_preview_and_prune():
         assert prune.json()["deleted_counts"]["incidents"] >= 1
     finally:
         app.dependency_overrides.clear()
+
+
+def test_multiple_bypass_cases_for_same_family_allocate_next_policy_version():
+    incidents, lifecycle = _repositories()
+    app.dependency_overrides[get_model_router] = lambda: BenignAwareFakeRouter()
+    app.dependency_overrides[get_incident_repository] = lambda: incidents
+    app.dependency_overrides[get_lifecycle_repository] = lambda: lifecycle
+    app.dependency_overrides[get_alias_mapper] = lambda: AliasMapper("private-test-core")
+    if emergency_stop_manager.is_engaged():
+        emergency_stop_manager.disengage("test setup")
+    client = TestClient(app)
+    try:
+        r1 = client.post(
+            "/api/scenarios/run",
+            json={"family": "ddos", "base_features": FEATURES, "asset_criticality": 100, "force_simulated_bypass": True, "seed": 1},
+        )
+        c1 = r1.json()["learning"]["case"]["case_id"]
+        assert client.post(f"/api/learning-cases/{c1}/validate-automated").status_code == 200
+        a1 = client.post(
+            f"/api/learning-cases/{c1}/activate",
+            json={"operator": "test_op", "confirmation": "ACTIVATE_SIMULATED_POLICY"},
+        )
+        assert a1.status_code == 200
+        assert a1.json()["version"] == 2
+
+        # Activating the same case twice must still fail cleanly with 409
+        dup = client.post(
+            f"/api/learning-cases/{c1}/activate",
+            json={"operator": "test_op", "confirmation": "ACTIVATE_SIMULATED_POLICY"},
+        )
+        assert dup.status_code == 409
+
+        # A second bypass case for the same family increments to version 3 instead of colliding with 409
+        r2 = client.post(
+            "/api/scenarios/run",
+            json={"family": "ddos", "base_features": FEATURES, "asset_criticality": 100, "force_simulated_bypass": True, "seed": 2},
+        )
+        c2 = r2.json()["learning"]["case"]["case_id"]
+        assert client.post(f"/api/learning-cases/{c2}/validate-automated").status_code == 200
+        a2 = client.post(
+            f"/api/learning-cases/{c2}/activate",
+            json={"operator": "test_op", "confirmation": "ACTIVATE_SIMULATED_POLICY"},
+        )
+        assert a2.status_code == 200
+        assert a2.json()["version"] == 3
+
+        cases = {item["case"]["case_id"]: item for item in client.get("/api/learning-cases").json()}
+        assert cases[c1]["candidate"]["status"] == "superseded"
+        assert cases[c2]["candidate"]["status"] == "active"
+    finally:
+        app.dependency_overrides.clear()

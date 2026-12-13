@@ -485,9 +485,17 @@ class LifecycleRepository:
             if validation.get("status") != "passed":
                 raise ValueError("Only a passed candidate can be activated")
             candidate = json.loads(case.candidate_json)
-            record_id = f"{candidate['proposed_policy_id']}:{candidate['proposed_version']}"
-            if session.get(PolicyVersionRecord, record_id):
-                raise ValueError("This candidate policy version is already registered")
+            if candidate.get("status") == "active":
+                raise ValueError("This candidate policy is already active for this learning case")
+            existing_versions = session.scalars(
+                select(PolicyVersionRecord.version).where(
+                    PolicyVersionRecord.policy_id == candidate["proposed_policy_id"]
+                )
+            ).all()
+            target_version = int(candidate["proposed_version"])
+            if existing_versions:
+                target_version = max(target_version, max(existing_versions) + 1)
+            record_id = f"{candidate['proposed_policy_id']}:{target_version}"
             active = session.scalars(
                 select(PolicyVersionRecord).where(
                     PolicyVersionRecord.family == candidate["family"],
@@ -499,9 +507,16 @@ class LifecycleRepository:
                 payload["status"] = "superseded"
                 previous.status = "superseded"
                 previous.policy_json = json.dumps(payload, sort_keys=True)
+                prev_case_id = payload.get("source_case_id")
+                if prev_case_id:
+                    prev_case = session.get(LearningCaseRecord, prev_case_id)
+                    if prev_case is not None:
+                        prev_cand = json.loads(prev_case.candidate_json)
+                        prev_cand["status"] = "superseded"
+                        prev_case.candidate_json = json.dumps(prev_cand, sort_keys=True)
             policy = {
                 "id": candidate["proposed_policy_id"],
-                "version": candidate["proposed_version"],
+                "version": target_version,
                 "families": [candidate["family"]],
                 "severities": candidate["severities"],
                 "actions": candidate["actions"],
@@ -510,6 +525,9 @@ class LifecycleRepository:
                 "operator": operator,
                 "created_at": datetime.now(timezone.utc).isoformat(),
             }
+            candidate["proposed_version"] = target_version
+            candidate["status"] = "active"
+            case.candidate_json = json.dumps(candidate, sort_keys=True)
             record = PolicyVersionRecord(
                 record_id=record_id,
                 policy_id=policy["id"],
@@ -572,6 +590,13 @@ class LifecycleRepository:
             )
             record.status = "rolled_back"
             record.policy_json = json.dumps(policy, sort_keys=True)
+            source_case_id = policy.get("source_case_id")
+            if source_case_id:
+                source_case = session.get(LearningCaseRecord, source_case_id)
+                if source_case is not None:
+                    cand = json.loads(source_case.candidate_json)
+                    cand["status"] = "rolled_back"
+                    source_case.candidate_json = json.dumps(cand, sort_keys=True)
             session.commit()
             return policy
 
