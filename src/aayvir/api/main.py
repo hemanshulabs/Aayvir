@@ -1,5 +1,6 @@
 """FastAPI entry point for safety controls and simulated threat analysis."""
 
+from contextlib import asynccontextmanager
 import json
 from pathlib import Path
 import subprocess
@@ -28,6 +29,7 @@ from aayvir.core.safety import EmergencyStopAuditEntry, emergency_stop_manager
 from aayvir.dashboard.portal import get_portal_html
 from aayvir.defense.policies import load_policies
 from aayvir.lab.adapters import HostOnlyLabController
+from aayvir.ml.bundle import maybe_auto_fetch_model_bundle
 from aayvir.ml.inference import FamilyModelRouter, load_active_versions
 from aayvir.reporting.exports import (
     adaptive_bundle_to_json,
@@ -39,6 +41,12 @@ from aayvir.storage.database import make_engine
 from aayvir.storage.incidents import IncidentRepository, schema_status
 from aayvir.storage.lifecycle import LifecycleRepository
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    maybe_auto_fetch_model_bundle()
+    yield
+
+
 app = FastAPI(
     title="AAYVIR",
     version="0.1.0",
@@ -46,6 +54,7 @@ app = FastAPI(
         "Adaptive AI-Based Vulnerability and Intrusion Response "
         "(Simulation-First Prototype)"
     ),
+    lifespan=lifespan,
 )
 
 

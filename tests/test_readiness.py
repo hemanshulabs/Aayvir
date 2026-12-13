@@ -39,3 +39,36 @@ def test_failed_acceptance_run_does_not_return_old_pass_results(tmp_path, monkey
         response = client.post("/api/acceptance/run")
         assert response.status_code == 503
         assert "Simulated test runner failure" in response.json()["detail"]
+
+
+def test_ensure_model_bundle_hydrates_missing_artifacts(tmp_path, monkeypatch):
+    import io
+    import tarfile
+    import httpx
+    from aayvir.ml import bundle
+
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "active_models.yaml").write_text(
+        "version: 1\nmodels:\n  ddos:\n    version: dev-test.1\n    status: active_development\n",
+        encoding="utf-8",
+    )
+    assert bundle.model_artifacts_ready(tmp_path) is False
+
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w:gz") as tf:
+        for rel, content in [
+            ("models/registry/ddos/dev-test.1/metadata.json", b"{}"),
+            ("models/registry/ddos/dev-test.1/pipeline.joblib", b"stub-model"),
+            ("reports/development_models.json", b"{}"),
+        ]:
+            info = tarfile.TarInfo(rel)
+            info.size = len(content)
+            tf.addfile(info, io.BytesIO(content))
+    archive_bytes = buf.getvalue()
+
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, content=archive_bytes))
+    orig_client = httpx.Client
+    monkeypatch.setattr(bundle.httpx, "Client", lambda **kwargs: orig_client(transport=transport, **kwargs))
+
+    assert bundle.ensure_model_bundle("https://example.invalid/models.tar.gz", base_dir=tmp_path) is True
+    assert bundle.model_artifacts_ready(tmp_path) is True
