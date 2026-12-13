@@ -2,6 +2,19 @@
 
 This document defines the official isolated virtual lab architecture, network isolation boundary, designated lab ownership, and recovery procedures required before enabling any synthetic lab traffic or real control adapter.
 
+## Verified simulation environment
+
+On 2026-12-13 the acceptance suite passed in an isolated Linux network namespace
+inside Ubuntu 24.04 on WSL2. The namespace exposed only `lo`, had no default
+routes in either address family, and successfully bound a loopback socket.
+The [isolation evidence](../reports/isolated-simulation.json) and
+[acceptance results](../reports/isolated-simulation-acceptance.json) describe
+the run. To repeat it, run `scripts/verify_isolated_simulation.py` from the
+project root inside a Linux network namespace with loopback up, the project
+dependencies installed, and the development DDoS artifact available.
+
+The topology below is the planned multi-node design.
+
 ---
 
 ## 1. Lab Architecture & Topology

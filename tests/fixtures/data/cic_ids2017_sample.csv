@@ -1,0 +1,4 @@
+Flow Duration,Total Fwd Packets,Total Backward Packets,Total Length of Fwd Packets,Total Length of Bwd Packets,Flow Packets/s,Flow Bytes/s,Label
+2000000,10,4,1000,400,7,700,DDoS
+1000000,2,2,120,100,4,220,BENIGN
+

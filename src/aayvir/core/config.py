@@ -25,6 +25,14 @@ class AppConfig(BaseModel):
 class StorageConfig(BaseModel):
     database_url: str = "sqlite:///./aayvir.db"
 
+    @field_validator("database_url")
+    @classmethod
+    def validate_database_url(cls, value: str) -> str:
+        value = value.strip()
+        if not value.startswith(("sqlite://", "postgresql://", "postgresql+psycopg://")):
+            raise ValueError("database_url must use sqlite or postgresql")
+        return value
+
 
 class PathsConfig(BaseModel):
     raw_data: str = "data/raw"
@@ -33,6 +41,16 @@ class PathsConfig(BaseModel):
     model_registry: str = "models/registry"
     logs: str = "logs"
     reports: str = "reports"
+
+    @field_validator(
+        "raw_data", "interim_data", "processed_data", "model_registry", "logs", "reports"
+    )
+    @classmethod
+    def validate_nonempty_path(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Configured paths cannot be empty")
+        return value
 
 
 class SafetyConfig(BaseModel):
@@ -45,10 +63,14 @@ class SafetyConfig(BaseModel):
     @classmethod
     def validate_allowed_targets(cls, targets: Sequence[str]) -> list[str]:
         if not targets:
-            raise SafetyConfigurationError("allowed_targets must contain at least one approved target.")
+            raise SafetyConfigurationError(
+                "allowed_targets must contain at least one approved target."
+            )
         clean_targets = [str(t).strip().lower() for t in targets if str(t).strip()]
         if not clean_targets:
-            raise SafetyConfigurationError("allowed_targets cannot consist solely of empty strings.")
+            raise SafetyConfigurationError(
+                "allowed_targets cannot consist solely of empty strings."
+            )
         return clean_targets
 
     @field_validator("max_scenario_duration_seconds")
@@ -88,17 +110,58 @@ class ModelConfig(BaseModel):
         ]
     )
 
+    @field_validator("families")
+    @classmethod
+    def validate_families(cls, families: list[str]) -> list[str]:
+        if not families or len(families) != len(set(families)):
+            raise ValueError("models.families must be non-empty and unique")
+        return families
+
 
 class SeverityConfig(BaseModel):
+    version: str = "1.0.0"
     thresholds: dict[str, int] = Field(
         default_factory=lambda: {"medium": 25, "high": 50, "critical": 75}
     )
 
+    @field_validator("thresholds")
+    @classmethod
+    def validate_thresholds(cls, thresholds: dict[str, int]) -> dict[str, int]:
+        if set(thresholds) != {"medium", "high", "critical"}:
+            raise ValueError("severity thresholds must define medium, high and critical")
+        medium, high, critical = (
+            thresholds["medium"],
+            thresholds["high"],
+            thresholds["critical"],
+        )
+        if not 0 <= medium < high < critical <= 100:
+            raise ValueError(
+                "severity thresholds must satisfy 0 <= medium < high < critical <= 100"
+            )
+        return thresholds
+
 
 class MTDConfig(BaseModel):
+    version: str = "1.0.0"
     enabled: bool = True
     rotate_on_severity: list[str] = Field(default_factory=lambda: ["high", "critical"])
     alias_prefix: str = "ext-"
+
+    @field_validator("rotate_on_severity")
+    @classmethod
+    def validate_rotation_severities(cls, values: list[str]) -> list[str]:
+        allowed = {"low", "medium", "high", "critical"}
+        if not values or len(values) != len(set(values)) or not set(values) <= allowed:
+            raise ValueError("mtd.rotate_on_severity must contain unique valid severity values")
+        return values
+
+    @field_validator("alias_prefix")
+    @classmethod
+    def validate_alias_prefix(cls, value: str) -> str:
+        value = value.strip()
+        if not value or len(value) > 16 or not value.replace("-", "").isalnum():
+            raise ValueError("mtd.alias_prefix must be 1-16 alphanumeric/hyphen characters")
+        return value
 
 
 class Settings(BaseModel):
@@ -118,7 +181,8 @@ class Settings(BaseModel):
             for target in self.safety.allowed_targets:
                 if target not in loopback_set:
                     raise SafetyConfigurationError(
-                        f"Demo mode is active: target '{target}' is not an approved loopback address. "
+                        f"Demo mode is active: target '{target}' is not an approved "
+                        "loopback address. "
                         "Failing closed to prevent external network transmission."
                     )
         return self
@@ -136,7 +200,11 @@ def _apply_env_overrides(raw_config: dict[str, Any]) -> dict[str, Any]:
     if "AAYVIR_SAFETY_EMERGENCY_STOP" in env_vars:
         val = env_vars["AAYVIR_SAFETY_EMERGENCY_STOP"]
         if val is not None:
-            raw_config.setdefault("safety", {})["emergency_stop"] = val.lower() in ("true", "1", "yes")
+            raw_config.setdefault("safety", {})["emergency_stop"] = val.lower() in (
+                "true",
+                "1",
+                "yes",
+            )
 
     if "AAYVIR_SAFETY_ALLOWED_TARGETS" in env_vars:
         val = env_vars["AAYVIR_SAFETY_ALLOWED_TARGETS"]
@@ -178,7 +246,9 @@ def load_settings(path: str | Path = "config/settings.yaml") -> Settings:
     """
     config_path = Path(path)
     if not config_path.exists():
-        raise SafetyConfigurationError(f"Configuration file not found: {config_path}. Failing closed.")
+        raise SafetyConfigurationError(
+            f"Configuration file not found: {config_path}. Failing closed."
+        )
 
     with config_path.open(encoding="utf-8") as stream:
         raw_config = yaml.safe_load(stream) or {}
@@ -186,7 +256,8 @@ def load_settings(path: str | Path = "config/settings.yaml") -> Settings:
     # Strict check: safety section is mandatory
     if "safety" not in raw_config or not raw_config["safety"]:
         raise SafetyConfigurationError(
-            "CRITICAL: Mandatory 'safety' configuration block is missing or empty. System fails closed."
+            "CRITICAL: Mandatory 'safety' configuration block is missing or empty. "
+            "System fails closed."
         )
 
     # Apply overrides

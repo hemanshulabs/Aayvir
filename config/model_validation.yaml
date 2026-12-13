@@ -1,0 +1,7 @@
+version: 1
+require_external_evaluation: true
+minimum_internal_precision: 0.70
+minimum_internal_f1: 0.70
+minimum_external_precision: 0.70
+minimum_external_f1: 0.70
+

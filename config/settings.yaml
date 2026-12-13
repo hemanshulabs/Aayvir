@@ -32,11 +32,13 @@ models:
     - infiltration
     - exploitation
 severity:
+  version: 1.0.0
   thresholds:
     medium: 25
     high: 50
     critical: 75
 mtd:
+  version: 1.0.0
   enabled: true
   rotate_on_severity: [high, critical]
   alias_prefix: ext-

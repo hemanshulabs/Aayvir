@@ -33,6 +33,7 @@ dist/
 data/raw/**
 data/interim/**
 data/processed/**
+data/*_TrafficForML_CICFlowMeter.csv
 !data/raw/.gitkeep
 !data/interim/.gitkeep
 !data/processed/.gitkeep
@@ -79,3 +80,7 @@ Desktop.ini
 .idea/
 *.swp
 *~
+
+# Local workspace / graph cache artifacts
+graphify-out/
+dest-dir/

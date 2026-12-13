@@ -1,0 +1,93 @@
+# Isolated virtual lab topology matching docs/LAB_TOPOLOGY.md.
+# All lab nodes attach to an internal-only Docker bridge (no external egress).
+# Host access to the UI/API is bound strictly to 127.0.0.1.
+
+services:
+  core-runner:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    container_name: aayvir-core-runner
+    command: uvicorn aayvir.api.main:app --host 0.0.0.0 --port 8000
+    environment:
+      AAYVIR_APP_DEMO_MODE: "false"
+      AAYVIR_SAFETY_ALLOWED_TARGETS: "127.0.0.1,localhost,192.168.100.20,192.168.100.30,192.168.100.130"
+      AAYVIR_SAFETY_MAX_DURATION: "30"
+      AAYVIR_SAFETY_EMERGENCY_STOP: "false"
+      AAYVIR_STORAGE_DATABASE_URL: "sqlite:////app/data_runtime/aayvir.db"
+    volumes:
+      - ../models:/app/models:ro
+      - ../reports:/app/reports
+      - lab_runtime_data:/app/data_runtime
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      aayvir-isolated-net:
+        ipv4_address: 192.168.100.10
+
+  inspection-node:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    container_name: aayvir-inspection-node
+    command: python lab/target_service.py --host 0.0.0.0 --port 8080
+    environment:
+      AAYVIR_LAB_ROLE: "inline-inspection-node"
+    volumes:
+      - ./target_service.py:/app/lab/target_service.py:ro
+    networks:
+      aayvir-isolated-net:
+        ipv4_address: 192.168.100.20
+
+  target-service:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    container_name: aayvir-target-service
+    command: python lab/target_service.py --host 0.0.0.0 --port 8080
+    environment:
+      AAYVIR_LAB_ROLE: "protected-target-service"
+    volumes:
+      - ./target_service.py:/app/lab/target_service.py:ro
+    networks:
+      aayvir-isolated-net:
+        ipv4_address: 192.168.100.30
+
+  mtd-decoy:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    container_name: aayvir-mtd-decoy
+    command: python lab/target_service.py --host 0.0.0.0 --port 8080
+    environment:
+      AAYVIR_LAB_ROLE: "mtd-decoy-zone"
+    volumes:
+      - ./target_service.py:/app/lab/target_service.py:ro
+    networks:
+      aayvir-isolated-net:
+        ipv4_address: 192.168.100.130
+
+  dashboard:
+    build:
+      context: ..
+      dockerfile: lab/Dockerfile
+    container_name: aayvir-dashboard
+    command: streamlit run src/aayvir/dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    depends_on:
+      - core-runner
+    ports:
+      - "127.0.0.1:8501:8501"
+    networks:
+      aayvir-isolated-net:
+        ipv4_address: 192.168.100.11
+
+volumes:
+  lab_runtime_data:
+
+networks:
+  aayvir-isolated-net:
+    driver: bridge
+    internal: true
+    ipam:
+      config:
+        - subnet: 192.168.100.0/24

@@ -1,0 +1,33 @@
+version: 1
+contract_version: 1.0.0
+generated_from: config/development_models.yaml
+generated_at: '2026-12-13T12:47:29.115436+00:00'
+models:
+  ddos:
+    version: dev-20261213.2
+    status: active_development
+    internal_precision: 0.9997485471613768
+    internal_f1: 0.9998742577715682
+    external_f1: 0.8594593513015988
+    external_precision: 0.8751742067987515
+  reconnaissance_scanning:
+    version: dev-20261213.2
+    status: active_development
+    internal_precision: 0.937847866419295
+    internal_f1: 0.9400278940027894
+    external_f1: 0.8712047012732616
+    external_precision: 0.814187643020595
+  dos:
+    version: dev-20261213.2
+    status: active_development
+    internal_precision: 0.8812351543942993
+    internal_f1: 0.7649484536082474
+    external_f1: 0.7246262785208497
+    external_precision: 0.7362110311750599
+  exploitation:
+    version: dev-20261213.2
+    status: active_development
+    internal_precision: 0.927486003732338
+    internal_f1: 0.9287239722370528
+    external_f1: 0.8507139214686384
+    external_precision: 0.7833998591218596

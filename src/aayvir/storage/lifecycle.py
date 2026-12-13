@@ -1,0 +1,682 @@
+"""Persistence for simulated scenarios, learning cases, validation, and MTD audits."""
+
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from sqlalchemy import DateTime, Integer, String, Text, select
+from sqlalchemy.engine import Engine
+from sqlalchemy.orm import Mapped, Session, mapped_column
+
+from aayvir.adaptive.learning import BypassCase, CandidatePolicy
+from aayvir.adaptive.mtd import MTDRotationAudit
+from aayvir.adaptive.scenarios import Scenario
+from aayvir.adaptive.validation import ValidationEvidence
+from aayvir.core.domain import IncidentResult
+from aayvir.storage.incidents import Base, initialize_schema
+
+
+def _json(model) -> str:
+    return json.dumps(model.model_dump(mode="json"), sort_keys=True)
+
+
+class ScenarioRunRecord(Base):
+    __tablename__ = "scenario_runs"
+
+    scenario_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    incident_id: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    family: Mapped[str] = mapped_column(String(64), index=True)
+    target: Mapped[str] = mapped_column(String(64))
+    outcome: Mapped[str] = mapped_column(String(16), index=True)
+    scenario_json: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        result = json.loads(self.scenario_json)
+        result.update(
+            {
+                "incident_id": self.incident_id,
+                "outcome": self.outcome,
+                "created_at": self.created_at.isoformat(),
+            }
+        )
+        return result
+
+
+class LearningCaseRecord(Base):
+    __tablename__ = "learning_cases"
+
+    case_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    incident_id: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    family: Mapped[str] = mapped_column(String(64), index=True)
+    weakness: Mapped[str] = mapped_column(String(32), index=True)
+    case_json: Mapped[str] = mapped_column(Text)
+    candidate_json: Mapped[str] = mapped_column(Text)
+    validation_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return {
+            "case": json.loads(self.case_json),
+            "candidate": json.loads(self.candidate_json),
+            "validation": json.loads(self.validation_json) if self.validation_json else None,
+        }
+
+
+class MTDRotationRecord(Base):
+    __tablename__ = "mtd_rotations"
+
+    rotation_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    severity: Mapped[str] = mapped_column(String(16), index=True)
+    audit_json: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return json.loads(self.audit_json)
+
+
+class PolicyVersionRecord(Base):
+    __tablename__ = "policy_versions"
+
+    record_id: Mapped[str] = mapped_column(String(96), primary_key=True)
+    policy_id: Mapped[str] = mapped_column(String(64), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    family: Mapped[str] = mapped_column(String(64), index=True)
+    status: Mapped[str] = mapped_column(String(24), index=True)
+    policy_json: Mapped[str] = mapped_column(Text)
+    operator: Mapped[str] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return json.loads(self.policy_json)
+
+
+class ControlActionRecord(Base):
+    __tablename__ = "control_actions"
+
+    action_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    incident_id: Mapped[str] = mapped_column(String(32), index=True)
+    action: Mapped[str] = mapped_column(String(64), index=True)
+    adapter: Mapped[str] = mapped_column(String(32))
+    status: Mapped[str] = mapped_column(String(32), index=True)
+    detail: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return {
+            "action_id": self.action_id,
+            "incident_id": self.incident_id,
+            "action": self.action,
+            "adapter": self.adapter,
+            "status": self.status,
+            "detail": self.detail,
+            "created_at": self.created_at.isoformat(),
+        }
+
+
+class AuditRecord(Base):
+    __tablename__ = "audit_records"
+
+    audit_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(64), index=True)
+    event_type: Mapped[str] = mapped_column(String(64), index=True)
+    entity_type: Mapped[str] = mapped_column(String(32), index=True)
+    entity_id: Mapped[str] = mapped_column(String(96), index=True)
+    details_json: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return {
+            "audit_id": self.audit_id,
+            "request_id": self.request_id,
+            "event_type": self.event_type,
+            "entity_type": self.entity_type,
+            "entity_id": self.entity_id,
+            "details": json.loads(self.details_json),
+            "created_at": self.created_at.isoformat(),
+        }
+
+
+class ValidationAttemptRecord(Base):
+    __tablename__ = "validation_attempts"
+
+    attempt_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(32), index=True)
+    candidate_id: Mapped[str] = mapped_column(String(32), index=True)
+    status: Mapped[str] = mapped_column(String(24), index=True)
+    evidence_json: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return json.loads(self.evidence_json)
+
+
+class CandidateRevisionRecord(Base):
+    __tablename__ = "candidate_revisions"
+
+    revision_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(32), index=True)
+    revision_number: Mapped[int] = mapped_column(Integer)
+    candidate_json: Mapped[str] = mapped_column(Text)
+    operator: Mapped[str] = mapped_column(String(128))
+    rationale: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return {
+            "revision_id": self.revision_id,
+            "case_id": self.case_id,
+            "revision_number": self.revision_number,
+            "candidate": json.loads(self.candidate_json),
+            "operator": self.operator,
+            "rationale": self.rationale,
+            "created_at": self.created_at.isoformat(),
+        }
+
+
+class LifecycleRepository:
+    def __init__(self, engine: Engine) -> None:
+        self.engine = engine
+
+    def initialize(self) -> None:
+        initialize_schema(self.engine)
+
+    def save_scenario(self, scenario: Scenario, incident: IncidentResult) -> dict:
+        record = ScenarioRunRecord(
+            scenario_id=scenario.scenario_id,
+            incident_id=incident.incident_id,
+            family=scenario.family,
+            target=scenario.target,
+            outcome=incident.outcome.value,
+            scenario_json=_json(scenario),
+            created_at=incident.created_at,
+        )
+        with Session(self.engine) as session:
+            session.add(record)
+            session.commit()
+            return record.as_dict()
+
+    def get_scenario(self, scenario_id: str) -> dict | None:
+        with Session(self.engine) as session:
+            record = session.get(ScenarioRunRecord, scenario_id)
+            return record.as_dict() if record else None
+
+    def get_scenario_by_incident(self, incident_id: str) -> dict | None:
+        with Session(self.engine) as session:
+            record = session.scalar(
+                select(ScenarioRunRecord).where(ScenarioRunRecord.incident_id == incident_id)
+            )
+            return record.as_dict() if record else None
+
+    def save_control_actions(self, incident: IncidentResult) -> list[dict]:
+        records = [
+            ControlActionRecord(
+                action_id=result.action_id,
+                incident_id=incident.incident_id,
+                action=result.action,
+                adapter=result.adapter,
+                status=result.status.value,
+                detail=result.detail,
+                created_at=result.created_at,
+            )
+            for result in incident.action_results
+        ]
+        if not records:
+            return []
+        with Session(self.engine) as session:
+            session.add_all(records)
+            session.commit()
+            return [record.as_dict() for record in records]
+
+    def list_control_actions(
+        self, *, incident_id: str | None = None, limit: int = 500
+    ) -> list[dict]:
+        statement = select(ControlActionRecord).order_by(
+            ControlActionRecord.created_at.desc()
+        ).limit(limit)
+        if incident_id:
+            statement = statement.where(ControlActionRecord.incident_id == incident_id)
+        with Session(self.engine) as session:
+            return [record.as_dict() for record in session.scalars(statement)]
+
+    def save_audit(
+        self,
+        *,
+        audit_id: str,
+        request_id: str,
+        event_type: str,
+        entity_type: str,
+        entity_id: str,
+        details: dict | None = None,
+        created_at: datetime | None = None,
+    ) -> dict:
+        record = AuditRecord(
+            audit_id=audit_id,
+            request_id=request_id,
+            event_type=event_type,
+            entity_type=entity_type,
+            entity_id=entity_id,
+            details_json=json.dumps(details or {}, sort_keys=True),
+            created_at=created_at or datetime.now(timezone.utc),
+        )
+        with Session(self.engine) as session:
+            session.add(record)
+            session.commit()
+            return record.as_dict()
+
+    def list_audit(
+        self,
+        *,
+        request_id: str | None = None,
+        entity_id: str | None = None,
+        event_type: str | None = None,
+        limit: int = 500,
+    ) -> list[dict]:
+        statement = select(AuditRecord).order_by(AuditRecord.created_at.desc()).limit(limit)
+        if request_id:
+            statement = statement.where(AuditRecord.request_id == request_id)
+        if entity_id:
+            statement = statement.where(AuditRecord.entity_id == entity_id)
+        if event_type:
+            statement = statement.where(AuditRecord.event_type == event_type)
+        with Session(self.engine) as session:
+            return [record.as_dict() for record in session.scalars(statement)]
+
+    def save_learning_case(self, case: BypassCase, candidate: CandidatePolicy) -> dict:
+        record = LearningCaseRecord(
+            case_id=case.case_id,
+            incident_id=case.incident_id,
+            family=case.family,
+            weakness=case.weakness.value,
+            case_json=_json(case),
+            candidate_json=_json(candidate),
+            created_at=case.created_at,
+        )
+        with Session(self.engine) as session:
+            session.add(record)
+            session.commit()
+            return record.as_dict()
+
+    def get_learning_case(self, case_id: str) -> dict | None:
+        with Session(self.engine) as session:
+            record = session.get(LearningCaseRecord, case_id)
+            if not record:
+                return None
+            data = record.as_dict()
+            attempts = session.scalars(
+                select(ValidationAttemptRecord)
+                .where(ValidationAttemptRecord.case_id == case_id)
+                .order_by(ValidationAttemptRecord.created_at.desc())
+            ).all()
+            data["validation_history"] = [attempt.as_dict() for attempt in attempts]
+            revisions = session.scalars(
+                select(CandidateRevisionRecord)
+                .where(CandidateRevisionRecord.case_id == case_id)
+                .order_by(CandidateRevisionRecord.created_at.desc())
+            ).all()
+            data["revisions"] = [rev.as_dict() for rev in revisions]
+            return data
+
+    def get_learning_case_by_incident(self, incident_id: str) -> dict | None:
+        with Session(self.engine) as session:
+            record = session.scalar(
+                select(LearningCaseRecord).where(LearningCaseRecord.incident_id == incident_id)
+            )
+            return self.get_learning_case(record.case_id) if record else None
+
+    def save_validation(self, case_id: str, evidence: ValidationEvidence) -> dict:
+        with Session(self.engine) as session:
+            record = session.get(LearningCaseRecord, case_id)
+            if record is None:
+                raise LookupError("Learning case not found")
+            record.validation_json = _json(evidence)
+            attempt = ValidationAttemptRecord(
+                attempt_id=evidence.validation_id,
+                case_id=case_id,
+                candidate_id=evidence.candidate_id,
+                status=evidence.status.value,
+                evidence_json=_json(evidence),
+                created_at=evidence.created_at,
+            )
+            session.add(attempt)
+            session.commit()
+            return self.get_learning_case(case_id) or record.as_dict()
+
+    def list_validation_attempts(self, case_id: str) -> list[dict]:
+        with Session(self.engine) as session:
+            statement = (
+                select(ValidationAttemptRecord)
+                .where(ValidationAttemptRecord.case_id == case_id)
+                .order_by(ValidationAttemptRecord.created_at.desc())
+            )
+            return [attempt.as_dict() for attempt in session.scalars(statement)]
+
+    def revise_candidate(
+        self,
+        case_id: str,
+        *,
+        actions: list[str] | None = None,
+        severities: list[str] | None = None,
+        rationale: str | None = None,
+        operator: str = "operator",
+    ) -> dict:
+        with Session(self.engine) as session:
+            record = session.get(LearningCaseRecord, case_id)
+            if record is None:
+                raise LookupError("Learning case not found")
+            candidate_dict = json.loads(record.candidate_json)
+            existing_revs = session.scalars(
+                select(CandidateRevisionRecord).where(CandidateRevisionRecord.case_id == case_id)
+            ).all()
+            rev_num = len(existing_revs) + 1
+            if actions is not None:
+                candidate_dict["actions"] = actions
+            if severities is not None:
+                candidate_dict["severities"] = severities
+            if rationale is not None:
+                candidate_dict["rationale"] = rationale
+            candidate_dict["candidate_id"] = f"CAND-{uuid4().hex[:12].upper()}"
+            candidate_dict["status"] = "inactive_pending_validation"
+            candidate_dict["revision"] = rev_num
+            updated_json = json.dumps(candidate_dict, sort_keys=True)
+            record.candidate_json = updated_json
+            record.validation_json = None
+            rev_record = CandidateRevisionRecord(
+                revision_id=f"REV-{uuid4().hex[:12].upper()}",
+                case_id=case_id,
+                revision_number=rev_num,
+                candidate_json=updated_json,
+                operator=operator,
+                rationale=rationale or "Candidate policy revised by operator",
+                created_at=datetime.now(timezone.utc),
+            )
+            session.add(rev_record)
+            session.commit()
+            return self.get_learning_case(case_id) or record.as_dict()
+
+    def list_candidate_revisions(self, case_id: str) -> list[dict]:
+        with Session(self.engine) as session:
+            statement = (
+                select(CandidateRevisionRecord)
+                .where(CandidateRevisionRecord.case_id == case_id)
+                .order_by(CandidateRevisionRecord.created_at.desc())
+            )
+            return [rev.as_dict() for rev in session.scalars(statement)]
+
+    def save_mtd_rotation(self, audit: MTDRotationAudit) -> dict:
+        record = MTDRotationRecord(
+            rotation_id=audit.rotation_id,
+            severity=audit.severity.value,
+            audit_json=_json(audit),
+            created_at=audit.created_at,
+        )
+        with Session(self.engine) as session:
+            session.add(record)
+            session.commit()
+            return record.as_dict()
+
+    def list_learning_cases(
+        self,
+        *,
+        family: str | None = None,
+        weakness: str | None = None,
+        limit: int = 100,
+    ) -> list[dict]:
+        statement = select(LearningCaseRecord).order_by(
+            LearningCaseRecord.created_at.desc()
+        ).limit(limit)
+        if family:
+            statement = statement.where(LearningCaseRecord.family == family)
+        if weakness:
+            statement = statement.where(LearningCaseRecord.weakness == weakness)
+        with Session(self.engine) as session:
+            return [record.as_dict() for record in session.scalars(statement)]
+
+    def list_scenarios(
+        self,
+        *,
+        family: str | None = None,
+        outcome: str | None = None,
+        start_time: datetime | str | None = None,
+        end_time: datetime | str | None = None,
+        limit: int = 100,
+    ) -> list[dict]:
+        statement = select(ScenarioRunRecord).order_by(
+            ScenarioRunRecord.created_at.desc()
+        ).limit(limit)
+        if family:
+            statement = statement.where(ScenarioRunRecord.family == family)
+        if outcome:
+            statement = statement.where(ScenarioRunRecord.outcome == outcome)
+        if start_time:
+            st = datetime.fromisoformat(start_time) if isinstance(start_time, str) else start_time
+            statement = statement.where(ScenarioRunRecord.created_at >= st)
+        if end_time:
+            et = datetime.fromisoformat(end_time) if isinstance(end_time, str) else end_time
+            statement = statement.where(ScenarioRunRecord.created_at <= et)
+        with Session(self.engine) as session:
+            return [record.as_dict() for record in session.scalars(statement)]
+
+    def list_mtd_rotations(self, limit: int = 100) -> list[dict]:
+        statement = select(MTDRotationRecord).order_by(
+            MTDRotationRecord.created_at.desc()
+        ).limit(limit)
+        with Session(self.engine) as session:
+            return [record.as_dict() for record in session.scalars(statement)]
+
+    def mtd_rotations_for_incident(self, incident_id: str) -> list[dict]:
+        return [
+            rotation
+            for rotation in self.list_mtd_rotations(limit=500)
+            if rotation.get("trigger") == incident_id
+        ]
+
+    def activate_candidate(self, case_id: str, operator: str) -> dict:
+        """Create an immutable lab-only version after validation has passed."""
+        with Session(self.engine) as session:
+            case = session.get(LearningCaseRecord, case_id)
+            if case is None:
+                raise LookupError("Learning case not found")
+            if not case.validation_json:
+                raise ValueError("Candidate has no validation evidence")
+            validation = json.loads(case.validation_json)
+            if validation.get("status") != "passed":
+                raise ValueError("Only a passed candidate can be activated")
+            candidate = json.loads(case.candidate_json)
+            record_id = f"{candidate['proposed_policy_id']}:{candidate['proposed_version']}"
+            if session.get(PolicyVersionRecord, record_id):
+                raise ValueError("This candidate policy version is already registered")
+            active = session.scalars(
+                select(PolicyVersionRecord).where(
+                    PolicyVersionRecord.family == candidate["family"],
+                    PolicyVersionRecord.status == "active_lab",
+                )
+            ).all()
+            for previous in active:
+                payload = previous.as_dict()
+                payload["status"] = "superseded"
+                previous.status = "superseded"
+                previous.policy_json = json.dumps(payload, sort_keys=True)
+            policy = {
+                "id": candidate["proposed_policy_id"],
+                "version": candidate["proposed_version"],
+                "families": [candidate["family"]],
+                "severities": candidate["severities"],
+                "actions": candidate["actions"],
+                "status": "active_lab",
+                "source_case_id": case_id,
+                "operator": operator,
+                "created_at": datetime.now(timezone.utc).isoformat(),
+            }
+            record = PolicyVersionRecord(
+                record_id=record_id,
+                policy_id=policy["id"],
+                version=policy["version"],
+                family=candidate["family"],
+                status="active_lab",
+                policy_json=json.dumps(policy, sort_keys=True),
+                operator=operator,
+                created_at=datetime.now(timezone.utc),
+            )
+            session.add(record)
+            session.commit()
+            return policy
+
+    def active_policies(self) -> list[dict]:
+        with Session(self.engine) as session:
+            records = session.scalars(
+                select(PolicyVersionRecord).where(PolicyVersionRecord.status == "active_lab")
+            )
+            policies = [record.as_dict() for record in records]
+        for policy in policies:
+            policy["status"] = "active"
+        return policies
+
+    def list_policy_versions(
+        self,
+        *,
+        status: str | None = None,
+        family: str | None = None,
+        limit: int = 100,
+    ) -> list[dict]:
+        statement = select(PolicyVersionRecord).order_by(
+            PolicyVersionRecord.created_at.desc()
+        ).limit(limit)
+        if status:
+            statement = statement.where(PolicyVersionRecord.status == status)
+        if family:
+            statement = statement.where(PolicyVersionRecord.family == family)
+        with Session(self.engine) as session:
+            return [record.as_dict() for record in session.scalars(statement)]
+
+    def rollback_policy(self, policy_id: str, operator: str) -> dict:
+        """Retire the active lab version so selection returns to configured baseline."""
+        with Session(self.engine) as session:
+            record = session.scalar(
+                select(PolicyVersionRecord).where(
+                    PolicyVersionRecord.policy_id == policy_id,
+                    PolicyVersionRecord.status == "active_lab",
+                )
+            )
+            if record is None:
+                raise LookupError("Active lab policy not found")
+            policy = record.as_dict()
+            policy.update(
+                {
+                    "status": "rolled_back",
+                    "rollback_operator": operator,
+                    "rolled_back_at": datetime.now(timezone.utc).isoformat(),
+                }
+            )
+            record.status = "rolled_back"
+            record.policy_json = json.dumps(policy, sort_keys=True)
+            session.commit()
+            return policy
+
+    def preview_retention_prune(
+        self,
+        incident_repo,
+        *,
+        cutoff_date: datetime,
+    ) -> dict:
+        from sqlalchemy import func
+        with Session(self.engine) as session:
+            counts = {
+                "incidents": incident_repo.count_before(cutoff_date, session=session),
+                "scenario_runs": session.scalar(
+                    select(func.count(ScenarioRunRecord.scenario_id)).where(ScenarioRunRecord.created_at < cutoff_date)
+                ) or 0,
+                "learning_cases": session.scalar(
+                    select(func.count(LearningCaseRecord.case_id)).where(LearningCaseRecord.created_at < cutoff_date)
+                ) or 0,
+                "mtd_rotations": session.scalar(
+                    select(func.count(MTDRotationRecord.rotation_id)).where(MTDRotationRecord.created_at < cutoff_date)
+                ) or 0,
+                "control_actions": session.scalar(
+                    select(func.count(ControlActionRecord.action_id)).where(ControlActionRecord.created_at < cutoff_date)
+                ) or 0,
+                "validation_attempts": session.scalar(
+                    select(func.count(ValidationAttemptRecord.attempt_id)).where(ValidationAttemptRecord.created_at < cutoff_date)
+                ) or 0,
+                "audit_records": session.scalar(
+                    select(func.count(AuditRecord.audit_id)).where(AuditRecord.created_at < cutoff_date)
+                ) or 0,
+            }
+        total = sum(counts.values())
+        return {
+            "cutoff": cutoff_date.isoformat(),
+            "records_to_prune": counts,
+            "total_prunable": total,
+        }
+
+    def prune_retention(
+        self,
+        incident_repo,
+        *,
+        cutoff_date: datetime,
+        operator: str,
+        confirmation: str,
+        reason: str = "Automated data retention policy enforcement",
+    ) -> dict:
+        if confirmation != "CONFIRM_PRUNE_RECORDS":
+            raise ValueError("Explicit confirmation string 'CONFIRM_PRUNE_RECORDS' required for pruning")
+
+        from sqlalchemy import delete
+        with Session(self.engine) as session:
+            deleted_actions = session.execute(
+                delete(ControlActionRecord).where(ControlActionRecord.created_at < cutoff_date)
+            ).rowcount
+            deleted_val_attempts = session.execute(
+                delete(ValidationAttemptRecord).where(ValidationAttemptRecord.created_at < cutoff_date)
+            ).rowcount
+            deleted_learning = session.execute(
+                delete(LearningCaseRecord).where(LearningCaseRecord.created_at < cutoff_date)
+            ).rowcount
+            deleted_scenarios = session.execute(
+                delete(ScenarioRunRecord).where(ScenarioRunRecord.created_at < cutoff_date)
+            ).rowcount
+            deleted_mtd = session.execute(
+                delete(MTDRotationRecord).where(MTDRotationRecord.created_at < cutoff_date)
+            ).rowcount
+            deleted_audit = session.execute(
+                delete(AuditRecord).where(AuditRecord.created_at < cutoff_date)
+            ).rowcount
+            deleted_incidents = incident_repo.prune_before(cutoff_date, session=session)
+            session.commit()
+
+        deleted_counts = {
+            "incidents": deleted_incidents,
+            "scenario_runs": deleted_scenarios,
+            "learning_cases": deleted_learning,
+            "mtd_rotations": deleted_mtd,
+            "control_actions": deleted_actions,
+            "validation_attempts": deleted_val_attempts,
+            "audit_records": deleted_audit,
+        }
+        total_deleted = sum(deleted_counts.values())
+
+        self.save_audit(
+            audit_id=f"AUD-{uuid4().hex[:12].upper()}",
+            request_id="PRUNE-OP",
+            event_type="retention_pruned",
+            entity_type="system",
+            entity_id="retention_policy",
+            details={
+                "operator": operator,
+                "cutoff": cutoff_date.isoformat(),
+                "reason": reason,
+                "deleted_counts": deleted_counts,
+                "total_deleted": total_deleted,
+            },
+        )
+
+        return {
+            "pruned": True,
+            "cutoff": cutoff_date.isoformat(),
+            "operator": operator,
+            "reason": reason,
+            "deleted_counts": deleted_counts,
+            "total_deleted": total_deleted,
+        }

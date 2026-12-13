@@ -1,10 +1,19 @@
 """Tests for configuration validation, overrides, and fail-closed safety enforcement."""
 
+import os
 from pathlib import Path
 import pytest
 import yaml
 
 from aayvir.core.config import SafetyConfigurationError, load_settings
+
+
+@pytest.fixture(autouse=True)
+def isolate_config_overrides(monkeypatch):
+    monkeypatch.setattr("aayvir.core.config.dotenv_values", lambda _: {})
+    for key in os.environ:
+        if key.startswith("AAYVIR_"):
+            monkeypatch.delenv(key)
 
 
 def test_load_default_settings():
@@ -73,4 +82,27 @@ def test_fail_closed_on_invalid_duration(tmp_path: Path):
         encoding="utf-8",
     )
     with pytest.raises(SafetyConfigurationError, match="less than or equal to 300"):
+        load_settings(bad_config)
+
+
+@pytest.mark.parametrize(
+    ("section", "expected"),
+    [
+        (
+            {"severity": {"thresholds": {"medium": 60, "high": 50, "critical": 75}}},
+            "medium < high < critical",
+        ),
+        ({"storage": {"database_url": "mysql://unsafe"}}, "sqlite or postgresql"),
+        ({"models": {"families": ["ddos", "ddos"]}}, "non-empty and unique"),
+        (
+            {"mtd": {"rotate_on_severity": ["extreme"], "alias_prefix": "ext-"}},
+            "unique valid severity",
+        ),
+    ],
+)
+def test_fail_closed_on_invalid_runtime_configuration(tmp_path: Path, section, expected):
+    bad_config = tmp_path / "bad.yaml"
+    payload = {"safety": {"allowed_targets": ["127.0.0.1"]}, **section}
+    bad_config.write_text(yaml.safe_dump(payload), encoding="utf-8")
+    with pytest.raises(SafetyConfigurationError, match=expected):
         load_settings(bad_config)

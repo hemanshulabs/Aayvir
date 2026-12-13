@@ -25,7 +25,7 @@ enforce target allow-lists, rate and duration limits, and an emergency stop.
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-pip install -e .
+python -m pip install -e ".[test]"
 Copy-Item .env.example .env
 ```
 
@@ -35,15 +35,37 @@ until their labels and schemas have been inspected. See `docs/DATA_AND_MODELS.md
 ## Run
 
 ```powershell
-uvicorn aayvir.api.main:app --reload
-streamlit run src/aayvir/dashboard/app.py
+uvicorn aayvir.api.main:app --host 127.0.0.1 --port 8000
+streamlit run src/aayvir/dashboard/app.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-The initial service exposes health/readiness only. Runtime detection, the 8 family-model
-registry, and physical lab adapters are explicit implementation stages described in
-`docs/ARCHITECTURE.md` and `docs/IMPLEMENTATION_PLAN.md`.
+Run the two commands in separate terminals. Open the dashboard at http://127.0.0.1:8501
+or the web portal at http://127.0.0.1:8000. The API and dashboard can start before model
+artifacts are installed. Inference and the T1–T10 demonstration require the trained DDoS
+artifact. Install the pinned dependencies when reusing the local model artifacts.
 
-Track the complete requirement-to-delivery work in [`docs/TODO.md`](docs/TODO.md).
+Train all eight development family models from the declared local manifest:
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m aayvir.ml.batch_training `
+  --manifest config/development_models.yaml
+```
+
+Generated artifacts are ignored by Git and are not approved for deployment. Conservative
+internal/external activation gates currently admit only the DDoS development model; see
+[`docs/MODEL_REPORT.md`](docs/MODEL_REPORT.md) for evidence and limitations.
+
+The service now exposes simulated analysis, bounded feature-level scenario runs, incident
+persistence, bypass learning, candidate validation, explicitly confirmed lab-policy
+activation/rollback, risk-triggered alias rotation, and JSON/CSV reports. It still emits no
+network traffic and has no physical firewall/IDS adapter. Use `/docs` after starting FastAPI
+for the current request schemas and endpoint list.
+
+Run the step-by-step demonstration in [`docs/TESTING.md`](docs/TESTING.md), and track the
+remaining requirement-to-delivery work in [`docs/TODO.md`](docs/TODO.md).
+The concise final-project gap analysis is in
+[`docs/COMPLETION_STATUS.md`](docs/COMPLETION_STATUS.md).
 
 ## Project layout
 

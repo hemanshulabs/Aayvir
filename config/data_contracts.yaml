@@ -1,0 +1,126 @@
+version: 1.0.0
+
+# Canonical numeric flow features shared by the locally verified datasets.
+# The order is part of the model/runtime compatibility contract.
+runtime_features:
+  - {name: duration_seconds, dtype: float64, unit: seconds, minimum: 0}
+  - {name: source_packets, dtype: float64, unit: packets, minimum: 0}
+  - {name: destination_packets, dtype: float64, unit: packets, minimum: 0}
+  - {name: source_bytes, dtype: float64, unit: bytes, minimum: 0}
+  - {name: destination_bytes, dtype: float64, unit: bytes, minimum: 0}
+  - {name: packets_per_second, dtype: float64, unit: packets_per_second, minimum: 0}
+  - {name: bytes_per_second, dtype: float64, unit: bytes_per_second, minimum: 0}
+
+datasets:
+  cic_ids2017:
+    display_name: CIC-IDS2017 MachineLearningCVE
+    label_column: Label
+    invalid_labels: [label]
+    feature_map: &cic_flowmeter_v3
+      duration_seconds: {source: Flow Duration, scale: 0.000001}
+      source_packets: {source: Total Fwd Packets}
+      destination_packets: {source: Total Backward Packets}
+      source_bytes: {source: Total Length of Fwd Packets}
+      destination_bytes: {source: Total Length of Bwd Packets}
+      packets_per_second: {source: Flow Packets/s}
+      bytes_per_second: {source: Flow Bytes/s}
+    labels:
+      benign: {family: benign, supported: true}
+      portscan: {family: reconnaissance_scanning, supported: true}
+      ftp patator: {family: brute_force, supported: true}
+      ssh patator: {family: brute_force, supported: true}
+      dos hulk: {family: dos, supported: true}
+      dos goldeneye: {family: dos, supported: true}
+      dos slowloris: {family: dos, supported: true}
+      dos slowhttptest: {family: dos, supported: true}
+      ddos: {family: ddos, supported: true}
+      web attack brute force: {family: web_attacks, supported: true}
+      web attack xss: {family: web_attacks, supported: true}
+      web attack sql injection: {family: web_attacks, supported: true}
+      bot: {family: botnet, supported: true}
+      infiltration: {family: infiltration, supported: true}
+      heartbleed: {family: exploitation, supported: true}
+
+  cse_cic_ids2018:
+    display_name: CSE-CIC-IDS2018 CICFlowMeter
+    label_column: Label
+    invalid_labels: [label]
+    feature_map:
+      duration_seconds: {source: Flow Duration, scale: 0.000001}
+      source_packets: {source: Tot Fwd Pkts}
+      destination_packets: {source: Tot Bwd Pkts}
+      source_bytes: {source: TotLen Fwd Pkts}
+      destination_bytes: {source: TotLen Bwd Pkts}
+      packets_per_second: {source: Flow Pkts/s}
+      bytes_per_second: {source: Flow Byts/s}
+    labels:
+      benign: {family: benign, supported: true}
+      ddos attack hoic: {family: ddos, supported: true}
+      ddos attack loic udp: {family: ddos, supported: true}
+      infilteration: {family: infiltration, supported: true}
+      ftp bruteforce: {family: brute_force, supported: true}
+      ssh bruteforce: {family: brute_force, supported: true}
+      brute force web: {family: web_attacks, supported: true}
+      brute force xss: {family: web_attacks, supported: true}
+      sql injection: {family: web_attacks, supported: true}
+      dos attacks goldeneye: {family: dos, supported: true}
+      dos attacks slowloris: {family: dos, supported: true}
+      bot: {family: botnet, supported: true}
+
+  cic_ddos2019_portmap:
+    display_name: CIC-DDoS2019 March 11 Portmap capture
+    label_column: Label
+    invalid_labels: [label]
+    feature_map: *cic_flowmeter_v3
+    labels:
+      benign: {family: benign, supported: true}
+      portmap: {family: ddos, supported: true}
+
+  unsw_nb15:
+    display_name: UNSW-NB15 prepared train/test split
+    label_column: attack_cat
+    invalid_labels: []
+    feature_map:
+      duration_seconds: {source: dur}
+      source_packets: {source: spkts}
+      destination_packets: {source: dpkts}
+      source_bytes: {source: sbytes}
+      destination_bytes: {source: dbytes}
+      packets_per_second: {source: rate}
+      bytes_per_second: {sources: [sbytes, dbytes], operation: sum_divide, divisor: dur}
+    labels:
+      normal: {family: benign, supported: true}
+      dos: {family: dos, supported: true}
+      reconnaissance: {family: reconnaissance_scanning, supported: true}
+      exploits: {family: exploitation, supported: true}
+      generic: {family: unsupported, supported: false}
+      fuzzers: {family: unsupported, supported: false}
+      analysis: {family: unsupported, supported: false}
+      backdoor: {family: unsupported, supported: false}
+      shellcode: {family: unsupported, supported: false}
+      worms: {family: unsupported, supported: false}
+
+  ton_iot_network:
+    display_name: ToN-IoT Train Test Network subset
+    label_column: type
+    invalid_labels: []
+    feature_map:
+      duration_seconds: {source: duration}
+      source_packets: {source: src_pkts}
+      destination_packets: {source: dst_pkts}
+      source_bytes: {source: src_bytes}
+      destination_bytes: {source: dst_bytes}
+      packets_per_second: {sources: [src_pkts, dst_pkts], operation: sum_divide, divisor: duration}
+      bytes_per_second: {sources: [src_bytes, dst_bytes], operation: sum_divide, divisor: duration}
+    labels:
+      normal: {family: benign, supported: true}
+      scanning: {family: reconnaissance_scanning, supported: true}
+      dos: {family: dos, supported: true}
+      ddos: {family: ddos, supported: true}
+      xss: {family: web_attacks, supported: true}
+      backdoor: {family: unsupported, supported: false}
+      injection: {family: unsupported, supported: false}
+      mitm: {family: unsupported, supported: false}
+      password: {family: unsupported, supported: false}
+      ransomware: {family: unsupported, supported: false}
+

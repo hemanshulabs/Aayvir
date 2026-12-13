@@ -1,0 +1,4 @@
+Flow Duration,Tot Fwd Pkts,Tot Bwd Pkts,TotLen Fwd Pkts,TotLen Bwd Pkts,Flow Pkts/s,Flow Byts/s,Label
+500000,8,2,800,200,20,2000,DDOS attack-HOIC
+Flow Duration,Tot Fwd Pkts,Tot Bwd Pkts,TotLen Fwd Pkts,TotLen Bwd Pkts,Flow Pkts/s,Flow Byts/s,Label
+

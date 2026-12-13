@@ -20,6 +20,20 @@ class Outcome(StrEnum):
     OBSERVED = "observed"
 
 
+class ActionStatus(StrEnum):
+    SIMULATED_SUCCESS = "simulated_success"
+    SIMULATED_INEFFECTIVE = "simulated_ineffective"
+
+
+class ControlActionResult(BaseModel):
+    action_id: str = Field(default_factory=lambda: f"ACT-{uuid4().hex[:12].upper()}")
+    action: str
+    adapter: str = "simulation"
+    status: ActionStatus
+    detail: str
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
 class SecurityEvent(BaseModel):
     event_id: str = Field(default_factory=lambda: f"EVT-{uuid4().hex[:12].upper()}")
     family: str
@@ -36,6 +50,7 @@ class IncidentResult(BaseModel):
     policy_id: str
     policy_version: int
     actions: list[str]
+    action_results: list[ControlActionResult] = Field(default_factory=list)
     outcome: Outcome
     reason: str
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))

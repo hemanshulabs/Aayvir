@@ -1,14 +1,17 @@
 # Core data and ML
 numpy>=1.26,<3
 pandas>=2.2,<4
-scikit-learn>=1.5,<2
+# Match the version used to build the current development model artifacts.
+scikit-learn==1.9.1
 joblib>=1.4,<2
 PyYAML>=6.0,<7
+python-dotenv>=1,<2
 pydantic>=2.8,<3
 SQLAlchemy>=2.0,<3
 
 # Service and dashboard
 fastapi>=0.115,<1
+httpx>=0.28,<1
 uvicorn[standard]>=0.30,<1
 streamlit>=1.38,<2
 plotly>=5.24,<7

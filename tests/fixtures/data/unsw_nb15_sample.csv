@@ -1,0 +1,4 @@
+dur,spkts,dpkts,sbytes,dbytes,rate,attack_cat,label
+2,10,5,1000,500,7.5,Exploits,1
+0,1,0,60,0,1,Generic,1
+
