@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aayvir"
-version = "0.1.0"
+version = "1.0.0"
 description = "Adaptive AI-Based Vulnerability and Intrusion Response lab prototype"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"

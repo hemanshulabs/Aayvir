@@ -6,91 +6,95 @@
 <title>AAYVIR · Live defence report &amp; lab console</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f5f7;
+  --bg:#ffffff;
   --surface:#ffffff;
-  --surface-alt:#f8f9fb;
-  --topbar-bg:rgba(255,255,255,0.96);
-  --row-hover:#f9fafb;
-  --border:#e2e5ea;
-  --border-strong:#cbd2dc;
-  --ink:#111827;
-  --ink-secondary:#4b5563;
-  --muted:#6b7280;
-  --accent:#0f5c54;
-  --accent-hover:#0b4640;
+  --surface-alt:#f6f6f4;
+  --rail-bg:#f7f7f5;
+  --topbar-bg:rgba(255,255,255,0.94);
+  --row-hover:#f7f7f5;
+  --border:#e5e5e2;
+  --border-strong:#c9c9c3;
+  --ink:#111113;
+  --ink-secondary:#424249;
+  --muted:#71717a;
+  --accent:#2563eb;
+  --accent-hover:#1d4ed8;
   --accent-ink:#ffffff;
-  --accent-soft:#eef6f5;
-  --accent-border:#b7dad6;
-  --safe:#0f766e;
-  --safe-bg:#f0fdfa;
-  --safe-border:#99f6e4;
-  --critical:#b91c1c;
+  --accent-soft:rgba(37,99,235,0.08);
+  --accent-border:rgba(37,99,235,0.28);
+  --safe:#16a34a;
+  --safe-bg:#f0fdf4;
+  --safe-border:#bbf7d0;
+  --critical:#dc2626;
   --critical-bg:#fef2f2;
   --critical-border:#fecaca;
-  --warn:#b45309;
+  --warn:#d97706;
   --warn-bg:#fffbeb;
   --warn-border:#fde68a;
-  --neutral-bg:#f3f4f6;
-  --neutral-border:#d1d5db;
-  --radius:8px;
-  --radius-lg:12px;
-  --shadow:0 1px 2px rgba(17,24,39,0.04);
-  --shadow-md:0 4px 12px rgba(17,24,39,0.06);
+  --neutral-bg:#f4f4f5;
+  --neutral-border:#e4e4e7;
+  --radius:4px;
+  --radius-lg:4px;
+  --shadow:none;
+  --shadow-md:0 12px 30px rgba(0,0,0,0.10);
+  --font-display:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --font-sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  --font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Consolas,monospace;
 }
 :root[data-theme="dark"]{
-  --bg:#0d1117;
-  --surface:#151b23;
-  --surface-alt:#1b232e;
-  --topbar-bg:rgba(21,27,35,0.94);
-  --row-hover:#1f2835;
-  --border:#26303d;
-  --border-strong:#364354;
-  --ink:#e5e7eb;
-  --ink-secondary:#b3bcc9;
-  --muted:#8b949e;
-  --accent:#2dd4bf;
-  --accent-hover:#14b8a6;
-  --accent-ink:#071f1c;
-  --accent-soft:rgba(45,212,191,0.12);
-  --accent-border:rgba(45,212,191,0.34);
-  --safe:#2dd4bf;
-  --safe-bg:rgba(15,118,110,0.22);
-  --safe-border:rgba(45,212,191,0.34);
-  --critical:#f87171;
-  --critical-bg:rgba(185,28,28,0.22);
-  --critical-border:rgba(248,113,113,0.34);
-  --warn:#fbbf24;
-  --warn-bg:rgba(180,83,9,0.22);
-  --warn-border:rgba(251,191,36,0.34);
-  --neutral-bg:#212a36;
-  --neutral-border:#334155;
-  --shadow:0 1px 2px rgba(0,0,0,0.25);
-  --shadow-md:0 6px 18px rgba(0,0,0,0.35);
+  --bg:#09090b;
+  --surface:#09090b;
+  --surface-alt:#131316;
+  --rail-bg:#101013;
+  --topbar-bg:rgba(9,9,11,0.94);
+  --row-hover:#141418;
+  --border:#232327;
+  --border-strong:#36363d;
+  --ink:#f4f4f5;
+  --ink-secondary:#b4b4bd;
+  --muted:#7e7e88;
+  --accent:#60a5fa;
+  --accent-hover:#3b82f6;
+  --accent-ink:#09090b;
+  --accent-soft:rgba(96,165,250,0.12);
+  --accent-border:rgba(96,165,250,0.32);
+  --safe:#22c55e;
+  --safe-bg:rgba(22,163,74,0.14);
+  --safe-border:rgba(34,197,94,0.32);
+  --critical:#ef4444;
+  --critical-bg:rgba(220,38,38,0.16);
+  --critical-border:rgba(239,68,68,0.34);
+  --warn:#f59e0b;
+  --warn-bg:rgba(217,119,6,0.16);
+  --warn-border:rgba(245,158,11,0.34);
+  --neutral-bg:#18181b;
+  --neutral-border:#27272a;
+  --shadow:none;
+  --shadow-md:0 16px 36px rgba(0,0,0,0.55);
 }
 *{box-sizing:border-box}
-html,body{margin:0;padding:0;overflow-x:hidden}
+html,body{margin:0;padding:0}
 body{
   background:var(--bg);
   color:var(--ink);
   font-family:var(--font-sans);
-  font-size:14.5px;
+  font-size:14px;
   line-height:1.55;
   -webkit-font-smoothing:antialiased;
 }
 .card,.grid-2 > *,.grid-split > *,.grid-3 > *,.page-head > *{min-width:0}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
-code,pre,.mono{font-family:var(--font-mono);font-size:12.5px}
+code,pre,.mono{font-family:var(--font-mono);font-size:12px}
 pre{
   margin:0;
   padding:14px;
-  background:#111827;
-  color:#e5e7eb;
+  background:#09090b;
+  color:#e4e4e7;
+  border:1px solid var(--border);
   border-radius:var(--radius);
   overflow:auto;
   max-height:320px;
@@ -180,43 +184,146 @@ pre{
   color:var(--ink-secondary);
   font-size:13.5px;
 }
-.topbar-inner,.nav-inner,.container{
-  width:min(1260px,calc(100% - 32px));
-  margin:0 auto;
+/* App Shell & Sidebar */
+.app-shell{
+  display:grid;
+  grid-template-columns:228px minmax(0,1fr);
+  height:100vh;
+  overflow:hidden;
+}
+.sidebar{
+  height:100vh;
+  background:var(--rail-bg);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  padding:16px 12px;
+  min-width:0;
+  overflow:hidden;
+  z-index:45;
+}
+.sidebar-head{
+  padding:2px 6px 14px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:12px;
+  flex-shrink:0;
+}
+.nav-tabs{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  scrollbar-width:thin;
+}
+.nav-group{
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  padding:12px 8px 4px;
+}
+.nav-group:first-child{padding-top:0}
+.tab-btn{
+  appearance:none;
+  border:0;
+  background:none;
+  width:100%;
+  text-align:left;
+  font-family:inherit;
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink-secondary);
+  padding:7px 10px;
+  border-radius:var(--radius);
+  cursor:pointer;
+  white-space:nowrap;
+  transition:color .1s ease,background .1s ease;
+}
+.tab-btn:hover{color:var(--ink);background:var(--row-hover)}
+.tab-btn.active{
+  color:var(--ink);
+  font-weight:600;
+  background:var(--surface);
+  box-shadow:inset 2px 0 0 var(--accent),0 0 0 1px var(--border);
+}
+.sidebar-foot{
+  border-top:1px solid var(--border);
+  padding-top:12px;
+  margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex-shrink:0;
+}
+.sidebar-actions{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.sidebar-actions .btn{width:100%;justify-content:center}
+.workspace{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  overflow-y:auto;
+  overflow-x:clip;
+  min-width:0;
+  background:var(--bg);
+}
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:var(--topbar-bg);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
 }
 .topbar-inner{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:16px;
-  min-height:58px;
-  padding:8px 0;
-  flex-wrap:wrap;
+  min-height:46px;
+  padding:0 32px;
+  width:100%;
+  max-width:1360px;
+  margin:0 auto;
+}
+.topbar-title{
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink-secondary);
+}
+.container{
+  width:100%;
+  max-width:1360px;
+  margin:0 auto;
+  padding:28px 32px 64px;
+  flex:1;
 }
 .brand{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:8px;
 }
 .brand-name{
   font-weight:700;
-  font-size:15px;
-  letter-spacing:0.08em;
+  font-size:14px;
+  letter-spacing:0.06em;
   color:var(--ink);
 }
-.brand-sep{
-  color:var(--border-strong);
-  font-weight:400;
-}
+.brand-sep{display:none}
 .brand-sub{
-  font-size:13px;
+  font-size:11.5px;
   color:var(--muted);
-  font-weight:500;
+  margin-top:3px;
+  display:block;
 }
 .topbar-right{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:12px;
   flex-wrap:wrap;
 }
 .sync-pill{
@@ -224,59 +331,22 @@ pre{
   align-items:center;
   gap:6px;
   font-family:var(--font-mono);
-  font-size:12px;
-  color:var(--ink-secondary);
-  padding:4px 10px;
-  border-radius:999px;
-  background:var(--surface-alt);
-  border:1px solid var(--border);
+  font-size:11.5px;
+  color:var(--muted);
 }
 .sync-dot{
-  width:7px;
-  height:7px;
+  width:6px;
+  height:6px;
   border-radius:50%;
   background:var(--safe);
 }
 .sync-pill.stale .sync-dot{background:var(--critical)}
-.sync-pill.stale{color:var(--critical);border-color:var(--critical-border);background:var(--critical-bg)}
-
-.navstrip{
-  background:var(--surface);
-  border-bottom:1px solid var(--border);
-}
-.nav-tabs{
-  display:flex;
-  align-items:center;
-  gap:4px;
-  overflow-x:auto;
-  scrollbar-width:none;
-}
-.nav-tabs::-webkit-scrollbar{display:none}
-.tab-btn{
-  appearance:none;
-  border:0;
-  background:none;
-  font-family:inherit;
-  font-size:13.5px;
-  font-weight:500;
-  color:var(--ink-secondary);
-  padding:11px 14px;
-  border-bottom:2px solid transparent;
-  cursor:pointer;
-  white-space:nowrap;
-  transition:color .12s ease,border-color .12s ease,background .12s ease;
-}
-.tab-btn:hover{color:var(--ink);background:var(--surface-alt)}
-.tab-btn.active{
-  color:var(--accent);
-  font-weight:600;
-  border-bottom-color:var(--accent);
-}
+.sync-pill.stale{color:var(--critical)}
 
 /* Main Layout */
-.container{padding:26px 0 56px}
+@keyframes aayvir-enter{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:none}}
 .view{display:none}
-.view.active{display:block}
+.view.active{display:block;animation:aayvir-enter .14s ease-out}
 
 .page-head{
   display:flex;
@@ -284,132 +354,187 @@ pre{
   justify-content:space-between;
   gap:16px;
   flex-wrap:wrap;
-  margin-bottom:22px;
+  padding-bottom:18px;
+  border-bottom:2px solid var(--border-strong);
+  margin-bottom:24px;
 }
-.page-kicker{
-  font-family:var(--font-mono);
-  font-size:11.5px;
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:0.08em;
-  color:var(--accent);
-  margin-bottom:4px;
-}
-h1,h2{
+.page-kicker{display:none}
+h1,h2,h3{
+  font-family:var(--font-display);
   margin:0;
   font-weight:600;
   letter-spacing:-0.025em;
   color:var(--ink);
 }
-h1{font-size:26px;line-height:1.2}
-h2{font-size:19px;line-height:1.3}
-h3{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--ink)}
+h1{font-size:24px;line-height:1.18}
+h2{font-size:18px;line-height:1.25}
+h3{margin:0 0 8px;font-size:14px;font-weight:600;letter-spacing:-0.01em}
 .lead{margin:4px 0 0;color:var(--muted);font-size:13.5px;max-width:74ch}
 
 .anchor-nav{
   display:flex;
-  gap:16px;
+  gap:18px;
   flex-wrap:wrap;
-  padding:10px 14px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  margin-bottom:22px;
-  font-size:13px;
+  padding:0 0 14px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:24px;
+  font-size:12.5px;
 }
-.anchor-nav a{color:var(--ink-secondary);font-weight:500}
-.anchor-nav a:hover{color:var(--accent)}
+.anchor-nav a{color:var(--muted);font-weight:500}
+.anchor-nav a:hover{color:var(--ink)}
 
-/* Cards & Grids */
+/* Three-Tier Section & Sub-Section Hierarchy */
 .card{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-lg);
-  padding:20px;
-  box-shadow:var(--shadow);
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:0;
+  box-shadow:none;
   max-width:100%;
   overflow-x:hidden;
 }
-.card + .card,.section-block + .section-block{margin-top:20px}
-.section-block{scroll-margin-top:78px;margin-top:28px}
-.section-head{
-  display:flex;
-  align-items:flex-end;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
+/* Level 1: Major Sections */
+.view > .card + .card,.section-block{
+  scroll-margin-top:64px;
+  margin-top:40px;
+  padding-top:28px;
+  border-top:2px solid var(--border-strong);
 }
-.card-head{
+#sec-predictions.section-block{margin-top:0;padding-top:0;border-top:0}
+.section-head,
+.section-block > .card > .card-head,
+.view > .card > .card-head{
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:12px;
   flex-wrap:wrap;
-  margin-bottom:14px;
+  border-left:3px solid var(--accent);
+  padding-left:12px;
+  margin-bottom:18px;
 }
-.card-title{font-size:15.5px;font-weight:600;color:var(--ink);margin:0}
-.card-sub{font-size:13px;color:var(--muted);margin:2px 0 0}
+.view > .card > h3{
+  font-size:17px;
+  border-left:3px solid var(--accent);
+  padding-left:12px;
+  margin-bottom:12px;
+}
+.section-head h2,.section-block > .card > .card-head h2,.view > .card > .card-head h2,.view > .card > .card-head h3{
+  font-size:17.5px;
+  margin:0;
+}
 
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
-.grid-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr);gap:18px;align-items:start}
-#sys-status .table-wrap{max-height:none}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.kpi-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
-.kpi-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.kpi-row-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:18px}
-.pipeline-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.pipeline-step{
-  background:var(--surface);
+/* Level 2: Sub-sections inside Major Sections (split grid panes & nested cards) */
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.grid-split{display:grid;grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.grid-2 > .card,.grid-split > .card{
+  background:var(--bg);
   border:1px solid var(--border);
   border-radius:var(--radius);
-  padding:12px 14px;
+  padding:18px 20px;
 }
-.pipeline-num{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:0.06em}
+.grid-2 > .card > h3,.grid-split > .card > h3,
+.grid-2 > .card > .card-head,.grid-split > .card > .card-head{
+  padding-bottom:10px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+/* Level 3: Nested sub-blocks inside an existing Section */
+.section-block > .card + .card,.sub-block{
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px dashed var(--border-strong);
+}
+.section-block > .card + .card > h3,
+.section-block > .card + .card > .card-head h3,
+.sub-block > h3{
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  border-left:0;
+  padding-left:0;
+}
+#sys-status .table-wrap,#mon-policies .table-wrap,#mon-cases .table-wrap,#ph-catalogue .table-wrap,#tools-bench .table-wrap,#sl-feedback-table .table-wrap,#sl-patterns-table .table-wrap{max-height:none}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kpi-row,.kpi-row-3,.kpi-row-5{
+  display:grid;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:24px;
+}
+.kpi-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kpi-row-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi-row-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kpi-row > .kpi + .kpi,.kpi-row-3 > .kpi + .kpi,.kpi-row-5 > .kpi + .kpi{border-left:1px solid var(--border)}
+.pipeline-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  margin-bottom:22px;
+}
+.pipeline-step{
+  padding:14px 16px;
+}
+.pipeline-step + .pipeline-step{border-left:1px solid var(--border)}
+.pipeline-num{font-family:var(--font-mono);font-size:10.5px;font-weight:600;color:var(--accent)}
 .pipeline-title{font-size:13.5px;font-weight:600;color:var(--ink);margin-top:3px}
-.pipeline-desc{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.4}
+.pipeline-desc{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.4}
 .kpi{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius-lg);
-  padding:15px 18px;
-  box-shadow:var(--shadow);
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:16px 20px;
 }
+.kpi:first-child{padding-left:0}
 .kpi-label{
   font-size:12px;
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:0.05em;
+  font-weight:500;
   color:var(--muted);
 }
 .kpi-val{
   font-family:var(--font-mono);
-  font-size:24px;
+  font-size:26px;
   font-weight:600;
   color:var(--ink);
   margin-top:4px;
-  line-height:1.15;
+  line-height:1.1;
+  font-variant-numeric:tabular-nums;
 }
 .kpi-note{font-size:12px;color:var(--muted);margin-top:4px}
 
-/* Badges */
+/* Quiet Dot Indicators */
 .badge{
   display:inline-flex;
   align-items:center;
-  gap:5px;
-  padding:3px 9px;
-  border-radius:999px;
-  font-size:12px;
-  font-weight:600;
-  border:1px solid transparent;
-  line-height:1.3;
+  gap:6px;
+  padding:0;
+  border:0;
+  background:transparent;
+  font-size:12.5px;
+  font-weight:500;
+  color:var(--ink-secondary);
+  line-height:1.4;
   white-space:nowrap;
 }
-.badge-safe{color:var(--safe);background:var(--safe-bg);border-color:var(--safe-border)}
-.badge-critical{color:var(--critical);background:var(--critical-bg);border-color:var(--critical-border)}
-.badge-warn{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-border)}
-.badge-neutral{color:var(--ink-secondary);background:var(--neutral-bg);border-color:var(--neutral-border)}
-.badge-accent{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-border)}
+.badge::before{
+  content:'';
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--muted);
+  flex-shrink:0;
+}
+.badge-safe{color:var(--safe)}
+.badge-safe::before{background:var(--safe)}
+.badge-critical{color:var(--critical)}
+.badge-critical::before{background:var(--critical)}
+.badge-warn{color:var(--warn)}
+.badge-warn::before{background:var(--warn)}
+.badge-neutral{color:var(--muted)}
+.badge-neutral::before{background:var(--border-strong)}
+.badge-accent{color:var(--accent)}
+.badge-accent::before{background:var(--accent)}
 
 /* Notices */
 .notice{
@@ -447,8 +572,9 @@ h3{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--ink)}
 }
 .btn:hover:not(:disabled){background:var(--surface-alt);border-color:#9ca3af;text-decoration:none}
 .btn:disabled{opacity:0.5;cursor:not-allowed}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn-primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn-primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn-primary:hover:not(:disabled){opacity:0.86;background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn-primary .spinner{border-color:rgba(127,127,127,0.35);border-top-color:var(--bg)}
 .btn-danger{background:var(--critical-bg);border-color:var(--critical-border);color:var(--critical)}
 .btn-danger:hover:not(:disabled){background:var(--critical);border-color:var(--critical);color:#fff}
 .btn-sm{padding:5px 10px;font-size:12.5px}
@@ -474,7 +600,9 @@ select,input[type="text"],input[type="number"],input[type="date"]{
 }
 select:focus,input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
-.field{margin-bottom:14px}
+.field,.field-group{margin-bottom:14px}
+.field-group label{display:block;font-size:12.5px;font-weight:600;color:var(--ink-secondary);margin-bottom:5px}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .field-inline{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
 .filter-bar{
   display:grid;
@@ -545,15 +673,15 @@ figcaption{
   font-size:13px;
 }
 .score-bar-track{
-  height:8px;
+  height:6px;
   background:var(--neutral-bg);
-  border-radius:999px;
+  border-radius:2px;
   overflow:hidden;
 }
 .score-bar-fill{
   height:100%;
   background:var(--accent);
-  border-radius:999px;
+  border-radius:2px;
 }
 .score-val{
   font-family:var(--font-mono);
@@ -565,10 +693,12 @@ figcaption{
 /* Tables */
 .table-wrap{
   overflow:auto;
-  max-height:400px;
+  max-height:440px;
   border:1px solid var(--border);
   border-radius:var(--radius);
-  background:var(--surface);
+  background:var(--bg);
+  scrollbar-width:thin;
+  scrollbar-color:var(--border-strong) transparent;
 }
 table{
   width:100%;
@@ -578,26 +708,37 @@ table{
   font-variant-numeric:tabular-nums;
 }
 th,td{
-  padding:10px 12px;
+  padding:8px 9px;
   border-bottom:1px solid var(--border);
-  vertical-align:top;
+  vertical-align:middle;
+  line-height:1.4;
 }
 th{
   position:sticky;
   top:0;
-  z-index:1;
+  z-index:2;
   background:var(--surface-alt);
-  font-size:11.5px;
+  border-bottom:1px solid var(--border);
+  font-family:var(--font-mono);
+  font-size:11px;
   font-weight:600;
   text-transform:uppercase;
-  letter-spacing:0.04em;
+  letter-spacing:0.05em;
   color:var(--muted);
   white-space:nowrap;
 }
+th.th-num{text-align:right}
+td.cell-nowrap{white-space:nowrap}
+td.cell-mono{font-family:var(--font-mono);font-size:12px;color:var(--ink-secondary);white-space:nowrap}
+td.cell-num{font-family:var(--font-mono);font-size:12.5px;text-align:right;white-space:nowrap;color:var(--ink)}
+td.cell-wrap{min-width:140px;max-width:340px;white-space:normal;color:var(--ink-secondary);line-height:1.42;vertical-align:top}
+td.cell-key{width:190px;white-space:nowrap;color:var(--muted);font-weight:500;vertical-align:top}
+td.cell-val{white-space:normal;word-break:break-word;color:var(--ink);vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(127,127,127,0.025)}
 tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:var(--row-hover)}
+tbody tr:hover td{background:var(--row-hover)}
 tbody tr.clickable{cursor:pointer}
-tbody tr.selected-row{background:var(--accent-soft)}
+tbody tr.selected-row td{background:var(--accent-soft)}
 .Safe{color:var(--safe);font-weight:600}
 .Critical{color:var(--critical);font-weight:600}
 .Unverified{color:var(--muted);font-weight:600}
@@ -632,11 +773,15 @@ tbody tr.selected-row{background:var(--accent-soft)}
   align-items:stretch;
   margin:10px 0 16px;
   min-height:28px;
+  overflow-x:auto;
+  scrollbar-width:none;
 }
+.timeline-strip::-webkit-scrollbar{display:none}
 .tl-tick{
-  flex:1;
-  min-width:4px;
+  flex:1 0 8px;
+  min-width:6px;
   max-width:32px;
+  min-height:24px;
   border:0;
   border-radius:3px;
   cursor:pointer;
@@ -646,8 +791,8 @@ tbody tr.selected-row{background:var(--accent-soft)}
 .tl-tick.active{outline:2px solid var(--ink);outline-offset:1px}
 .stacked-bar{
   display:flex;
-  height:10px;
-  border-radius:999px;
+  height:8px;
+  border-radius:2px;
   overflow:hidden;
   background:var(--neutral-bg);
   margin:10px 0;
@@ -656,8 +801,8 @@ tbody tr.selected-row{background:var(--accent-soft)}
 /* CSS Bar Breakdowns for Monitor */
 .hbar-list{display:flex;flex-direction:column;gap:10px}
 .hbar-row{display:grid;grid-template-columns:130px 1fr 48px;gap:10px;align-items:center;font-size:13px}
-.hbar-track{height:10px;background:var(--neutral-bg);border-radius:999px;overflow:hidden}
-.hbar-fill{height:100%;border-radius:999px;background:var(--accent)}
+.hbar-track{height:8px;background:var(--neutral-bg);border-radius:2px;overflow:hidden}
+.hbar-fill{height:100%;border-radius:2px;background:var(--accent)}
 
 /* Action Checkbox Grid */
 .action-checks{
@@ -669,10 +814,11 @@ tbody tr.selected-row{background:var(--accent-soft)}
 
 /* Terminal log */
 .console-log{
-  background:#111827;
-  color:#d1d5db;
+  background:#0c0d0f;
+  color:#d9d6ce;
+  border:1px solid var(--border);
   font-family:var(--font-mono);
-  font-size:12.5px;
+  font-size:12px;
   padding:14px;
   border-radius:var(--radius);
   min-height:110px;
@@ -680,9 +826,9 @@ tbody tr.selected-row{background:var(--accent-soft)}
   overflow:auto;
   line-height:1.55;
 }
-.console-log .ok{color:#5eead4}
-.console-log .err{color:#fca5a5}
-.console-log .info{color:#93c5fd}
+.console-log .ok{color:#34d399}
+.console-log .err{color:#fb7185}
+.console-log .info{color:#60a5fa}
 
 /* Modal & Toast */
 .modal-backdrop{
@@ -742,13 +888,14 @@ details.clean-details[open] summary{margin-bottom:10px}
 
 footer{
   border-top:1px solid var(--border);
-  background:var(--surface);
-  padding:16px 0;
-  font-size:12.5px;
+  background:var(--bg);
+  padding:16px 32px;
+  font-size:12px;
   color:var(--muted);
 }
 .footer-inner{
-  width:min(1260px,calc(100% - 32px));
+  width:100%;
+  max-width:1360px;
   margin:0 auto;
   display:flex;
   justify-content:space-between;
@@ -757,18 +904,34 @@ footer{
 }
 
 @media(max-width:960px){
-  .grid-2,.grid-split,.grid-3,.kpi-row,.kpi-row-3,.kpi-row-5,.pipeline-grid{grid-template-columns:minmax(0,1fr)}
+  .app-shell{grid-template-columns:minmax(0,1fr);height:auto;overflow:visible;width:100%;max-width:100vw}
+  .sidebar{height:auto;width:100%;max-width:100vw;min-width:0;border-right:0;border-bottom:1px solid var(--border);padding:12px 14px;overflow:hidden}
+  .sidebar-head{padding:0 0 10px;margin-bottom:8px}
+  .nav-tabs{flex-direction:row;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;gap:4px;flex:0 0 auto;width:100%;max-width:100%;min-width:0}
+  .nav-tabs::-webkit-scrollbar{display:none}
+  .nav-group{display:none}
+  .tab-btn{width:auto;flex-shrink:0}
+  .tab-btn.active{box-shadow:inset 0 -2px 0 var(--accent)}
+  .sidebar-foot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-top:10px;margin-top:8px;gap:8px;width:100%;max-width:100%;min-width:0}
+  .sidebar-actions{flex-direction:row;flex-wrap:wrap;gap:6px;max-width:100%}
+  .sidebar-actions .btn{width:auto}
+  .workspace{height:auto;overflow-y:visible;min-height:0;width:100%;max-width:100vw;min-width:0;overflow-x:clip}
+  .topbar-inner{padding:8px 14px;flex-wrap:wrap;gap:6px;min-width:0}
+  .container,footer{padding-left:14px;padding-right:14px;min-width:0;max-width:100%}
+  .view,.lead,.page-head,.anchor-nav{min-width:0;max-width:100%}
+  .grid-2,.grid-split,.grid-3,.kpi-row,.kpi-row-3,.kpi-row-5,.pipeline-grid,.field-row{grid-template-columns:minmax(0,1fr)}
+  .kpi-row > .kpi + .kpi,.kpi-row-3 > .kpi + .kpi,.kpi-row-5 > .kpi + .kpi,.pipeline-step + .pipeline-step{border-left:0;border-top:1px solid var(--border)}
+  .kpi{padding:14px 0}
   .sample-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
   .score-row,.hbar-row{grid-template-columns:105px 1fr 48px}
-  h1{font-size:22px}
-  .brand-sep,.brand-sub{display:none}
-  .topbar-right{gap:6px;width:100%;justify-content:flex-start}
-  .sync-pill{font-size:11px;padding:3px 8px}
+  .anchor-nav{gap:10px 14px}
+  h1{font-size:21px}
 }
 @media print{
-  .topbar,.navstrip,.anchor-nav,.btn,select,.toast-area{display:none!important}
+  .sidebar,.topbar,.anchor-nav,.btn,select,.toast-area{display:none!important}
+  .app-shell,.workspace{display:block;height:auto!important;overflow:visible!important}
   .table-wrap{max-height:none;overflow:visible}
   figure{break-inside:avoid}
 }
@@ -776,47 +939,66 @@ footer{
 </head>
 <body data-default-view="report">
 <div id="page-loader" class="page-loader" role="status" aria-live="polite">
-  <svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
-    <path fill="#0f5c54" d="M16 2 30 28H22.5L16 15.5 9.5 28H2Z"/>
-    <circle cx="16" cy="25.5" r="2.8" fill="#b45309"/>
+  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+    <path fill="currentColor" style="color:var(--ink)" d="M16 2 30 28H22.5L16 15.5 9.5 28H2Z"/>
+    <circle cx="16" cy="25.5" r="2.8" fill="var(--accent)"/>
   </svg>
   <span class="spinner spinner-lg"></span>
-  <span class="page-loader-label">Loading lab telemetry…</span>
+  <span class="page-loader-label">Loading telemetry…</span>
 </div>
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
-        <path fill="#0f5c54" d="M16 2 30 28H22.5L16 15.5 9.5 28H2Z"/>
-        <circle cx="16" cy="25.5" r="2.8" fill="#b45309"/>
-      </svg>
-      <span class="brand-name">AAYVIR</span>
-      <span class="brand-sep">/</span>
-      <span class="brand-sub">Simulated Intrusion Response Lab</span>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" style="color:var(--ink)" d="M16 2 30 28H22.5L16 15.5 9.5 28H2Z"/>
+          <circle cx="16" cy="25.5" r="2.8" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">AAYVIR</span>
+      </div>
+      <span class="brand-sub">Simulated Defence Lab</span>
     </div>
-    <div class="topbar-right">
-      <span id="sync" class="sync-pill" role="status"><span class="sync-dot"></span><span id="sync-text">Connecting…</span></span>
-      <span id="safety-badge" class="badge badge-neutral">Checking safety…</span>
-      <button id="btn-theme" class="btn btn-sm" type="button" aria-label="Toggle color theme">Dark theme</button>
-      <button id="btn-safety-toggle" class="btn btn-sm" type="button">Pause simulations</button>
-    </div>
-  </div>
-  <nav class="navstrip" aria-label="Workspace views">
-    <div class="nav-inner nav-tabs" id="main-tabs">
+
+    <nav class="nav-tabs" id="main-tabs" aria-label="Workspace views">
+      <div class="nav-group">Observatory</div>
       <button class="tab-btn active" type="button" data-view="report">Live Report</button>
-      <button class="tab-btn" type="button" data-view="demo">Run Demo</button>
       <button class="tab-btn" type="button" data-view="monitor">Monitor</button>
       <button class="tab-btn" type="button" data-view="policies">Policy Health</button>
+
+      <div class="nav-group">Simulation &amp; Defence</div>
+      <button class="tab-btn" type="button" data-view="demo">Run Demo</button>
       <button class="tab-btn" type="button" data-view="scenarios">Scenarios</button>
-      <button class="tab-btn" type="button" data-view="selflearning">Self-Learning</button>
       <button class="tab-btn" type="button" data-view="deception">Honeypot</button>
+
+      <div class="nav-group">Adaptation</div>
+      <button class="tab-btn" type="button" data-view="selflearning">Self-Learning</button>
       <button class="tab-btn" type="button" data-view="cases">Review Cases</button>
+
+      <div class="nav-group">Records</div>
       <button class="tab-btn" type="button" data-view="history">Incident History</button>
       <button class="tab-btn" type="button" data-view="tools">Reports &amp; Tools</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <span id="safety-badge" class="badge badge-neutral">Checking safety…</span>
+      <div class="sidebar-actions">
+        <button id="btn-theme" class="btn btn-sm" type="button" aria-label="Toggle color theme">Dark theme</button>
+        <button id="btn-safety-toggle" class="btn btn-sm" type="button">Pause simulations</button>
+      </div>
     </div>
-  </nav>
-  <div id="top-progress" class="top-progress" aria-hidden="true"></div>
-</header>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <span id="topbar-view-name" class="topbar-title">Live Report</span>
+        <div class="topbar-right">
+          <span id="sync" class="sync-pill" role="status"><span class="sync-dot"></span><span id="sync-text">Connecting…</span></span>
+        </div>
+      </div>
+      <div id="top-progress" class="top-progress" aria-hidden="true"></div>
+    </header>
 
 <main class="container">
   <div id="global-pause-banner" class="notice warn" style="display:none"></div>
@@ -1115,40 +1297,49 @@ footer{
       <div class="kpi"><div class="kpi-label">Observed</div><div class="kpi-val" id="mon-observed">0</div></div>
     </div>
 
-    <div class="grid-2" style="margin-bottom:20px">
-      <div class="card">
-        <h3>Detections by family</h3>
-        <div id="mon-families" class="hbar-list"></div>
-      </div>
-      <div class="card">
-        <h3>Severity distribution</h3>
-        <div id="mon-severities" class="hbar-list"></div>
-      </div>
-    </div>
-
-    <div id="mon-rotation-note" class="notice" style="display:none"></div>
-
-    <div class="card">
-      <div class="card-head">
-        <div><h3 style="margin:0">Latest incidents</h3><p class="card-sub">Most recent 10 recorded events.</p></div>
-      </div>
-      <div id="mon-recent"></div>
-    </div>
-
-    <div class="grid-2" style="margin-top:20px">
-      <div class="card">
-        <h3>Active policies</h3>
-        <div id="mon-policies"></div>
-      </div>
-      <div class="card">
-        <h3>Recent case decisions</h3>
-        <div id="mon-cases"></div>
+    <div class="section-block" style="margin-top:0;padding-top:0;border-top:0">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Detections by family</h3>
+          <div id="mon-families" class="hbar-list"></div>
+        </div>
+        <div class="card">
+          <h3>Severity distribution</h3>
+          <div id="mon-severities" class="hbar-list"></div>
+        </div>
       </div>
     </div>
 
-    <div class="card" style="margin-top:20px">
-      <h3>Recent scenario runs</h3>
-      <div id="mon-scenarios"></div>
+    <div id="mon-rotation-note" class="notice" style="display:none;margin-top:20px"></div>
+
+    <div class="section-block">
+      <div class="card">
+        <div class="card-head">
+          <div><h2 style="margin:0">Latest incidents</h2><p class="card-sub">Most recent 10 recorded events.</p></div>
+        </div>
+        <div id="mon-recent"></div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="section-head"><div><h2>Policies &amp; adaptive cases</h2></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Active policies</h3>
+          <div id="mon-policies"></div>
+        </div>
+        <div class="card">
+          <h3>Recent case decisions</h3>
+          <div id="mon-cases"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block">
+      <div class="card">
+        <div class="card-head"><div><h2 style="margin:0">Recent scenario runs</h2></div></div>
+        <div id="mon-scenarios"></div>
+      </div>
     </div>
   </section>
 
@@ -1340,33 +1531,38 @@ footer{
     </div>
 
     <!-- SECTION A: WHAT THE MODEL LEARNED -->
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">Model self-learning (learned from missed detections)</h2>
-          <p class="card-sub">Missed or misclassified attacks are automatically calibrated and gated against benign regression traffic.</p>
+    <div class="section-block">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Model self-learning (learned from missed detections)</h2>
+            <p class="card-sub">Missed or misclassified attacks are automatically calibrated and gated against benign regression traffic.</p>
+          </div>
         </div>
-      </div>
-      <div id="sl-feedback-table"></div>
-      <div id="sl-gaps-wrap" style="margin-top:16px;display:none">
-        <h3 style="margin-bottom:8px">Pending or safety-gated detection gaps</h3>
-        <div id="sl-gaps-table"></div>
+        <div id="sl-feedback-table"></div>
+        <div id="sl-gaps-wrap" class="sub-block" style="display:none">
+          <h3 style="margin-bottom:8px">Pending or safety-gated detection gaps</h3>
+          <div id="sl-gaps-table"></div>
+        </div>
       </div>
     </div>
 
     <!-- SECTION B: WHAT THE SYSTEM LEARNED FROM POLICY FAILURES -->
-    <div class="card" style="margin-top:18px">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">Policy &amp; control self-learning (learned from control failures)</h2>
-          <p class="card-sub">Recurring failures across Firewall, Endpoint, and IDS controls and the countermeasures learned automatically.</p>
+    <div class="section-block">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Policy &amp; control self-learning (learned from control failures)</h2>
+            <p class="card-sub">Recurring failures across Firewall, Endpoint, and IDS controls and the countermeasures learned automatically.</p>
+          </div>
+        </div>
+        <div class="sub-block" style="margin-top:0;padding-top:0;border-top:0">
+          <h3 style="margin-bottom:8px">Tracked failure patterns</h3>
+          <div id="sl-patterns-table"></div>
         </div>
       </div>
-      <h3 style="margin-bottom:8px">Tracked failure patterns</h3>
-      <div id="sl-patterns-table"></div>
-    </div>
 
-    <div class="grid-split" style="margin-top:18px">
+      <div class="grid-split" style="margin-top:22px">
       <div class="card">
         <div class="card-head">
           <div>
@@ -1387,6 +1583,7 @@ footer{
         <div id="sl-detail-body">
           <div class="notice">No policy failures recorded yet.</div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -1412,30 +1609,33 @@ footer{
       <div class="kpi"><div class="kpi-label">Auto-learned probes</div><div class="kpi-val Safe" id="hp-learned">0</div><div class="kpi-note">Added to model memory</div></div>
     </div>
 
-    <div class="grid-2" style="margin-bottom:18px">
-      <div class="card" style="border-left:3px solid var(--safe)">
-        <div class="card-head">
-          <div>
-            <div class="page-kicker">Zone A · Secured Core</div>
-            <h3>Internal protected system</h3>
+    <div class="section-block" style="margin-top:0;padding-top:0;border-top:0">
+      <div class="section-head"><div><h2>Security zones</h2></div></div>
+      <div class="grid-2">
+        <div class="card" style="border-top:2px solid var(--safe)">
+          <div class="card-head">
+            <div>
+              <h3>Internal protected system</h3>
+            </div>
+            <span class="badge badge-safe">Isolated &amp; locked</span>
           </div>
-          <span class="badge badge-safe">Isolated &amp; locked</span>
+          <div id="hp-internal-card" class="meta-line">Loading internal vault status…</div>
         </div>
-        <div id="hp-internal-card" class="meta-line">Loading internal vault status…</div>
-      </div>
-      <div class="card" style="border-left:3px solid var(--warn)">
-        <div class="card-head">
-          <div>
-            <div class="page-kicker">Zone B · Deception Sink</div>
-            <h3>External honeypot system</h3>
+        <div class="card" style="border-top:2px solid var(--warn)">
+          <div class="card-head">
+            <div>
+              <h3>External honeypot system</h3>
+            </div>
+            <span class="badge badge-warn">Serving dummy data</span>
           </div>
-          <span class="badge badge-warn">Serving dummy data</span>
+          <div id="hp-decoy-card" class="meta-line">Loading external honeypot status…</div>
         </div>
-        <div id="hp-decoy-card" class="meta-line">Loading external honeypot status…</div>
       </div>
     </div>
 
-    <div class="grid-2" style="margin-bottom:18px">
+    <div class="section-block">
+      <div class="section-head"><div><h2>Interactive routing verification</h2></div></div>
+      <div class="grid-2">
       <div class="card">
         <h3>Test access routing</h3>
         <p class="card-sub" style="margin-bottom:12px">Run a trusted request or an intrusion scenario to verify whether traffic reaches the internal vault or gets trapped into the external honeypot.</p>
@@ -1492,14 +1692,16 @@ footer{
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-head">
-        <div>
-          <h3>Honeypot captures &amp; authorized audit log</h3>
-          <p class="card-sub">Every access check records the served zone, canary watermark, alias state, and internal protection status.</p>
+    <div class="section-block">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Honeypot captures &amp; authorized audit log</h2>
+            <p class="card-sub">Every access check records the served zone, canary watermark, alias state, and internal protection status.</p>
+          </div>
         </div>
+        <div id="hp-events-table"></div>
       </div>
-      <div id="hp-events-table"></div>
     </div>
   </section>
 
@@ -1519,17 +1721,15 @@ footer{
     </div>
 
     <div id="cases-workspace" style="display:none">
-      <div class="card">
-        <div class="grid-2" style="align-items:end">
-          <div class="field" style="margin-bottom:0">
-            <label class="field-label" for="case-select">Choose a saved case</label>
-            <select id="case-select"></select>
-          </div>
-          <div id="case-badges" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"></div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--border)">
+        <div class="field" style="flex:1;min-width:260px;max-width:520px;margin-bottom:0">
+          <label class="field-label" for="case-select">Choose a saved case</label>
+          <select id="case-select"></select>
         </div>
+        <div id="case-badges" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end"></div>
       </div>
 
-      <div class="grid-split" style="margin-top:18px">
+      <div class="grid-split" style="margin-top:24px">
         <div class="card">
           <h3>Case summary &amp; controls</h3>
           <div id="case-summary"></div>
@@ -1660,7 +1860,7 @@ footer{
       </div>
     </div>
 
-    <div class="card" style="margin-top:18px">
+    <div class="card">
       <div class="card-head">
         <div>
           <h3 style="margin:0">Demo acceptance report (T1–T10)</h3>
@@ -1676,7 +1876,7 @@ footer{
       <div id="acc-table"></div>
     </div>
 
-    <div class="card" style="margin-top:18px">
+    <div class="card">
       <div class="card-head">
         <div>
           <h3 style="margin:0">Model results</h3>
@@ -1687,7 +1887,7 @@ footer{
       <div id="tools-bench"></div>
     </div>
 
-    <div class="card" style="margin-top:18px">
+    <div class="card">
       <h3>Lab checks</h3>
       <p class="card-sub" style="margin-bottom:14px">Exercise individual simulated controls and configured safety boundaries.</p>
       <div class="grid-3">
@@ -1721,7 +1921,7 @@ footer{
       <div id="lab-alias-table" style="margin-top:12px"></div>
     </div>
 
-    <div class="card" style="margin-top:18px">
+    <div class="card">
       <h3>Delete old records</h3>
       <p class="card-sub" style="margin-bottom:14px">Preview eligible records before confirming permanent deletion.</p>
       <div class="grid-2">
@@ -1752,6 +1952,8 @@ footer{
     <span>Safety outcomes apply to recorded lab checks only.</span>
   </div>
 </footer>
+  </div>
+</div>
 
 <!-- Safety Pause / Resume Modal -->
 <div id="modal-safety" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-safety-title">
@@ -2000,6 +2202,20 @@ function outcomeBadge(outcome) {
   return badge(outcome, cls);
 }
 
+const _COL_MONO = new Set([
+  'utc','time utc','trained at','id','incident','incident id','case','scenario',
+  'adaptation id','source incident','alias','retired alias','new alias','canary',
+  'version','trigger','policy','test'
+]);
+const _COL_NUM = new Set([
+  'internal f1','external f1','score','top score','adapted score','confidence',
+  'dummy rows','records','total','count','runs','cases','failures'
+]);
+const _COL_WRAP = new Set([
+  'reason','detail','summary','before failure','actions','finding',
+  'diagnosis','pattern','proposed controls','original controls','note','benign verification'
+]);
+
 function renderTable(target, headers, rows, emptyText = 'No records yet.', onRowClick = null, activeIndex = -1) {
   const root = typeof target === 'string' ? el(target) : target;
   root.replaceChildren();
@@ -2011,15 +2227,19 @@ function renderTable(target, headers, rows, emptyText = 'No records yet.', onRow
     root.append(p);
     return;
   }
+  const lowerHeaders = headers.map(h => String(h).trim().toLowerCase());
+  const isKV = headers.length === 2 && ['property','field','feature','key'].includes(lowerHeaders[0]);
+
   const wrap = document.createElement('div');
   wrap.className = 'table-wrap';
   const tbl = document.createElement('table');
   const head = tbl.createTHead().insertRow();
-  for (const h of headers) {
+  lowerHeaders.forEach((hl, cIdx) => {
     const th = document.createElement('th');
-    th.textContent = h;
+    th.textContent = headers[cIdx];
+    if (!isKV && (_COL_NUM.has(hl) || hl.endsWith(' f1') || hl.endsWith(' score'))) th.className = 'th-num';
     head.append(th);
-  }
+  });
   const body = tbl.createTBody();
   rows.forEach((row, idx) => {
     const tr = body.insertRow();
@@ -2027,12 +2247,25 @@ function renderTable(target, headers, rows, emptyText = 'No records yet.', onRow
       tr.className = 'clickable' + (idx === activeIndex ? ' selected-row' : '');
       tr.onclick = () => onRowClick(idx);
     }
-    for (const val of row) {
+    row.forEach((val, cIdx) => {
       const td = tr.insertCell();
+      const hl = lowerHeaders[cIdx] || '';
       if (val instanceof Node) td.append(val);
       else td.textContent = val ?? '—';
-      if (val === 'Safe' || val === 'Critical' || val === 'Unverified') td.className = val;
-    }
+
+      if (isKV) {
+        td.className = cIdx === 0 ? 'cell-key' : ('cell-val' + (lowerHeaders[0] === 'feature' ? ' cell-mono' : ''));
+      } else if (_COL_NUM.has(hl) || hl.endsWith(' f1') || hl.endsWith(' score')) {
+        td.className = 'cell-num';
+      } else if (_COL_MONO.has(hl)) {
+        td.className = 'cell-mono';
+      } else if (_COL_WRAP.has(hl)) {
+        td.className = 'cell-wrap';
+      } else {
+        td.className = 'cell-nowrap';
+      }
+      if (val === 'Safe' || val === 'Critical' || val === 'Unverified') td.classList.add(val);
+    });
   });
   wrap.append(tbl);
   root.append(wrap);
@@ -2082,11 +2315,15 @@ function switchView(view, updateHash = true) {
     history.replaceState(null, '', '#' + view);
   }
   document.querySelectorAll('#main-tabs .tab-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.view === view);
+    const isActive = btn.dataset.view === view;
+    btn.classList.toggle('active', isActive);
+    if (isActive && el('topbar-view-name')) el('topbar-view-name').textContent = btn.textContent.trim();
   });
   document.querySelectorAll('main > section.view').forEach(sec => {
     sec.classList.toggle('active', sec.id === 'view-' + view);
   });
+  const ws = document.querySelector('.workspace');
+  if (updateHash && ws) ws.scrollTop = 0;
   clearInterval(monTimer); clearInterval(phTimer);
   if (view === 'report') return pollReport(true);
   if (view === 'demo') { initDemo(); return Promise.resolve(); }
@@ -2606,11 +2843,11 @@ async function loadMonitor() {
 
     const famMap = {};
     for (const [k, v] of Object.entries(c.family || {})) famMap[label(k)] = v;
-    renderHbars('mon-families', famMap, '#0f5c54');
+    renderHbars('mon-families', famMap, 'var(--accent)');
 
     const sevMap = {};
     for (const s of ['low', 'medium', 'high', 'critical']) sevMap[label(s)] = c.severity?.[s] || 0;
-    renderHbars('mon-severities', sevMap, '#b45309');
+    renderHbars('mon-severities', sevMap, 'var(--warn)');
 
     if (d.rotation) {
       el('mon-rotation-note').style.display = 'block';
@@ -2684,7 +2921,7 @@ function drawPolicyHealth() {
   const bar = el('ph-bar');
   bar.replaceChildren();
   const total = rows.length || 1;
-  [['Safe', '#0f766e'], ['Critical', '#dc2626'], ['Unverified', '#94a3b8']].forEach(([s, color]) => {
+  [['Safe', 'var(--safe)'], ['Critical', 'var(--critical)'], ['Unverified', 'var(--muted)']].forEach(([s, color]) => {
     const seg = document.createElement('div');
     seg.style.width = (100 * counts[s] / total) + '%';
     seg.style.background = color;
@@ -2699,7 +2936,7 @@ function drawPolicyHealth() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tl-tick' + (ev.id === selectedPhId ? ' active' : '');
-    btn.style.background = ev.state === 'Safe' ? '#0f766e' : ev.state === 'Critical' ? '#dc2626' : '#94a3b8';
+    btn.style.background = ev.state === 'Safe' ? 'var(--safe)' : ev.state === 'Critical' ? 'var(--critical)' : 'var(--muted)';
     btn.title = `${timeUtc(ev.time)} · ${label(ev.attack)} · ${ev.state} · ${ev.reason}`;
     btn.onclick = () => { selectedPhId = ev.id; drawPolicyHealth(); };
     tl.append(btn);

@@ -68,7 +68,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title="AAYVIR",
-    version="0.1.0",
+    version="1.0.0",
     description=(
         "Adaptive AI-Based Vulnerability and Intrusion Response "
         "(Simulation-First Prototype)"
