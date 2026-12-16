@@ -233,6 +233,29 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/api/deception/simulate
 
 ---
 
+## Cloud Deployment (Render & Vercel)
+
+### 1. Deploy Backend & Full App on Render (Required for Python/ML Runtime)
+
+AAYVIR includes [render.yaml](render.yaml) configured for Python `3.12.8` serving the FastAPI API, scikit-learn models, SQLite storage, Matplotlib charts, and Web Console:
+
+1. In Render, choose **New + -> Blueprint** (or **Web Service**) and connect `https://github.com/hemanshulabs/Aayvir`.
+2. Render reads [render.yaml](render.yaml) automatically:
+   - **Build Command**: `pip install --upgrade pip && pip install -e . && python scripts/fetch_models.py`
+   - **Start Command**: `uvicorn aayvir.api.main:app --app-dir src --host 0.0.0.0 --port $PORT`
+   - **Health Check**: `/health`
+3. Once deployed, open `https://<your-render-service>.onrender.com/` — the full UI, Honeypot, Self-Learning charts, `/portal`, and `/docs` work out-of-the-box.
+
+### 2. Optional Frontend Edge Proxy on Vercel
+
+Because Vercel Python Serverless Functions enforce a `250 MB` bundle cap (which `scikit-learn` + `pandas` + `matplotlib` exceed), [vercel.json](vercel.json) deploys the Web UI statically on Vercel's edge CDN and proxies `/api/*`, `/health`, `/portal`, and `/docs` directly to Render:
+
+1. Deploy Render first and note your `.onrender.com` URL (default service name in `render.yaml` is `https://aayvir-api.onrender.com`).
+2. If Render assigns a different subdomain, update the `destination` host in [vercel.json](vercel.json).
+3. In Vercel, **Add New -> Project**, import `hemanshulabs/Aayvir`, and deploy (Vercel automatically builds `public/index.html` from `src/aayvir/dashboard/report.html` without Python build bloat).
+
+---
+
 ## Project Layout
 
 ```text
@@ -242,7 +265,7 @@ data/interim/           Cleaned dataset partitions (excluded from Git)
 data/processed/         Contracted feature splits (excluded from Git)
 docs/                   Architecture, safety boundary, delivery evidence, testing guide
 lab/                    Docker Compose isolated lab topology & decoy/target HTTP responders
-models/registry/        Trained classifier artifacts (excluded from Git; fetched via scripts/fetch_models.py)
+models/registry/        Trained classifier artifacts (refreshable via scripts/fetch_models.py)
 scripts/                Launchers, bundle fetchers, profiling, training, acceptance checks
 src/aayvir/
   ├── adaptive/         Bypass root-cause diagnosis, scenarios, benign validation, MTD alias mapper

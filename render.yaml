@@ -11,9 +11,15 @@ services:
         value: 3.12.8
       - key: PYTHONPATH
         value: src
+      - key: AAYVIR_LAB_TRANSPORT
+        value: embedded
       - key: AAYVIR_APP_DEMO_MODE
         value: "true"
       - key: AAYVIR_SAFETY_ALLOWED_TARGETS
         value: "127.0.0.1,localhost"
+      - key: OMP_NUM_THREADS
+        value: "2"
+      - key: MPLCONFIGDIR
+        value: /tmp/matplotlib
       - key: AAYVIR_MODEL_BUNDLE_URL
         value: "https://github.com/hemanshulabs/Aayvir/releases/download/models-dev-20261213.2/aayvir-models-dev-20261213.2.tar.gz"

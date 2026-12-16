@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "mkdir -p public && cp src/aayvir/dashboard/report.html public/index.html",
+  "outputDirectory": "public",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://aayvir-api.onrender.com/api/$1"
+    },
+    {
+      "source": "/health",
+      "destination": "https://aayvir-api.onrender.com/health"
+    },
+    {
+      "source": "/portal",
+      "destination": "https://aayvir-api.onrender.com/portal"
+    },
+    {
+      "source": "/docs",
+      "destination": "https://aayvir-api.onrender.com/docs"
+    },
+    {
+      "source": "/openapi.json",
+      "destination": "https://aayvir-api.onrender.com/openapi.json"
+    }
+  ]
+}
