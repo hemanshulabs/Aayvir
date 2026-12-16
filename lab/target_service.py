@@ -16,14 +16,20 @@ class LabTargetHandler(BaseHTTPRequestHandler):
     role = os.environ.get("AAYVIR_LAB_ROLE", "target-service")
 
     def do_GET(self) -> None:  # noqa: N802
-        body = json.dumps(
-            {
-                "service": self.role,
-                "status": "ok",
-                "path": self.path,
-                "timestamp": datetime.now(timezone.utc).isoformat(),
-            }
-        ).encode("utf-8")
+        zone = "internal_system" if self.role == "protected-target-service" else "external_honeypot"
+        payload = {
+            "service": self.role,
+            "zone": zone,
+            "probe_token": self.headers.get("X-Lab-Token", "")[:32],
+            "status": "ok",
+            "path": self.path,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+        if self.path.startswith("/data/"):
+            payload["data_classification"] = (
+                "live_protected" if zone == "internal_system" else "synthetic_honeypot_dummy"
+            )
+        body = json.dumps(payload).encode("utf-8")
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))

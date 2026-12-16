@@ -2,9 +2,8 @@
 
 Starts an isolated mock target service (127.0.0.1) and the AAYVIR API inside a
 loopback-only Linux network namespace with zero default routes, emits bounded HTTP
-probe flows against the mock target, measures actual packet/byte/duration metrics,
-submits the observed flow to POST /api/analyze, verifies containment and MTD alias
-rotation, and confirms Emergency Stop halts subsequent traffic publication.
+probe flows against the mock target, estimates flow features from HTTP counts and duration,
+submits the flow to POST /api/analyze and confirms that emergency stop rejects scenarios.
 """
 
 from __future__ import annotations
@@ -33,9 +32,9 @@ def _wait_http(opener, url: str, proc: subprocess.Popen, timeout_s: float = 30.0
     deadline = monotonic() + timeout_s
     while True:
         try:
-            with opener.open(url, timeout=2) as response:
+            with opener.open(url, timeout=min(15.0, max(0.1, deadline - monotonic()))) as response:
                 return json.load(response)
-        except URLError as exc:
+        except (URLError, TimeoutError) as exc:
             if proc.poll() is not None or monotonic() >= deadline:
                 raise RuntimeError(f"Service did not become ready at {url}") from exc
             sleep(0.25)
@@ -43,8 +42,12 @@ def _wait_http(opener, url: str, proc: subprocess.Popen, timeout_s: float = 30.0
 
 def run_bounded_http_traffic(opener, target_url: str, *, count: int = 24, max_seconds: float = 5.0) -> dict:
     """Publish bounded HTTP requests exclusively to the isolated lab target."""
-    if count > 50 or max_seconds > 30.0:
+    if not 1 <= count <= 50 or not 0 < max_seconds <= 30.0:
         raise ValueError("Traffic publication exceeded lab safety bounds")
+    from urllib.parse import urlsplit
+    parsed = urlsplit(target_url)
+    if parsed.scheme != "http" or parsed.hostname != "127.0.0.1" or not parsed.port:
+        raise ValueError("Expected a fixed loopback target")
     started = monotonic()
     responses = 0
     bytes_sent = 0
@@ -132,7 +135,9 @@ def main() -> None:
             api_base = f"http://127.0.0.1:{api_port}"
             target_health = _wait_http(opener, f"{target_base}/health", target_proc)
             api_health = _wait_http(opener, f"{api_base}/health", api_proc)
-            _wait_http(opener, f"{api_base}/api/models/status", api_proc, timeout_s=45)
+            models = _wait_http(opener, f"{api_base}/api/models/status", api_proc, timeout_s=45)
+            if not models.get("ready"):
+                raise RuntimeError("Model registry unavailable")
 
             traffic = run_bounded_http_traffic(opener, target_base, count=24, max_seconds=5.0)
             analyze_req = Request(

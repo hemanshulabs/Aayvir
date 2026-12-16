@@ -56,6 +56,7 @@ class PathsConfig(BaseModel):
 class SafetyConfig(BaseModel):
     allowed_targets: list[str] = Field(default_factory=lambda: ["127.0.0.1", "localhost"])
     max_scenario_duration_seconds: int = Field(default=30, ge=1, le=300)
+    max_scenarios_per_minute: int = Field(default=60, ge=1, le=120)
     max_scenarios_per_batch: int = Field(default=5, ge=1, le=100)
     emergency_stop: bool = False
 

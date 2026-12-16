@@ -77,6 +77,35 @@ def main() -> None:
         if any(route.get("dst") == "default" for route in json.loads(routes)):
             raise SystemExit(f"Unexpected default route for {family}.")
 
+    # Start the fixed lab gateway only after proving isolation. All requests
+    # cross a real loopback socket. No caller can change its destination.
+    from wsgiref.simple_server import make_server, WSGIRequestHandler
+    from threading import Thread
+    from http.server import ThreadingHTTPServer
+    from contextlib import ExitStack
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from lab.target_service import LabTargetHandler
+    from aayvir.lab.probe import gateway
+
+    class SilentHandler(WSGIRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    os.environ["AAYVIR_LAB_TRANSPORT"] = "namespace"
+    with ExitStack() as stack:
+        servers = [stack.enter_context(make_server("127.0.0.1", 18761, gateway, handler_class=SilentHandler))]
+        for port, role in [(18762, "protected-target-service"), (18763, "mtd-decoy-zone")]:
+            handler = type("LabHandler", (LabTargetHandler,), {"role": role})
+            servers.append(stack.enter_context(ThreadingHTTPServer(("127.0.0.1", port), handler)))
+        for server in servers:
+            worker = Thread(target=server.serve_forever, daemon=True)
+            worker.start()
+            stack.callback(worker.join)
+            stack.callback(server.shutdown)
+        record_results(interfaces)
+
+
+def record_results(interfaces):
     with socket.socket() as probe:
         probe.bind(("127.0.0.1", 0))
         port = probe.getsockname()[1]
@@ -91,7 +120,14 @@ def main() -> None:
         check=True,
     )
     acceptance = json.loads(evidence.read_text(encoding="utf-8"))
+    comparison = acceptance["evidence"]["T7"]["comparison"]
+    assert comparison["baseline"]["transport"] == comparison["candidate"]["transport"] == "namespace"
+    assert comparison["baseline"]["receipt"]["service"] == "protected-target-service"
+    assert comparison["candidate"]["receipt"] is None
     summary = {
+        "original_receipt": comparison["baseline"]["receipt"],
+        "original_http": comparison["baseline"]["http_status"],
+        "candidate_http": comparison["candidate"]["http_status"],
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "kernel_release": platform.release(),
         "interfaces": interfaces,
@@ -100,7 +136,7 @@ def main() -> None:
         "http_smoke": api_result,
         "simulation_checks_passed": acceptance["passed"],
         "simulation_checks_total": acceptance["total_demonstrations"],
-        "scope": "Loopback-isolated feature-level simulation",
+        "scope": "Isolated loopback HTTP gateway and simulated control outage",
     }
     output = directory / "isolated-simulation.json"
     output.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

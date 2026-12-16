@@ -26,7 +26,8 @@ def execute_simulated_controls(
     ]
     if force_bypass:
         return Outcome.BYPASSED, results
-    if actions:
+    from aayvir.lab.probe import CONTAINMENT
+    if CONTAINMENT.intersection(actions):
         return Outcome.BLOCKED, results
     return Outcome.OBSERVED, results
 

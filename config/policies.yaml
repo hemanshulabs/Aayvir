@@ -1,18 +1,56 @@
-# Policy definitions for simulated decisions only; adapters are not connected yet.
+# Family-specific rules take precedence over severity defaults.
 policies:
+  - id: PB-OBSERVE
+    description: Record unclassified traffic without containment
+    version: 1
+    families: [unknown]
+    severities: [low, medium, high, critical]
+    actions: [increase_monitoring]
+    status: active
+  - id: PB-RECON
+    description: Limit and inspect discovery traffic
+    version: 1
+    families: [reconnaissance_scanning]
+    severities: [medium, high, critical]
+    actions: [rate_limit, increase_monitoring]
+    status: active
+  - id: PB-AVAILABILITY
+    description: Limit service load and inspect requests
+    version: 1
+    families: [dos, ddos]
+    severities: [medium, high]
+    actions: [rate_limit, increase_monitoring]
+    status: active
+  - id: PB-ENDPOINT
+    description: Isolate the protected endpoint
+    version: 1
+    families: [exploitation, infiltration, botnet]
+    severities: [medium, high, critical]
+    actions: [isolate_simulated_target, increase_monitoring]
+    status: active
+  - id: PB-ACCESS
+    description: Restrict access to the simulated service
+    version: 1
+    families: [brute_force, web_attacks]
+    severities: [medium, high, critical]
+    actions: [restrict_access, increase_monitoring]
+    status: active
   - id: PB-GENERAL-LOW
+    description: Observe low risk activity
     version: 1
     families: ["*"]
     severities: [low]
     actions: [increase_monitoring]
     status: active
   - id: PB-GENERAL-MEDIUM
+    description: Limit and monitor medium risk activity
     version: 1
     families: ["*"]
     severities: [medium]
     actions: [rate_limit, increase_monitoring]
     status: active
   - id: PB-THREAT-HIGH
+    description: Restrict and isolate elevated threats
     version: 1
     families: ["*"]
     severities: [high, critical]

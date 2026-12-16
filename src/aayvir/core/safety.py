@@ -126,3 +126,21 @@ class EmergencyStopManager:
 
 # Global singleton instance
 emergency_stop_manager = EmergencyStopManager()
+
+
+class DispatchWindow:
+    """Bound scenario volume across single, replay and batch requests per API process."""
+
+    def __init__(self):
+        from collections import deque
+        self._admitted = deque()
+        self._lock = threading.Lock()
+
+    def admit(self, count, limit, now):
+        with self._lock:
+            while self._admitted and now - self._admitted[0] >= 60:
+                self._admitted.popleft()
+            if len(self._admitted) + count > limit:
+                return False
+            self._admitted.extend([now] * count)
+            return True

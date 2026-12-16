@@ -16,12 +16,13 @@ class Base(DeclarativeBase):
     pass
 
 
-CURRENT_SCHEMA_VERSION = 4
+CURRENT_SCHEMA_VERSION = 5
 MIGRATION_DESCRIPTIONS = {
     1: "incident persistence foundation",
     2: "adaptive scenarios learning policies and MTD",
     3: "simulated control action audit",
     4: "correlated lifecycle audit stream",
+    5: "trusted alias mapping",
 }
 
 
@@ -109,6 +110,7 @@ class IncidentRepository:
         severity: str | None = None,
         outcome: str | None = None,
         policy_id: str | None = None,
+        policy_version: int | None = None,
         start_time: datetime | str | None = None,
         end_time: datetime | str | None = None,
         limit: int = 100,
@@ -122,6 +124,8 @@ class IncidentRepository:
             statement = statement.where(IncidentRecord.outcome == outcome)
         if policy_id:
             statement = statement.where(IncidentRecord.policy_id == policy_id)
+        if policy_version is not None:
+            statement = statement.where(IncidentRecord.policy_version == policy_version)
         if start_time:
             st = datetime.fromisoformat(start_time) if isinstance(start_time, str) else start_time
             statement = statement.where(IncidentRecord.created_at >= st)
@@ -130,6 +134,15 @@ class IncidentRepository:
             statement = statement.where(IncidentRecord.created_at <= et)
         with Session(self.engine) as session:
             return [record.as_dict() for record in session.scalars(statement)]
+
+    def summary(self):
+        from sqlalchemy import func
+        with Session(self.engine) as session:
+            def counts(column):
+                return dict(session.execute(select(column, func.count()).group_by(column)).all())
+            outcomes = counts(IncidentRecord.outcome)
+            return {"total": sum(outcomes.values()), "outcome": outcomes,
+                    "severity": counts(IncidentRecord.severity), "family": counts(IncidentRecord.family)}
 
     def count_before(self, cutoff: datetime, session: Session | None = None) -> int:
         from sqlalchemy import func

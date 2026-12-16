@@ -7,8 +7,7 @@ before activation. MTD exposes a rotating alias while its stable identity remain
 trusted service boundary. Dashboard and audit storage make each stage reviewable.
 
 `src/aayvir` separates API, shared domain, data preparation, ML, defence policies,
-adaptive features, virtual-lab adapters, storage, dashboard and reporting. The current
-adapter is a deterministic simulator; it makes no network changes or outbound traffic.
+adaptive features, virtual-lab adapters, storage, dashboard and reporting. The application gateway runs embedded by default. The Linux namespace test connects the gateway to a separate protected HTTP responder. See [delivery evidence](DELIVERY.md) for the trust boundary.
 
 ## Trust boundary
 

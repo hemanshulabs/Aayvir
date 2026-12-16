@@ -1,3 +1,5 @@
+> Historical reference. See [current implementation and verification](DELIVERY.md) for the December 16 changes and remaining limits.
+
 # Lab safety
 
 - Demo mode is enabled by default; targets default to loopback only (`127.0.0.1`, `localhost`).

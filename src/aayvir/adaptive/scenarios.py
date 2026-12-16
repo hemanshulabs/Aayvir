@@ -1,5 +1,7 @@
 """Bounded feature-level scenarios; this module never emits network traffic."""
 
+import json
+from pathlib import Path
 import math
 import random
 from uuid import uuid4
@@ -13,6 +15,15 @@ from aayvir.data.contracts import load_data_contracts
 class Scenario(BaseModel):
     scenario_id: str = Field(default_factory=lambda: f"SCN-{uuid4().hex[:12].upper()}")
     family: str
+    asset_criticality: int = 50
+    behavior_indicators: int = 0
+    unavailable: list[str] = Field(default_factory=list)
+    observation: dict = Field(default_factory=dict)
+    profile_version: str | None = None
+    predicted_family: str | None = None
+    diagnostic_scores: dict[str, float] = Field(default_factory=dict)
+    diagnostic_family: str | None = None
+    intended_severity: str | None = None
     target: str = "127.0.0.1"
     duration_seconds: int = Field(default=5, ge=1, le=30)
     simulated_features: dict[str, float | int]
@@ -30,6 +41,7 @@ def generate_scenario(
     variation_ratio: float = 0.1,
     seed: int = 42,
     replay_of: str | None = None,
+    preserve_counts: bool = False,
 ) -> Scenario:
     """Create a reproducible numeric variation inside the runtime data contract.
 
@@ -56,6 +68,16 @@ def generate_scenario(
             raise ValueError(f"Scenario feature {name!r} must be finite and non-negative")
         factor = 1.0 + generator.uniform(-variation_ratio, variation_ratio)
         varied[name] = max(0.0, value * factor)
+    if preserve_counts:
+        # A sampled flow keeps its integer totals. Change its clock and both
+        # rates together, respecting the same relative bound for all fields.
+        factor = generator.uniform(1 / (1 + variation_ratio), 1 + variation_ratio)
+        varied = {key: float(value) for key, value in base_features.items()}
+        varied["duration_seconds"] *= factor
+        for key in ("packets_per_second", "bytes_per_second"):
+            varied[key] /= factor
+    if not all(math.isfinite(v) for v in varied.values()):
+        raise ValueError("Scenario exceeds the numeric range")
     return Scenario(
         family=family,
         target=target,
@@ -84,3 +106,13 @@ def validate_scenario(
             f"Scenario target '{scenario.target}' is outside the configured lab allow-list: "
             f"{allowed_targets}"
         )
+
+
+def profiles():
+    return json.loads(Path("config/scenario_profiles.json").read_text(encoding="utf-8"))
+
+
+def profile_features(family, seed, policy_version):
+    data = profiles()
+    samples = data["families"][family]["examples"]
+    return samples[(seed + policy_version - 1) % len(samples)], data["version"]

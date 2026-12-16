@@ -1,3 +1,5 @@
+> Historical reference. See [current implementation and verification](DELIVERY.md) for the December 16 changes and remaining limits.
+
 # AAYVIR Isolated Lab Topology and Operational Safety Guide
 
 This document defines the official isolated virtual lab architecture, network isolation boundary, designated lab ownership, and recovery procedures required before enabling any synthetic lab traffic or real control adapter.

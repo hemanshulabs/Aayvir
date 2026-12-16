@@ -15,6 +15,7 @@ import sys
 from fastapi.testclient import TestClient
 
 from aayvir.adaptive.mtd import AliasMapper
+from aayvir.adaptive.scenarios import profiles
 from aayvir.api.main import (
     app,
     get_alias_mapper,
@@ -60,7 +61,7 @@ def run_demonstrations(report_path: Path = Path("reports/acceptance_evidence.jso
     app.dependency_overrides[get_alias_mapper] = lambda: mapper
 
     if emergency_stop_manager.is_engaged():
-        emergency_stop_manager.disengage("Demonstration setup")
+        raise RuntimeError("Emergency stop engaged")
 
     client = TestClient(app)
     results = {}
@@ -188,7 +189,14 @@ def run_demonstrations(report_path: Path = Path("reports/acceptance_evidence.jso
         assert t7_val.status_code == 200
         t7_data = t7_val.json()
         assert t7_data["validation"]["status"] == "passed"
+        comparison = t7_data["validation"]["comparison"]
+        assert comparison["baseline"]["core_reached"] and not comparison["candidate"]["core_reached"]
+        assert comparison["baseline"]["unavailable"] == comparison["candidate"]["unavailable"]
+        assert comparison["baseline_actions"] != comparison["candidate_actions"]
+        assert comparison["blocked_cases_tested"] >= 2 and not comparison["regressions"]
+        assert set(comparison["benign_outcomes"]) == {"observed"}
         results["T7"] = {
+            "comparison": comparison,
             "title": "Candidate validation shows evidence, benign regression and preserves versions",
             "status": "PASSED",
             "validation_status": t7_data["validation"]["status"],
@@ -216,6 +224,8 @@ def run_demonstrations(report_path: Path = Path("reports/acceptance_evidence.jso
         assert t8_replay.status_code == 200
         replayed_incident = t8_replay.json()["incident"]
         assert replayed_incident["outcome"] == "blocked"
+        assert replayed_incident["observation"]["unavailable"] == comparison["baseline"]["unavailable"]
+        assert not replayed_incident["observation"]["core_reached"]
         assert replayed_incident["policy_id"] == active_policy["id"]
 
         # Rollback
@@ -245,6 +255,8 @@ def run_demonstrations(report_path: Path = Path("reports/acceptance_evidence.jso
         assert rotation is not None and rotation["old_alias"] != rotation["new_alias"]
         assert "trusted-hidden-core" not in str(t9_data)
         assert mapper.resolve_for_trusted_service(rotation["new_alias"]) == "trusted-hidden-core"
+        assert client.get("/api/mtd/service/" + rotation["old_alias"]).status_code == 404
+        assert client.get("/api/mtd/service/" + rotation["new_alias"]).json()["available"]
         results["T9"] = {
             "title": "MTD rotates external alias, preserves hidden stable identity and service continuity",
             "status": "PASSED",
@@ -262,6 +274,9 @@ def run_demonstrations(report_path: Path = Path("reports/acceptance_evidence.jso
         assert inc_json.status_code == 200
         assert inc_csv.status_code == 200
         assert adaptive_json.status_code == 200
+        vendor = client.get(f"/api/reports/learning-cases/{case_id}/vendor-feedback").json()
+        assert vendor["scenario_id"] == scenario_id and vendor["applied_controls"]
+        assert vendor["evidence"]["features"] == t5_data["scenario"]["simulated_features"]
         results["T10"] = {
             "title": "Incident, policy and learning/audit reports export successfully",
             "status": "PASSED",
@@ -271,6 +286,18 @@ def run_demonstrations(report_path: Path = Path("reports/acceptance_evidence.jso
         }
         print(f" -> PASSED: Exported {len(inc_json.json())} incidents in JSON & CSV, and complete adaptive cycle bundle")
 
+        coverage = []
+        for family in profiles()["families"]:
+            sample = client.post("/api/scenarios/run", json={"family": family, "seed": 42})
+            sample.raise_for_status()
+            scenario = sample.json()["scenario"]
+            coverage.append({
+                "expected": family, "active_prediction": scenario["predicted_family"],
+                "active_match": scenario["predicted_family"] == family,
+                "diagnostic_prediction": scenario["diagnostic_family"],
+                "scores_available": len(scenario["diagnostic_scores"]),
+                "scenario_id": scenario["scenario_id"], "incident_id": scenario["incident_id"],
+            })
     finally:
         app.dependency_overrides.clear()
 
@@ -281,6 +308,8 @@ def run_demonstrations(report_path: Path = Path("reports/acceptance_evidence.jso
         "passed": 10,
         "failed": 0,
         "evidence": results,
+        "profile_checks": coverage,
+        "scope": "T1-T10 use the DDoS demo. Profile comparisons are separate, training-derived examples.",
     }
 
     report_path.parent.mkdir(parents=True, exist_ok=True)

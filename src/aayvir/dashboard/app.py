@@ -16,6 +16,7 @@ if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 
 from aayvir.core.config import load_settings
+from aayvir.dashboard import workbench, health
 
 DEFAULT_LOCAL_API_URL = "http://127.0.0.1:8000"
 DEFAULT_CLOUD_API_URL = "https://aayvir.onrender.com"
@@ -200,7 +201,7 @@ st.markdown(
     </style>
     <div class="aayvir-header">
       <h1>Aayvir</h1>
-      <p>Run a security demo, review what happened, and share the results.</p>
+      <p>Isolated defence lab &nbsp; / &nbsp; Incident review and policy testing</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -249,7 +250,7 @@ if status is None:
         manual_url = st.text_input("Aayvir API URL", value=suggested_url, key="manual_api_url_input")
         c_conn1, c_conn2 = st.columns([1, 2])
         with c_conn1:
-            if st.button("Connect / Wake API", type="primary", use_container_width=True):
+            if st.button("Connect / Wake API", type="primary", width="stretch"):
                 st.session_state["aayvir_api_url_override"] = manual_url
                 st.rerun()
         with c_conn2:
@@ -336,9 +337,17 @@ samples = {
     "Defense bypass": (DDOS_FEATURES, "Simulate a failed defense and create a case for review."),
 }
 
-demo_tab, cases_tab, history_tab, reports_tab = st.tabs(
-    ["Run a demo", "Review cases", "Incident history", "Reports & tools"]
+demo_tab, overview_tab, policy_tab, scenario_tab, cases_tab, history_tab, reports_tab = st.tabs(
+    ["Run a demo", "Monitor", "Policy health", "Scenarios", "Review cases", "Incident history", "Reports & tools"]
 )
+
+if status is not None:
+    with overview_tab:
+        workbench.monitor(api_request, family_label)
+    with policy_tab:
+        health.render(api_request, family_label)
+    with scenario_tab:
+        workbench.scenario_lab(api_request, post_simulation, family_label, can_run, loaded_models)
 
 with demo_tab:
     st.subheader("Run a simulation")
@@ -355,7 +364,7 @@ with demo_tab:
             with st.expander("Optional demo settings"):
                 criticality = st.slider("How important is the system?", 0, 100, 80)
                 indicators = st.slider("Number of suspicious signals", 0, 20, 2)
-            if st.button("Run simulation", type="primary", key="run_demo", disabled=not can_run, use_container_width=True):
+            if st.button("Run simulation", type="primary", key="run_demo", disabled=not can_run, width="stretch"):
                 st.session_state.pop("latest_demo", None)
                 with st.spinner("Running your simulation..."):
                     if sample == "Defense bypass":
@@ -394,9 +403,12 @@ with demo_tab:
                     st.write(f"**Top model score:** {incident['confidence']:.1%}")
                     st.write(f"**Defense rule:** {incident['policy_id']}")
                     st.caption(f"Incident {incident['incident_id']}")
+                    st.write(incident["reason"])
+                    if incident.get("mtd_rotation"):
+                        st.caption("Rotated alias  ?  " + incident["mtd_rotation"]["new_alias"])
                     if incident["control_actions"]:
                         actions = pd.DataFrame(incident["control_actions"])[["action", "status", "detail"]]
-                        st.dataframe(actions, hide_index=True, use_container_width=True)
+                        st.dataframe(actions, hide_index=True, width="stretch")
 
 with cases_tab:
     st.subheader("Review bypass cases")
@@ -415,7 +427,8 @@ with cases_tab:
             format_func=lambda item: f"{family_label(cases_by_id[item]['case']['family'])} / {item}",
         )
         selected_case = cases_by_id[case_id]
-        if st.button("Test suggested rule", type="primary", disabled=not can_run):
+        pending = selected_case["candidate"]["status"] == "inactive_pending_validation"
+        if st.button("Test suggested rule", type="primary", disabled=not can_run or not pending):
             with st.spinner("Testing the rule against the bypass and normal samples..."):
                 tested = post_simulation(f"/api/learning-cases/{case_id}/validate-automated")
                 if tested is not None:
@@ -438,7 +451,7 @@ with cases_tab:
         candidate = selected_case["candidate"]
         if candidate["status"] == "active":
             st.success("This rule is active in simulations.")
-        elif state == "passed":
+        elif state == "passed" and pending and validation.get("comparison"):
             confirmed = st.checkbox("Use this rule in future simulations", key=f"confirm_{case_id}", disabled=is_stopped)
             if st.button("Activate rule", disabled=is_stopped or not confirmed):
                 policy = post_simulation(
@@ -449,6 +462,7 @@ with cases_tab:
                     st.session_state["activation_message"] = f"{policy['id']} is active in simulations."
                     st.rerun()
 
+        workbench.case_actions(api_request, post_simulation, selected_case, can_run)
         with st.expander("Case details"):
             st.write(f"**Suggested rule:** {candidate['proposed_policy_id']}")
             st.write(f"**Finding:** {selected_case['case']['weakness'].replace('_', ' ').capitalize()}")
@@ -457,36 +471,24 @@ with cases_tab:
                 st.json(validation)
 
 with history_tab:
-    st.subheader("Incident history")
-    st.caption("See the latest 500 saved simulation results.")
-    incidents = api_request("/api/incidents?limit=500") if status is not None else None
-    if incidents == []:
-        st.info("No incidents yet. Run a demo to save your first result.")
-    elif incidents:
-        table = pd.DataFrame(
-            {
-                "Incident": item["incident_id"],
-                "Recorded at": item["created_at"],
-                "Detection": family_label(item["family"]),
-                "Severity": item["severity"].title(),
-                "Outcome": outcome_labels[item["outcome"]],
-            }
-            for item in incidents
-        )
-        with st.expander("Filter results"):
-            detection_col, severity_col = st.columns(2)
-            detection = detection_col.selectbox("Detection", ["All", *sorted(table["Detection"].unique())])
-            severity = severity_col.selectbox("Severity", ["All", *sorted(table["Severity"].unique())])
-        if detection != "All":
-            table = table[table["Detection"] == detection]
-        if severity != "All":
-            table = table[table["Severity"] == severity]
-        st.dataframe(table, hide_index=True, use_container_width=True)
+    if status is not None:
+        workbench.history(api_request, post_simulation, family_label, can_run)
 
 with reports_tab:
+    if status is not None:
+        with st.expander("Export saved evidence"):
+            st.caption("Each collection includes up to 500 recent records.")
+            if st.button("Prepare exports"):
+                st.session_state["exports"] = {
+                    "incidents": api_request("/api/reports/incidents"),
+                    "adaptive": api_request("/api/reports/adaptive"),
+                }
+            for label, data in st.session_state.get("exports", {}).items():
+                if data is not None:
+                    workbench.download("Download " + label + " JSON", data, label)
     st.subheader("Demo report")
     st.caption("Run ten simulation checks and download the results to share.")
-    if st.button("Run all demo checks", type="primary", use_container_width=True, disabled=not can_run):
+    if st.button("Run all demo checks", type="primary", width="stretch", disabled=not can_run):
         st.session_state.pop("acceptance_evidence", None)
         with st.spinner("Running the demo checks..."):
             report = api_request("/api/acceptance/run?full_report=true", method="POST", timeout=95)
@@ -500,17 +502,20 @@ with reports_tab:
         else:
             st.error(summary)
         st.caption(f"Run completed at {evidence_data['timestamp']}")
+        if evidence_data.get("profile_checks"):
+            st.caption(evidence_data["scope"])
+            st.dataframe(evidence_data["profile_checks"], hide_index=True)
         cards = [
             {"ID": key, "Criterion": entry["title"], "Status": entry["status"]}
             for key, entry in evidence_data["evidence"].items()
         ]
-        st.dataframe(pd.DataFrame(cards), use_container_width=True)
+        st.dataframe(pd.DataFrame(cards), width="stretch")
         st.download_button(
             "Download results (JSON)",
             data=json.dumps(evidence_data, indent=2),
             file_name="acceptance_evidence.json",
             mime="application/json",
-            use_container_width=True,
+            width="stretch",
         )
 
     with st.expander("Model results"):
@@ -536,7 +541,7 @@ with reports_tab:
                 }
                 for entry in benchmark
             ]
-            st.dataframe(pd.DataFrame(rows), use_container_width=True)
+            st.dataframe(pd.DataFrame(rows), width="stretch")
         elif benchmark == []:
             st.info("The training report contains no benchmark results.")
         elif status is not None:
@@ -547,16 +552,16 @@ with reports_tab:
         lab_c1, lab_c2, lab_c3 = st.columns(3)
         with lab_c1:
             st.markdown("#### Traffic limits")
-            if st.button("Test a simulated block", key="lab_block", use_container_width=True):
+            if st.button("Test a simulated block", key="lab_block", width="stretch"):
                 show_lab_result("block_traffic")
-            if st.button("Test a simulated rate limit", key="lab_rate", use_container_width=True):
+            if st.button("Test a simulated rate limit", key="lab_rate", width="stretch"):
                 show_lab_result("rate_limit")
 
         with lab_c2:
             st.markdown("#### Decoys and aliases")
-            if st.button("Test a decoy redirect", key="lab_decoy", use_container_width=True):
+            if st.button("Test a decoy redirect", key="lab_decoy", width="stretch"):
                 show_lab_result("redirect_to_decoy")
-            if st.button("Test alias rotation", key="lab_rotate", use_container_width=True):
+            if st.button("Test alias rotation", key="lab_rotate", width="stretch"):
                 scenario = post_simulation("/api/scenarios/run", {
                     "family": "ddos",
                     "base_features": DDOS_FEATURES,
@@ -569,20 +574,20 @@ with reports_tab:
                         st.success(f"Simulated alias rotated from {rotation['old_alias']} to {rotation['new_alias']}.")
                     else:
                         st.info("This scenario did not trigger an alias rotation.")
-            if st.button("Show alias history", key="lab_history", use_container_width=True):
+            if st.button("Show alias history", key="lab_history", width="stretch"):
                 rotations = api_request("/api/mtd/rotations?limit=10")
                 if rotations:
-                    st.dataframe(pd.DataFrame(rotations), use_container_width=True)
+                    st.dataframe(pd.DataFrame(rotations), width="stretch")
                 elif rotations == []:
                     st.info("No simulated alias rotations recorded.")
 
         with lab_c3:
             st.markdown("#### Alerts and boundaries")
-            if st.button("Test an alert", key="lab_alert", use_container_width=True):
+            if st.button("Test an alert", key="lab_alert", width="stretch"):
                 show_lab_result("log_alert")
-            if st.button("Test the time limit", key="lab_duration", use_container_width=True):
+            if st.button("Test the time limit", key="lab_duration", width="stretch"):
                 show_lab_result("rate_limit", duration_seconds=45)
-            if st.button("Test a disallowed address", key="lab_target", use_container_width=True):
+            if st.button("Test a disallowed address", key="lab_target", width="stretch"):
                 show_lab_result("block_traffic", target="192.0.2.1")
 
     with st.expander("Delete old records"):
@@ -590,7 +595,7 @@ with reports_tab:
         ret_c1, ret_c2 = st.columns(2)
         with ret_c1:
             days = st.number_input("Keep records for this many days", min_value=0, max_value=365, value=30)
-            if st.button("Preview records to delete", use_container_width=True):
+            if st.button("Preview records to delete", width="stretch"):
                 preview = api_request("/api/storage/retention/preview", method="POST", payload={"older_than_days": days})
                 st.session_state["retention_preview"] = (days, preview)
             preview_days, preview = st.session_state.get("retention_preview", (None, None))
@@ -602,7 +607,7 @@ with reports_tab:
 
         with ret_c2:
             conf_str = st.text_input("Type 'CONFIRM_PRUNE_RECORDS' to authorize:")
-            if st.button("Delete previewed records", type="primary", use_container_width=True, disabled=preview is None or conf_str != "CONFIRM_PRUNE_RECORDS" or status is None):
+            if st.button("Delete previewed records", type="primary", width="stretch", disabled=preview is None or conf_str != "CONFIRM_PRUNE_RECORDS" or status is None):
                 pruned = api_request(
                     "/api/storage/retention/prune",
                     method="POST",

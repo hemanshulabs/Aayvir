@@ -16,6 +16,7 @@ safety:
   allowed_targets: [127.0.0.1, localhost]
   max_scenario_duration_seconds: 30
   max_scenarios_per_batch: 5
+  max_scenarios_per_minute: 60
   emergency_stop: false
 models:
   random_seed: 42

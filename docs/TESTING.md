@@ -7,7 +7,9 @@ firewall. Keep `config/settings.yaml` in demo mode with loopback-only targets.
 
 ```powershell
 $env:PYTHONPATH = "src"
+$env:AAYVIR_STORAGE_DATABASE_URL = "sqlite://"
 .\.venv\Scripts\python.exe -m pytest -q
+Remove-Item Env:AAYVIR_STORAGE_DATABASE_URL
 .\.venv\Scripts\python.exe -m compileall -q src tests
 git diff --check
 ```
@@ -27,7 +29,7 @@ production deployment.
 
 ## 3. Start the API and dashboard
 
-Use separate PowerShell terminals:
+Use separate PowerShell terminals. Press Ctrl+C in each terminal to stop foreground services. For the background launcher, stop the two process trees it printed after checking their identities in Task Manager.
 
 ```powershell
 $env:PYTHONPATH = "src"
@@ -59,13 +61,13 @@ Create a canonical seven-feature body:
 $scenario = @{
   family = "ddos"
   base_features = @{
-    duration_seconds = 10
-    source_packets = 100
-    destination_packets = 80
-    source_bytes = 5000
-    destination_bytes = 4000
-    packets_per_second = 18
-    bytes_per_second = 900
+    duration_seconds = 119.893441
+    source_packets = 309629
+    destination_packets = 0
+    source_bytes = 9908128
+    destination_bytes = 0
+    packets_per_second = 2582.534936
+    bytes_per_second = 82641.11796
   }
   target = "127.0.0.1"
   duration_seconds = 5
@@ -81,22 +83,15 @@ $run = Invoke-RestMethod -Method Post `
 $run
 ```
 
-`force_simulated_bypass` is a test switch for exercising learning logic; it does not bypass
-a real control. Copy the returned learning-case ID, then record simulated regression evidence:
+`force_simulated_bypass` records the selected actions as unavailable for a controlled
+outage. Every replay keeps the original feature vector, outage and risk context.
+The manual evidence endpoint cannot authorize activation. Use automated validation.
 
 ```powershell
 $caseId = $run.learning.case.case_id
-$validation = @{
-  bypass_retest_blocked = $true
-  benign_cases_tested = 100
-  benign_false_positives = 1
-  service_continuity_passed = $true
-  safety_checks_passed = $true
-} | ConvertTo-Json
-
-Invoke-RestMethod -Method Post `
-  -Uri "http://127.0.0.1:8000/api/learning-cases/$caseId/validate" `
-  -ContentType "application/json" -Body $validation
+$tested = Invoke-RestMethod -Method Post `
+  -Uri "http://127.0.0.1:8000/api/learning-cases/$caseId/validate-automated"
+$tested.validation.comparison
 ```
 
 Passing validation does not activate a candidate. Lab-only activation requires explicit
@@ -113,7 +108,17 @@ $policy = Invoke-RestMethod -Method Post `
   -ContentType "application/json" -Body $activation
 ```
 
-Rollback the simulated policy:
+Retest with the original conditions before rolling back.
+
+```powershell
+$scenarioId = $run.scenario.scenario_id
+$replay = Invoke-RestMethod -Method Post `
+  -Uri "http://127.0.0.1:8000/api/scenarios/$scenarioId/replay" `
+  -ContentType "application/json" -Body "{}"
+$replay.incident.observation
+```
+
+Roll back the simulated policy.
 
 ```powershell
 $rollback = @{

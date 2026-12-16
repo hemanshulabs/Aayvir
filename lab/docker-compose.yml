@@ -10,6 +10,7 @@ services:
     container_name: aayvir-core-runner
     command: uvicorn aayvir.api.main:app --host 0.0.0.0 --port 8000
     environment:
+      AAYVIR_LAB_TRANSPORT: "compose"
       AAYVIR_APP_DEMO_MODE: "false"
       AAYVIR_SAFETY_ALLOWED_TARGETS: "127.0.0.1,localhost,192.168.100.20,192.168.100.30,192.168.100.130"
       AAYVIR_SAFETY_MAX_DURATION: "30"
@@ -30,9 +31,9 @@ services:
       context: ..
       dockerfile: lab/Dockerfile
     container_name: aayvir-inspection-node
-    command: python lab/target_service.py --host 0.0.0.0 --port 8080
+    command: python -m aayvir.lab.probe
     environment:
-      AAYVIR_LAB_ROLE: "inline-inspection-node"
+      AAYVIR_LAB_TRANSPORT: "compose"
     volumes:
       - ./target_service.py:/app/lab/target_service.py:ro
     networks:
@@ -73,6 +74,8 @@ services:
       dockerfile: lab/Dockerfile
     container_name: aayvir-dashboard
     command: streamlit run src/aayvir/dashboard/app.py --server.address 0.0.0.0 --server.port 8501
+    environment:
+      AAYVIR_API_URL: "http://core-runner:8000"
     depends_on:
       - core-runner
     ports:

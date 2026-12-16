@@ -1,3 +1,5 @@
+> Historical reference. See [current implementation and verification](DELIVERY.md) for the December 16 changes and remaining limits.
+
 # AAYVIR Completion Status and Evidence
 
 Last checked: 2026-12-13. This status records the verified simulation software, active models, isolated lab packaging, and remaining data/generalization limitations.

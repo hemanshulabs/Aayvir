@@ -16,7 +16,7 @@ def test_schema_initialization_is_versioned_and_idempotent(tmp_path):
     repository.initialize()
     status = schema_status(engine)
     assert status["ready"] is True
-    assert [item["version"] for item in status["applied"]] == [1, 2, 3, 4]
+    assert [item["version"] for item in status["applied"]] == [1, 2, 3, 4, 5]
 
 
 def test_backup_creates_valid_copy_and_never_overwrites(tmp_path):
@@ -26,7 +26,7 @@ def test_backup_creates_valid_copy_and_never_overwrites(tmp_path):
     assert backup_sqlite_database(source, destination) == destination.resolve()
     with sqlite3.connect(destination) as connection:
         versions = connection.execute("SELECT COUNT(*) FROM schema_versions").fetchone()[0]
-    assert versions == 4
+    assert versions == 5
     with pytest.raises(FileExistsError):
         backup_sqlite_database(source, destination)
 

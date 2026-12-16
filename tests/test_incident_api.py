@@ -120,7 +120,7 @@ def test_analyze_persists_and_lists_incident():
         schema = client.get("/api/system/schema")
         assert schema.status_code == 200
         assert schema.json()["ready"] is True
-        assert schema.json()["current_version"] == 4
+        assert schema.json()["current_version"] == 5
         audit = client.get("/api/audit", params={"request_id": "test-analysis-001"})
         assert audit.status_code == 200
         assert audit.json()[0]["event_type"] == "incident_analyzed"
@@ -146,7 +146,7 @@ def test_emergency_stop_blocks_analysis():
 
 def test_scenario_bypass_persists_learning_validation_and_mtd_audit():
     incidents, lifecycle = _repositories()
-    app.dependency_overrides[get_model_router] = lambda: FakeRouter()
+    app.dependency_overrides[get_model_router] = lambda: BenignAwareFakeRouter()
     app.dependency_overrides[get_incident_repository] = lambda: incidents
     app.dependency_overrides[get_lifecycle_repository] = lambda: lifecycle
     app.dependency_overrides[get_alias_mapper] = lambda: AliasMapper("private-test-core")
@@ -199,6 +199,12 @@ def test_scenario_bypass_persists_learning_validation_and_mtd_audit():
         validated = validation.json()
         assert validated["validation"]["status"] == "passed"
         assert validated["candidate"]["status"] == "inactive_pending_validation"
+        unverified = client.post(
+            f"/api/learning-cases/{case_id}/activate",
+            json={"operator": "test_operator", "confirmation": "ACTIVATE_SIMULATED_POLICY"},
+        )
+        assert unverified.status_code == 409
+        assert client.post(f"/api/learning-cases/{case_id}/validate-automated").json()["validation"]["status"] == "passed"
         activation = client.post(
             f"/api/learning-cases/{case_id}/activate",
             json={"operator": "test_operator", "confirmation": "ACTIVATE_SIMULATED_POLICY"},
@@ -224,7 +230,7 @@ def test_scenario_bypass_persists_learning_validation_and_mtd_audit():
         assert lifecycle.active_policies() == []
         assert len(client.get("/api/learning-cases").json()) == 1
         assert len(client.get("/api/scenarios").json()) == 1
-        assert len(client.get("/api/mtd/rotations").json()) == 1
+        assert len(client.get("/api/mtd/rotations").json()) == 2
         assert len(client.get("/api/control-actions").json()) >= 3
         adaptive_export = client.get("/api/reports/adaptive")
         assert adaptive_export.status_code == 200
@@ -348,7 +354,8 @@ def test_automated_validation_candidate_revision_and_history_api():
         # Validate revised candidate with automated validation
         auto_val2 = client.post(f"/api/learning-cases/{case_id}/validate-automated")
         assert auto_val2.status_code == 200
-        assert auto_val2.json()["validation"]["status"] == "passed"
+        assert auto_val2.json()["validation"]["status"] == "failed"
+        assert "No change" in auto_val2.json()["validation"]["reason"]
 
         # Check history endpoint
         history = client.get(f"/api/learning-cases/{case_id}/history")
@@ -440,5 +447,10 @@ def test_multiple_bypass_cases_for_same_family_allocate_next_policy_version():
         cases = {item["case"]["case_id"]: item for item in client.get("/api/learning-cases").json()}
         assert cases[c1]["candidate"]["status"] == "superseded"
         assert cases[c2]["candidate"]["status"] == "active"
+        rollback = client.post("/api/policies/PB-ADAPT-DDOS/rollback", json={
+            "operator": "test_op", "confirmation": "ROLLBACK_SIMULATED_POLICY"})
+        assert rollback.status_code == 200
+        assert lifecycle.active_policies()[0]["version"] == 2
+        assert lifecycle.get_learning_case(c1)["candidate"]["status"] == "active"
     finally:
         app.dependency_overrides.clear()

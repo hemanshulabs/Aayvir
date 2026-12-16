@@ -18,6 +18,7 @@ def analyze_and_simulate(
     severity_thresholds: dict[str, int] | None = None,
     risk_config_version: str = "unversioned",
     force_bypass: bool = False,
+    unavailable: tuple[str, ...] = (),
     target: str = "127.0.0.1",
     duration_seconds: int = 5,
     allowed_targets: set[str] | None = None,
@@ -49,6 +50,7 @@ def analyze_and_simulate(
         target=target,
         duration_seconds=duration_seconds,
         force_bypass=force_bypass,
+        unavailable=unavailable,
     )
     return IncidentResult(
         event=event,
@@ -56,10 +58,17 @@ def analyze_and_simulate(
         policy_version=int(policy["version"]),
         actions=actions,
         action_results=action_results,
+        observation=controller.observation,
+        prediction_details={
+            "version": prediction.model_version,
+            "scores": prediction.probabilities,
+            "threshold": getattr(router, "confidence_threshold", None),
+        },
         outcome=outcome,
         reason=(
             f"{prediction.reason}; {risk.reason}; risk_config={risk_config_version}; "
-            "simulated policy execution only"
+            f"{prediction.family}/{risk.severity.value} -> {policy['id']} v{policy['version']}; "
+            f"lab HTTP {controller.observation.get('http_status')}"
         ),
     )
 

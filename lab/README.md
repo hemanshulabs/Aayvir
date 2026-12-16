@@ -1,3 +1,5 @@
+> Historical reference. See [current implementation and verification](../docs/DELIVERY.md) for the December 16 changes and remaining limits.
+
 # AAYVIR Isolated Virtual Lab (Docker Packaging)
 
 This directory packages the multi-node virtual lab topology documented in

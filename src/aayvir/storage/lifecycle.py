@@ -6,7 +6,7 @@ import json
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import DateTime, Integer, String, Text, select
+from sqlalchemy import Boolean, DateTime, Float, Integer, String, Text, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
@@ -176,6 +176,88 @@ class CandidateRevisionRecord(Base):
         }
 
 
+class ModelFeedbackRecord(Base):
+    __tablename__ = "model_feedback_samples"
+
+    sample_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    incident_id: Mapped[str] = mapped_column(String(32), index=True)
+    scenario_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    true_family: Mapped[str] = mapped_column(String(64), index=True)
+    original_family: Mapped[str] = mapped_column(String(64))
+    original_confidence: Mapped[float] = mapped_column(Float)
+    adapted_confidence: Mapped[float] = mapped_column(Float)
+    benign_cases_tested: Mapped[int] = mapped_column(Integer)
+    benign_false_positives: Mapped[int] = mapped_column(Integer)
+    features_json: Mapped[str] = mapped_column(Text)
+    source: Mapped[str] = mapped_column(String(32))
+    reason: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(24), index=True)
+    operator: Mapped[str] = mapped_column(String(128))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return {
+            "sample_id": self.sample_id,
+            "incident_id": self.incident_id,
+            "scenario_id": self.scenario_id,
+            "true_family": self.true_family,
+            "original_family": self.original_family,
+            "original_confidence": self.original_confidence,
+            "adapted_confidence": self.adapted_confidence,
+            "benign_cases_tested": self.benign_cases_tested,
+            "benign_false_positives": self.benign_false_positives,
+            "features": json.loads(self.features_json),
+            "source": self.source,
+            "reason": self.reason,
+            "status": self.status,
+            "operator": self.operator,
+            "created_at": self.created_at.isoformat(),
+        }
+
+
+class HoneypotEventRecord(Base):
+    __tablename__ = "honeypot_events"
+
+    event_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    request_type: Mapped[str] = mapped_column(String(32), index=True)
+    zone_served: Mapped[str] = mapped_column(String(32), index=True)
+    resource: Mapped[str] = mapped_column(String(64), index=True)
+    presented_alias: Mapped[str] = mapped_column(String(128))
+    alias_status: Mapped[str] = mapped_column(String(32))
+    auth_status: Mapped[str] = mapped_column(String(32))
+    detected_family: Mapped[str] = mapped_column(String(64), index=True)
+    confidence: Mapped[float] = mapped_column(Float)
+    payload_excerpt: Mapped[str] = mapped_column(Text)
+    canary_token: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    decoy_records_served: Mapped[int] = mapped_column(Integer)
+    internal_protected: Mapped[bool] = mapped_column(Boolean, default=True)
+    mtd_rotation_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    learned_sample_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    trap_reason: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
+
+    def as_dict(self) -> dict:
+        return {
+            "event_id": self.event_id,
+            "request_type": self.request_type,
+            "zone_served": self.zone_served,
+            "resource": self.resource,
+            "presented_alias": self.presented_alias,
+            "alias_status": self.alias_status,
+            "auth_status": self.auth_status,
+            "detected_family": self.detected_family,
+            "confidence": self.confidence,
+            "payload_excerpt": self.payload_excerpt,
+            "canary_token": self.canary_token,
+            "decoy_records_served": self.decoy_records_served,
+            "internal_protected": self.internal_protected,
+            "mtd_rotation_id": self.mtd_rotation_id,
+            "learned_sample_id": self.learned_sample_id,
+            "trap_reason": self.trap_reason,
+            "created_at": self.created_at.isoformat(),
+        }
+
+
 class LifecycleRepository:
     def __init__(self, engine: Engine) -> None:
         self.engine = engine
@@ -331,6 +413,8 @@ class LifecycleRepository:
             record = session.get(LearningCaseRecord, case_id)
             if record is None:
                 raise LookupError("Learning case not found")
+            if json.loads(record.candidate_json)["candidate_id"] != evidence.candidate_id:
+                raise ValueError("Candidate changed during testing")
             record.validation_json = _json(evidence)
             attempt = ValidationAttemptRecord(
                 attempt_id=evidence.validation_id,
@@ -367,6 +451,8 @@ class LifecycleRepository:
             if record is None:
                 raise LookupError("Learning case not found")
             candidate_dict = json.loads(record.candidate_json)
+            if candidate_dict["status"] != "inactive_pending_validation":
+                raise ValueError("Only pending candidates can be revised")
             existing_revs = session.scalars(
                 select(CandidateRevisionRecord).where(CandidateRevisionRecord.case_id == case_id)
             ).all()
@@ -459,7 +545,7 @@ class LifecycleRepository:
         with Session(self.engine) as session:
             return [record.as_dict() for record in session.scalars(statement)]
 
-    def list_mtd_rotations(self, limit: int = 100) -> list[dict]:
+    def list_mtd_rotations(self, limit: int | None = 100) -> list[dict]:
         statement = select(MTDRotationRecord).order_by(
             MTDRotationRecord.created_at.desc()
         ).limit(limit)
@@ -469,7 +555,7 @@ class LifecycleRepository:
     def mtd_rotations_for_incident(self, incident_id: str) -> list[dict]:
         return [
             rotation
-            for rotation in self.list_mtd_rotations(limit=500)
+            for rotation in self.list_mtd_rotations(limit=None)
             if rotation.get("trigger") == incident_id
         ]
 
@@ -485,7 +571,12 @@ class LifecycleRepository:
             if validation.get("status") != "passed":
                 raise ValueError("Only a passed candidate can be activated")
             candidate = json.loads(case.candidate_json)
-            if candidate.get("status") == "active":
+            comparison = validation.get("comparison", {})
+            if (validation.get("candidate_id") != candidate["candidate_id"]
+                    or not comparison.get("outage_reproduced")
+                    or comparison.get("candidate_actions") != candidate["actions"]):
+                raise ValueError("Run automated comparison for the current candidate before activation")
+            if candidate.get("status") != "inactive_pending_validation":
                 raise ValueError("This candidate policy is already active for this learning case")
             existing_versions = session.scalars(
                 select(PolicyVersionRecord.version).where(
@@ -502,6 +593,15 @@ class LifecycleRepository:
                     PolicyVersionRecord.status == "active_lab",
                 )
             ).all()
+            # A new severity-specific policy must not retire rules for a different severity.
+            active = [item for item in active if set(item.as_dict()["severities"]) & set(candidate["severities"])]
+            current = active[0] if active else None
+            if current and (
+                current.policy_id, current.version
+            ) != (candidate["base_policy_id"], candidate["base_version"]):
+                raise ValueError("The active policy changed since validation")
+            if not current and candidate["base_policy_id"].startswith("PB-ADAPT-"):
+                raise ValueError("The baseline was rolled back")
             for previous in active:
                 payload = previous.as_dict()
                 payload["status"] = "superseded"
@@ -521,6 +621,7 @@ class LifecycleRepository:
                 "severities": candidate["severities"],
                 "actions": candidate["actions"],
                 "status": "active_lab",
+                "previous_record": current.record_id if current else None,
                 "source_case_id": case_id,
                 "operator": operator,
                 "created_at": datetime.now(timezone.utc).isoformat(),
@@ -557,7 +658,7 @@ class LifecycleRepository:
         *,
         status: str | None = None,
         family: str | None = None,
-        limit: int = 100,
+        limit: int | None = 100,
     ) -> list[dict]:
         statement = select(PolicyVersionRecord).order_by(
             PolicyVersionRecord.created_at.desc()
@@ -569,15 +670,16 @@ class LifecycleRepository:
         with Session(self.engine) as session:
             return [record.as_dict() for record in session.scalars(statement)]
 
-    def rollback_policy(self, policy_id: str, operator: str) -> dict:
-        """Retire the active lab version so selection returns to configured baseline."""
+    def rollback_policy(self, policy_id: str, operator: str, version: int | None = None) -> dict:
+        """Restore the preceding version or the configured baseline."""
         with Session(self.engine) as session:
-            record = session.scalar(
-                select(PolicyVersionRecord).where(
-                    PolicyVersionRecord.policy_id == policy_id,
-                    PolicyVersionRecord.status == "active_lab",
-                )
+            query = select(PolicyVersionRecord).where(
+                PolicyVersionRecord.policy_id == policy_id,
+                PolicyVersionRecord.status == "active_lab",
             )
+            if version is not None:
+                query = query.where(PolicyVersionRecord.version == version)
+            record = session.scalar(query.order_by(PolicyVersionRecord.version.desc()))
             if record is None:
                 raise LookupError("Active lab policy not found")
             policy = record.as_dict()
@@ -590,6 +692,17 @@ class LifecycleRepository:
             )
             record.status = "rolled_back"
             record.policy_json = json.dumps(policy, sort_keys=True)
+            if policy.get("previous_record"):
+                prior = session.get(PolicyVersionRecord, policy["previous_record"])
+                if prior and prior.status == "superseded":
+                    previous = prior.as_dict()
+                    previous["status"] = prior.status = "active_lab"
+                    prior.policy_json = json.dumps(previous, sort_keys=True)
+                    prior_case = session.get(LearningCaseRecord, previous["source_case_id"])
+                    if prior_case:
+                        restored = json.loads(prior_case.candidate_json)
+                        restored["status"] = "active"
+                        prior_case.candidate_json = json.dumps(restored, sort_keys=True)
             source_case_id = policy.get("source_case_id")
             if source_case_id:
                 source_case = session.get(LearningCaseRecord, source_case_id)
@@ -627,6 +740,9 @@ class LifecycleRepository:
                 ) or 0,
                 "audit_records": session.scalar(
                     select(func.count(AuditRecord.audit_id)).where(AuditRecord.created_at < cutoff_date)
+                ) or 0,
+                "honeypot_events": session.scalar(
+                    select(func.count(HoneypotEventRecord.event_id)).where(HoneypotEventRecord.created_at < cutoff_date)
                 ) or 0,
             }
         total = sum(counts.values())
@@ -668,6 +784,9 @@ class LifecycleRepository:
             deleted_audit = session.execute(
                 delete(AuditRecord).where(AuditRecord.created_at < cutoff_date)
             ).rowcount
+            deleted_honeypot = session.execute(
+                delete(HoneypotEventRecord).where(HoneypotEventRecord.created_at < cutoff_date)
+            ).rowcount
             deleted_incidents = incident_repo.prune_before(cutoff_date, session=session)
             session.commit()
 
@@ -679,6 +798,7 @@ class LifecycleRepository:
             "control_actions": deleted_actions,
             "validation_attempts": deleted_val_attempts,
             "audit_records": deleted_audit,
+            "honeypot_events": deleted_honeypot,
         }
         total_deleted = sum(deleted_counts.values())
 
@@ -704,4 +824,151 @@ class LifecycleRepository:
             "reason": reason,
             "deleted_counts": deleted_counts,
             "total_deleted": total_deleted,
+        }
+
+    def save_model_feedback(
+        self,
+        *,
+        incident_id: str,
+        scenario_id: str | None,
+        true_family: str,
+        original_family: str,
+        original_confidence: float,
+        adapted_confidence: float,
+        benign_cases_tested: int,
+        benign_false_positives: int,
+        features: dict[str, float | int],
+        source: str,
+        reason: str,
+        operator: str = "self_learning",
+        status: str = "active",
+    ) -> dict:
+        record = ModelFeedbackRecord(
+            sample_id=f"MFB-{uuid4().hex[:12].upper()}",
+            incident_id=incident_id,
+            scenario_id=scenario_id,
+            true_family=true_family,
+            original_family=original_family,
+            original_confidence=original_confidence,
+            adapted_confidence=adapted_confidence,
+            benign_cases_tested=benign_cases_tested,
+            benign_false_positives=benign_false_positives,
+            features_json=json.dumps(features, sort_keys=True),
+            source=source,
+            reason=reason,
+            status=status,
+            operator=operator,
+            created_at=datetime.now(timezone.utc),
+        )
+        with Session(self.engine) as session:
+            session.add(record)
+            session.commit()
+            session.refresh(record)
+            return record.as_dict()
+
+    def list_model_feedback(
+        self, *, status: str | None = None, limit: int = 500
+    ) -> list[dict]:
+        statement = (
+            select(ModelFeedbackRecord)
+            .order_by(ModelFeedbackRecord.created_at.desc())
+            .limit(limit)
+        )
+        if status:
+            statement = statement.where(ModelFeedbackRecord.status == status)
+        with Session(self.engine) as session:
+            return [record.as_dict() for record in session.scalars(statement)]
+
+    def rollback_model_feedback(self, sample_id: str, operator: str = "operator") -> dict:
+        with Session(self.engine) as session:
+            record = session.get(ModelFeedbackRecord, sample_id)
+            if not record:
+                raise LookupError(f"Model feedback sample not found: {sample_id}")
+            record.status = "rolled_back"
+            record.operator = operator
+            session.commit()
+            session.refresh(record)
+            return record.as_dict()
+
+    def save_honeypot_event(
+        self,
+        *,
+        request_type: str,
+        zone_served: str,
+        resource: str,
+        presented_alias: str,
+        alias_status: str,
+        auth_status: str,
+        detected_family: str,
+        confidence: float,
+        payload_excerpt: str,
+        canary_token: str | None,
+        decoy_records_served: int,
+        internal_protected: bool,
+        mtd_rotation_id: str | None,
+        learned_sample_id: str | None,
+        trap_reason: str,
+    ) -> dict:
+        record = HoneypotEventRecord(
+            event_id=f"HPE-{uuid4().hex[:12].upper()}",
+            request_type=request_type,
+            zone_served=zone_served,
+            resource=resource,
+            presented_alias=presented_alias[:128],
+            alias_status=alias_status,
+            auth_status=auth_status,
+            detected_family=detected_family,
+            confidence=confidence,
+            payload_excerpt=payload_excerpt,
+            canary_token=canary_token,
+            decoy_records_served=decoy_records_served,
+            internal_protected=internal_protected,
+            mtd_rotation_id=mtd_rotation_id,
+            learned_sample_id=learned_sample_id,
+            trap_reason=trap_reason,
+            created_at=datetime.now(timezone.utc),
+        )
+        with Session(self.engine) as session:
+            session.add(record)
+            session.commit()
+            session.refresh(record)
+            return record.as_dict()
+
+    def list_honeypot_events(
+        self, *, zone: str | None = None, limit: int = 100
+    ) -> list[dict]:
+        statement = (
+            select(HoneypotEventRecord)
+            .order_by(HoneypotEventRecord.created_at.desc())
+            .limit(limit)
+        )
+        if zone:
+            statement = statement.where(HoneypotEventRecord.zone_served == zone)
+        with Session(self.engine) as session:
+            return [record.as_dict() for record in session.scalars(statement)]
+
+    def summarize_honeypot_events(self, limit: int = 500) -> dict:
+        events = self.list_honeypot_events(limit=limit)
+        trapped = [e for e in events if e["zone_served"] == "external_honeypot"]
+        internal = [e for e in events if e["zone_served"] == "internal_system"]
+        unauthorized_exposures = sum(
+            1 for e in events if not e.get("internal_protected", True)
+        )
+        by_family: dict[str, int] = {}
+        by_resource: dict[str, int] = {}
+        for event in trapped:
+            fam = event["detected_family"]
+            res = event["resource"]
+            by_family[fam] = by_family.get(fam, 0) + 1
+            by_resource[res] = by_resource.get(res, 0) + 1
+        return {
+            "total_requests": len(events),
+            "internal_authorized_count": len(internal),
+            "honeypot_trapped_count": len(trapped),
+            "decoy_records_served_total": sum(int(e["decoy_records_served"]) for e in trapped),
+            "unique_canaries_issued": len({e["canary_token"] for e in trapped if e.get("canary_token")}),
+            "auto_learned_from_traps": sum(1 for e in trapped if e.get("learned_sample_id")),
+            "unauthorized_internal_exposures": unauthorized_exposures,
+            "by_family": by_family,
+            "by_resource": by_resource,
         }

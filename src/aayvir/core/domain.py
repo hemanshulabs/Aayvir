@@ -50,6 +50,8 @@ class IncidentResult(BaseModel):
     policy_id: str
     policy_version: int
     actions: list[str]
+    prediction_details: dict = Field(default_factory=dict)
+    observation: dict = Field(default_factory=dict)
     action_results: list[ControlActionResult] = Field(default_factory=list)
     outcome: Outcome
     reason: str

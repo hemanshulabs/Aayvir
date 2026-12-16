@@ -1,3 +1,5 @@
+> Historical reference. See [current implementation and verification](DELIVERY.md) for the December 16 changes and remaining limits.
+
 # AAYVIR Implementation TODO
 
 This is the working delivery checklist for the complete AAYVIR problem statement in the

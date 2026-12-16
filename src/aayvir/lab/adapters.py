@@ -8,6 +8,7 @@ import ipaddress
 from typing import Any
 
 from aayvir.core.domain import ActionStatus, ControlActionResult, Outcome
+from aayvir.lab.probe import ALLOWED, CONTAINMENT, probe
 from aayvir.core.safety import emergency_stop_manager
 
 
@@ -184,6 +185,8 @@ class HostOnlyLabController:
         self.ids = SimulatedIDSAdapter()
         self.decoy = SimulatedDecoyAdapter()
 
+        self.observation = {}
+
     def execute_controls(
         self,
         actions: list[str],
@@ -191,6 +194,7 @@ class HostOnlyLabController:
         *,
         duration_seconds: int = 5,
         force_bypass: bool = False,
+        unavailable: tuple[str, ...] = (),
     ) -> tuple[Outcome, list[ControlActionResult]]:
         results: list[ControlActionResult] = []
 
@@ -215,18 +219,17 @@ class HostOnlyLabController:
                 for action in actions
             ]
 
-        if force_bypass:
-            return Outcome.BYPASSED, [
-                ControlActionResult(
-                    action=action,
-                    adapter="simulated_controller",
-                    status=ActionStatus.SIMULATED_INEFFECTIVE,
-                    detail="Forced scenario bypass: control rule ineffective",
-                )
-                for action in actions
-            ]
-
+        if not set(actions) <= ALLOWED:
+            raise ValueError("Unsupported lab action")
+        disabled = set(actions if force_bypass else unavailable)
         for action in actions:
+            if action in disabled:
+                results.append(ControlActionResult(
+                    action=action, adapter="simulated_controller",
+                    status=ActionStatus.SIMULATED_INEFFECTIVE,
+                    detail="Unavailable in the recorded lab outage",
+                ))
+                continue
             if action in {"rate_limit", "restrict_access", "isolate_simulated_target", "block_traffic"}:
                 res = self.firewall.apply_action(
                     action,
@@ -234,9 +237,12 @@ class HostOnlyLabController:
                     duration_seconds=duration_seconds,
                     force_bypass=force_bypass,
                 )
-            elif action in {"increase_monitoring", "capture_pcap", "log_alert"}:
+            elif action in {"increase_monitoring", "log_alert"}:
                 res = self.ids.apply_action(action, target=target, force_bypass=force_bypass)
-            elif action in {"redirect_to_decoy", "quarantine"}:
+            elif action == "quarantine":
+                res = ControlActionResult(action=action, adapter="lab_endpoint",
+                    status=ActionStatus.SIMULATED_SUCCESS, detail="Lock the lab resource for this request")
+            elif action == "redirect_to_decoy":
                 res = self.decoy.apply_action(action, target=target, force_bypass=force_bypass)
             else:
                 res = ControlActionResult(
@@ -247,22 +253,10 @@ class HostOnlyLabController:
                 )
             results.append(res)
 
-        if force_bypass:
-            return Outcome.BYPASSED, results
-
-        has_failure = any(r.status == ActionStatus.SIMULATED_INEFFECTIVE for r in results)
-        if has_failure:
-            return Outcome.BYPASSED, results
-
-        has_containment = any(
-            r.action in {"rate_limit", "restrict_access", "isolate_simulated_target", "block_traffic", "redirect_to_decoy"}
-            and r.status == ActionStatus.SIMULATED_SUCCESS
-            for r in results
-        )
-        if has_containment:
+        applied = [r.action for r in results if r.status == ActionStatus.SIMULATED_SUCCESS]
+        self.observation = dict(probe(applied, duration_seconds), unavailable=sorted(disabled))
+        if not self.observation["core_reached"]:
             return Outcome.BLOCKED, results
-
-        if actions:
-            return Outcome.BLOCKED, results
-
+        if CONTAINMENT.intersection(actions):
+            return Outcome.BYPASSED, results
         return Outcome.OBSERVED, results

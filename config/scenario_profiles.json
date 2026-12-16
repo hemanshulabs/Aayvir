@@ -1,0 +1,494 @@
+{
+  "version": "dev-20261213.2",
+  "contract": "1.0.0",
+  "families": {
+    "reconnaissance_scanning": {
+      "dataset": "unsw_nb15",
+      "source_sha256": "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA",
+      "positive_training_rows": 3217,
+      "examples": [
+        {
+          "duration_seconds": 1.609353,
+          "source_packets": 10.0,
+          "destination_packets": 8.0,
+          "source_bytes": 564.0,
+          "destination_bytes": 354.0,
+          "packets_per_second": 10.563252,
+          "bytes_per_second": 570.415564515678
+        },
+        {
+          "duration_seconds": 0.988276,
+          "source_packets": 10.0,
+          "destination_packets": 8.0,
+          "source_bytes": 564.0,
+          "destination_bytes": 354.0,
+          "packets_per_second": 17.201672,
+          "bytes_per_second": 928.890309994374
+        },
+        {
+          "duration_seconds": 0.698703,
+          "source_packets": 10.0,
+          "destination_packets": 8.0,
+          "source_bytes": 564.0,
+          "destination_bytes": 354.0,
+          "packets_per_second": 24.330796,
+          "bytes_per_second": 1313.8629718206448
+        },
+        {
+          "duration_seconds": 0.315766,
+          "source_packets": 10.0,
+          "destination_packets": 6.0,
+          "source_bytes": 820.0,
+          "destination_bytes": 268.0,
+          "packets_per_second": 47.50353,
+          "bytes_per_second": 3445.589455482858
+        }
+      ],
+      "p05": {
+        "duration_seconds": 0.18817499999999998,
+        "source_packets": 10.0,
+        "destination_packets": 0.0,
+        "source_bytes": 564.0,
+        "destination_bytes": 0.0,
+        "packets_per_second": 6.2958678,
+        "bytes_per_second": 391.53591772743823
+      },
+      "p95": {
+        "duration_seconds": 2.5739063999999945,
+        "source_packets": 10.0,
+        "destination_packets": 8.0,
+        "source_bytes": 974.0,
+        "destination_bytes": 354.0,
+        "packets_per_second": 79.03251879999995,
+        "bytes_per_second": 6065.408584385189
+      }
+    },
+    "brute_force": {
+      "dataset": "cic_ids2017",
+      "source_sha256": "52B8692AE8C7D2ED04671FE2B98335693C0A92C7AB157D8C8B534D6523080851",
+      "positive_training_rows": 4440,
+      "examples": [
+        {
+          "duration_seconds": 9.442693,
+          "source_packets": 9.0,
+          "destination_packets": 15.0,
+          "source_bytes": 106.0,
+          "destination_bytes": 188.0,
+          "packets_per_second": 2.541647812,
+          "bytes_per_second": 31.13518569
+        },
+        {
+          "duration_seconds": 8.759105,
+          "source_packets": 9.0,
+          "destination_packets": 15.0,
+          "source_bytes": 106.0,
+          "destination_bytes": 188.0,
+          "packets_per_second": 2.740005971,
+          "bytes_per_second": 33.56507314
+        },
+        {
+          "duration_seconds": 13.011303,
+          "source_packets": 21.0,
+          "destination_packets": 32.0,
+          "source_bytes": 2008.0,
+          "destination_bytes": 2745.0,
+          "packets_per_second": 4.073381428,
+          "bytes_per_second": 365.2977723
+        },
+        {
+          "duration_seconds": 11.45918,
+          "source_packets": 21.0,
+          "destination_packets": 32.0,
+          "source_bytes": 2008.0,
+          "destination_bytes": 2745.0,
+          "packets_per_second": 4.625112792,
+          "bytes_per_second": 414.7766245
+        }
+      ],
+      "p05": {
+        "duration_seconds": 0.00036480000000000003,
+        "source_packets": 2.0,
+        "destination_packets": 1.0,
+        "source_bytes": 14.0,
+        "destination_bytes": 0.0,
+        "packets_per_second": 2.4524959209,
+        "bytes_per_second": 29.350553025500002
+      },
+      "p95": {
+        "duration_seconds": 13.403542900000001,
+        "source_packets": 22.0,
+        "destination_packets": 33.0,
+        "source_bytes": 2008.0,
+        "destination_bytes": 2745.0,
+        "packets_per_second": 8219.178082,
+        "bytes_per_second": 451.49187237500007
+      }
+    },
+    "dos": {
+      "dataset": "unsw_nb15",
+      "source_sha256": "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA",
+      "positive_training_rows": 1646,
+      "examples": [
+        {
+          "duration_seconds": 1.37464,
+          "source_packets": 10.0,
+          "destination_packets": 10.0,
+          "source_bytes": 990.0,
+          "destination_bytes": 992.0,
+          "packets_per_second": 13.821801,
+          "bytes_per_second": 1441.832043298609
+        },
+        {
+          "duration_seconds": 0.624883,
+          "source_packets": 10.0,
+          "destination_packets": 8.0,
+          "source_bytes": 952.0,
+          "destination_bytes": 1250.0,
+          "packets_per_second": 27.205093,
+          "bytes_per_second": 3523.8596665295745
+        },
+        {
+          "duration_seconds": 0.332374,
+          "source_packets": 10.0,
+          "destination_packets": 8.0,
+          "source_bytes": 962.0,
+          "destination_bytes": 1412.0,
+          "packets_per_second": 51.147201,
+          "bytes_per_second": 7142.556276965105
+        },
+        {
+          "duration_seconds": 0.222802,
+          "source_packets": 10.0,
+          "destination_packets": 8.0,
+          "source_bytes": 1076.0,
+          "destination_bytes": 536.0,
+          "packets_per_second": 76.300931,
+          "bytes_per_second": 7235.123562625111
+        }
+      ],
+      "p05": {
+        "duration_seconds": 9e-06,
+        "source_packets": 2.0,
+        "destination_packets": 0.0,
+        "source_bytes": 180.0,
+        "destination_bytes": 0.0,
+        "packets_per_second": 4.271163,
+        "bytes_per_second": 604.5447137780282
+      },
+      "p95": {
+        "duration_seconds": 36.1308735,
+        "source_packets": 250.0,
+        "destination_packets": 170.0,
+        "source_bytes": 221439.25,
+        "destination_bytes": 68998.25,
+        "packets_per_second": 111111.1072,
+        "bytes_per_second": 37619047.61904762
+      }
+    },
+    "ddos": {
+      "dataset": "cse_cic_ids2018",
+      "source_sha256": "A5F4A1C2689E0AA6566C03A58466DE9C407C0BE0CBD3CC69306544026611BE04",
+      "positive_training_rows": 107349,
+      "examples": [
+        {
+          "duration_seconds": 0.013342999999999999,
+          "source_packets": 2.0,
+          "destination_packets": 0.0,
+          "source_bytes": 0.0,
+          "destination_bytes": 0.0,
+          "packets_per_second": 149.8913288,
+          "bytes_per_second": 0.0
+        },
+        {
+          "duration_seconds": 0.016253,
+          "source_packets": 3.0,
+          "destination_packets": 4.0,
+          "source_bytes": 308.0,
+          "destination_bytes": 935.0,
+          "packets_per_second": 430.6897188,
+          "bytes_per_second": 76478.18864
+        },
+        {
+          "duration_seconds": 0.010407999999999999,
+          "source_packets": 3.0,
+          "destination_packets": 4.0,
+          "source_bytes": 309.0,
+          "destination_bytes": 935.0,
+          "packets_per_second": 672.5595696,
+          "bytes_per_second": 119523.4435
+        },
+        {
+          "duration_seconds": 0.003557,
+          "source_packets": 3.0,
+          "destination_packets": 4.0,
+          "source_bytes": 309.0,
+          "destination_bytes": 935.0,
+          "packets_per_second": 1967.95052,
+          "bytes_per_second": 349732.921
+        }
+      ],
+      "p05": {
+        "duration_seconds": 0.001323,
+        "source_packets": 2.0,
+        "destination_packets": 0.0,
+        "source_bytes": 0.0,
+        "destination_bytes": 0.0,
+        "packets_per_second": 75.410800748,
+        "bytes_per_second": 0.0
+      },
+      "p95": {
+        "duration_seconds": 0.03395479999999997,
+        "source_packets": 3.0,
+        "destination_packets": 4.0,
+        "source_bytes": 341.0,
+        "destination_bytes": 935.0,
+        "packets_per_second": 5162.241888,
+        "bytes_per_second": 903390.0840199996
+      }
+    },
+    "web_attacks": {
+      "dataset": "cse_cic_ids2018",
+      "source_sha256": "DA33C927018274F9D49B145BAA00E4CE0526C25B3B890B34C489E247B5E24544",
+      "positive_training_rows": 197,
+      "examples": [
+        {
+          "duration_seconds": 5.008311,
+          "source_packets": 4.0,
+          "destination_packets": 4.0,
+          "source_bytes": 646.0,
+          "destination_bytes": 364.0,
+          "packets_per_second": 1.5973448933,
+          "bytes_per_second": 201.6647927814
+        },
+        {
+          "duration_seconds": 56.756527,
+          "source_packets": 153.0,
+          "destination_packets": 104.0,
+          "source_bytes": 54995.0,
+          "destination_bytes": 72490.0,
+          "packets_per_second": 4.5281135683,
+          "bytes_per_second": 2246.173378438
+        },
+        {
+          "duration_seconds": 0.01969,
+          "source_packets": 2.0,
+          "destination_packets": 0.0,
+          "source_bytes": 0.0,
+          "destination_bytes": 0.0,
+          "packets_per_second": 101.5744032504,
+          "bytes_per_second": 0.0
+        },
+        {
+          "duration_seconds": 9.2e-05,
+          "source_packets": 2.0,
+          "destination_packets": 0.0,
+          "source_bytes": 0.0,
+          "destination_bytes": 0.0,
+          "packets_per_second": 21739.1304347826,
+          "bytes_per_second": 0.0
+        }
+      ],
+      "p05": {
+        "duration_seconds": 2.3800000000000003e-05,
+        "source_packets": 2.0,
+        "destination_packets": 0.0,
+        "source_bytes": 0.0,
+        "destination_bytes": 0.0,
+        "packets_per_second": 1.59712147662,
+        "bytes_per_second": 0.0
+      },
+      "p95": {
+        "duration_seconds": 59.102422,
+        "source_packets": 203.0,
+        "destination_packets": 104.0,
+        "source_bytes": 56330.0,
+        "destination_bytes": 189982.4,
+        "packets_per_second": 84057.97101449268,
+        "bytes_per_second": 4284.8925240904
+      }
+    },
+    "botnet": {
+      "dataset": "cic_ids2017",
+      "source_sha256": "53A41C24D570EA83B7AC55B2E94DF94E7A8216AEB80A2AF0246B6BC8BB543000",
+      "positive_training_rows": 794,
+      "examples": [
+        {
+          "duration_seconds": 1.02498,
+          "source_packets": 3.0,
+          "destination_packets": 3.0,
+          "source_bytes": 0.0,
+          "destination_bytes": 18.0,
+          "packets_per_second": 5.853772757,
+          "bytes_per_second": 17.56131827
+        },
+        {
+          "duration_seconds": 0.340186,
+          "source_packets": 5.0,
+          "destination_packets": 4.0,
+          "source_bytes": 213.0,
+          "destination_bytes": 140.0,
+          "packets_per_second": 26.45611518,
+          "bytes_per_second": 1037.667629
+        },
+        {
+          "duration_seconds": 0.07443899999999999,
+          "source_packets": 4.0,
+          "destination_packets": 3.0,
+          "source_bytes": 207.0,
+          "destination_bytes": 134.0,
+          "packets_per_second": 94.03672806,
+          "bytes_per_second": 4580.932038
+        },
+        {
+          "duration_seconds": 0.059158999999999996,
+          "source_packets": 4.0,
+          "destination_packets": 3.0,
+          "source_bytes": 207.0,
+          "destination_bytes": 134.0,
+          "packets_per_second": 118.3251914,
+          "bytes_per_second": 5764.127183
+        }
+      ],
+      "p05": {
+        "duration_seconds": 6.630000000000001e-05,
+        "source_packets": 1.0,
+        "destination_packets": 1.0,
+        "source_bytes": 0.0,
+        "destination_bytes": 6.0,
+        "packets_per_second": 5.82733688355,
+        "bytes_per_second": 17.481650701
+      },
+      "p95": {
+        "duration_seconds": 1.02962985,
+        "source_packets": 5.0,
+        "destination_packets": 4.0,
+        "source_bytes": 216.0,
+        "destination_bytes": 145.0,
+        "packets_per_second": 30172.215844999915,
+        "bytes_per_second": 507608.695639998
+      }
+    },
+    "infiltration": {
+      "dataset": "cse_cic_ids2018",
+      "source_sha256": "B0534C5D7D8B41E03DF71C6966C995D116A8ED28E61F377C8B14CDF5D28F4EDF",
+      "positive_training_rows": 33803,
+      "examples": [
+        {
+          "duration_seconds": 60.526064,
+          "source_packets": 10.0,
+          "destination_packets": 10.0,
+          "source_bytes": 442.0,
+          "destination_bytes": 788.0,
+          "packets_per_second": 0.330436157,
+          "bytes_per_second": 20.32182367
+        },
+        {
+          "duration_seconds": 1.667187,
+          "source_packets": 8.0,
+          "destination_packets": 7.0,
+          "source_bytes": 1128.0,
+          "destination_bytes": 1581.0,
+          "packets_per_second": 8.997191077,
+          "bytes_per_second": 1624.892708
+        },
+        {
+          "duration_seconds": 0.014095,
+          "source_packets": 1.0,
+          "destination_packets": 1.0,
+          "source_bytes": 46.0,
+          "destination_bytes": 127.0,
+          "packets_per_second": 141.8942888,
+          "bytes_per_second": 12273.85598
+        },
+        {
+          "duration_seconds": 0.000455,
+          "source_packets": 1.0,
+          "destination_packets": 1.0,
+          "source_bytes": 40.0,
+          "destination_bytes": 56.0,
+          "packets_per_second": 4395.604396,
+          "bytes_per_second": 210989.011
+        }
+      ],
+      "p05": {
+        "duration_seconds": 0.000271,
+        "source_packets": 1.0,
+        "destination_packets": 0.0,
+        "source_bytes": 0.0,
+        "destination_bytes": 0.0,
+        "packets_per_second": 0.2359435615,
+        "bytes_per_second": 0.0
+      },
+      "p95": {
+        "duration_seconds": 116.84311299999999,
+        "source_packets": 19.0,
+        "destination_packets": 17.0,
+        "source_bytes": 1287.8999999999978,
+        "destination_bytes": 5551.0,
+        "packets_per_second": 7692.307692,
+        "bytes_per_second": 392523.3645
+      }
+    },
+    "exploitation": {
+      "dataset": "unsw_nb15",
+      "source_sha256": "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA",
+      "positive_training_rows": 11224,
+      "examples": [
+        {
+          "duration_seconds": 1.500885,
+          "source_packets": 10.0,
+          "destination_packets": 10.0,
+          "source_bytes": 970.0,
+          "destination_bytes": 1560.0,
+          "packets_per_second": 12.659198,
+          "bytes_per_second": 1685.6721201157984
+        },
+        {
+          "duration_seconds": 0.685113,
+          "source_packets": 10.0,
+          "destination_packets": 10.0,
+          "source_bytes": 874.0,
+          "destination_bytes": 1670.0,
+          "packets_per_second": 27.732651,
+          "bytes_per_second": 3713.256061408848
+        },
+        {
+          "duration_seconds": 0.412985,
+          "source_packets": 12.0,
+          "destination_packets": 10.0,
+          "source_bytes": 1326.0,
+          "destination_bytes": 2174.0,
+          "packets_per_second": 50.849305,
+          "bytes_per_second": 8474.884075692822
+        },
+        {
+          "duration_seconds": 0.286073,
+          "source_packets": 12.0,
+          "destination_packets": 12.0,
+          "source_bytes": 1264.0,
+          "destination_bytes": 4076.0,
+          "packets_per_second": 80.399059,
+          "bytes_per_second": 18666.56412873637
+        }
+      ],
+      "p05": {
+        "duration_seconds": 0.1935144,
+        "source_packets": 8.0,
+        "destination_packets": 6.0,
+        "source_bytes": 364.0,
+        "destination_bytes": 268.0,
+        "packets_per_second": 9.71212675,
+        "bytes_per_second": 866.0451672168367
+      },
+      "p95": {
+        "duration_seconds": 4.955954250000006,
+        "source_packets": 94.0,
+        "destination_packets": 112.0,
+        "source_bytes": 92495.25000000022,
+        "destination_bytes": 102173.30000000002,
+        "packets_per_second": 128.36702055000006,
+        "bytes_per_second": 121195.2149267057
+      }
+    }
+  }
+}
