@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-16T14:48:40.187791+00:00",
+  "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "api_mode": "simulation-only",
+  "target_service": "target-service",
+  "target_endpoint": "http://127.0.0.1:49579",
+  "traffic_publication": {
+    "requests_succeeded": 24,
+    "elapsed_seconds": 0.019444,
+    "observed_flow": {
+      "duration_seconds": 0.019444375000006175,
+      "source_packets": 96.0,
+      "destination_packets": 72.0,
+      "source_bytes": 3816.0,
+      "destination_bytes": 6086.0,
+      "packets_per_second": 8640.030857250318,
+      "bytes_per_second": 509247.53302674193
+    }
+  },
+  "analysis_incident_id": "INC-9A9DD4AE484D",
+  "analysis_outcome": "observed",
+  "emergency_stop_entry_id": "ESTOP-67C88FF391",
+  "post_stop_scenario_http_status": 423,
+  "scope": "Isolated Linux network namespace bounded HTTP traffic publication"
+}

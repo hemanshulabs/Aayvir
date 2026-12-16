@@ -1,0 +1,377 @@
+{
+  "web_attacks": {
+    "version": "lab-aggregate-v2",
+    "feature_order": [
+      "duration_seconds",
+      "source_packets",
+      "destination_packets",
+      "source_bytes",
+      "destination_bytes",
+      "packets_per_second",
+      "bytes_per_second",
+      "fwd_pkt_len_max",
+      "fwd_pkt_len_std",
+      "bwd_pkt_len_max",
+      "bwd_pkt_len_std",
+      "flow_iat_std",
+      "fwd_iat_mean",
+      "bwd_iat_mean",
+      "pkt_len_std",
+      "fwd_header_len",
+      "bwd_header_len",
+      "active_mean",
+      "idle_mean",
+      "fin_flag_cnt",
+      "syn_flag_cnt",
+      "psh_flag_cnt",
+      "ack_flag_cnt"
+    ],
+    "contract_version": "cic-aggregate-2",
+    "threshold": 0.85,
+    "training_sha256": "DA33C927018274F9D49B145BAA00E4CE0526C25B3B890B34C489E247B5E24544",
+    "validation_metrics": {
+      "accuracy": 0.9989824809768183,
+      "precision": 0.22439024390243903,
+      "recall": 0.9583333333333334,
+      "f1": 0.36363636363636365,
+      "confusion_matrix": [
+        [
+          158021,
+          159
+        ],
+        [
+          2,
+          46
+        ]
+      ],
+      "rows": 158228
+    },
+    "test_metrics": {
+      "accuracy": 0.9990267270854268,
+      "precision": 0.21808510638297873,
+      "recall": 0.8541666666666666,
+      "f1": 0.3474576271186441,
+      "confusion_matrix": [
+        [
+          158034,
+          147
+        ],
+        [
+          7,
+          41
+        ]
+      ],
+      "rows": 158229
+    },
+    "external_evaluation": {
+      "sha256": "D0A7F5059D9823B6E9B392B759E306481A3502D190DEA7A1B5502AE079EA069B",
+      "removed": 61503,
+      "metrics": {
+        "accuracy": 0.9981710356304778,
+        "precision": 0.16800584368151936,
+        "recall": 0.5437352245862884,
+        "f1": 0.25669642857142855,
+        "confusion_matrix": [
+          [
+            726719,
+            1139
+          ],
+          [
+            193,
+            230
+          ]
+        ],
+        "rows": 728281
+      }
+    },
+    "activation": {
+      "accepted": false,
+      "reasons": [
+        "internal precision below threshold",
+        "internal F1 below threshold",
+        "external precision below threshold",
+        "external F1 below threshold"
+      ]
+    }
+  },
+  "brute_force": {
+    "version": "lab-aggregate-v2",
+    "feature_order": [
+      "duration_seconds",
+      "source_packets",
+      "destination_packets",
+      "source_bytes",
+      "destination_bytes",
+      "packets_per_second",
+      "bytes_per_second",
+      "fwd_pkt_len_max",
+      "fwd_pkt_len_std",
+      "bwd_pkt_len_max",
+      "bwd_pkt_len_std",
+      "flow_iat_std",
+      "fwd_iat_mean",
+      "bwd_iat_mean",
+      "pkt_len_std",
+      "fwd_header_len",
+      "bwd_header_len",
+      "active_mean",
+      "idle_mean",
+      "fin_flag_cnt",
+      "syn_flag_cnt",
+      "psh_flag_cnt",
+      "ack_flag_cnt"
+    ],
+    "contract_version": "cic-aggregate-2",
+    "threshold": 0.5,
+    "training_sha256": "52B8692AE8C7D2ED04671FE2B98335693C0A92C7AB157D8C8B534D6523080851",
+    "validation_metrics": {
+      "accuracy": 0.9996284334181267,
+      "precision": 0.9872857932559425,
+      "recall": 0.9983230855226384,
+      "f1": 0.9927737632017788,
+      "confusion_matrix": [
+        [
+          68162,
+          23
+        ],
+        [
+          3,
+          1786
+        ]
+      ],
+      "rows": 69974
+    },
+    "test_metrics": {
+      "accuracy": 0.9997427615971647,
+      "precision": 0.9927657206455203,
+      "recall": 0.9972051425377306,
+      "f1": 0.9949804796430564,
+      "confusion_matrix": [
+        [
+          68172,
+          13
+        ],
+        [
+          5,
+          1784
+        ]
+      ],
+      "rows": 69974
+    },
+    "external_evaluation": {
+      "sha256": "ACFF8BC61376EE031D80878EE6099E0B1A87A1BD711D8068298421418C9F8147",
+      "removed": 82,
+      "metrics": {
+        "accuracy": 0.8414938402421788,
+        "precision": 0.08695652173913043,
+        "recall": 2.1260311250956713e-05,
+        "f1": 4.251022902385887e-05,
+        "confusion_matrix": [
+          [
+            499518,
+            21
+          ],
+          [
+            94070,
+            2
+          ]
+        ],
+        "rows": 593611
+      }
+    },
+    "activation": {
+      "accepted": false,
+      "reasons": [
+        "external precision below threshold",
+        "external F1 below threshold"
+      ]
+    }
+  },
+  "botnet": {
+    "version": "lab-aggregate-v2",
+    "feature_order": [
+      "duration_seconds",
+      "source_packets",
+      "destination_packets",
+      "source_bytes",
+      "destination_bytes",
+      "packets_per_second",
+      "bytes_per_second",
+      "fwd_pkt_len_max",
+      "fwd_pkt_len_std",
+      "bwd_pkt_len_max",
+      "bwd_pkt_len_std",
+      "flow_iat_std",
+      "fwd_iat_mean",
+      "bwd_iat_mean",
+      "pkt_len_std",
+      "fwd_header_len",
+      "bwd_header_len",
+      "active_mean",
+      "idle_mean",
+      "fin_flag_cnt",
+      "syn_flag_cnt",
+      "psh_flag_cnt",
+      "ack_flag_cnt"
+    ],
+    "contract_version": "cic-aggregate-2",
+    "threshold": 0.9,
+    "training_sha256": "53A41C24D570EA83B7AC55B2E94DF94E7A8216AEB80A2AF0246B6BC8BB543000",
+    "validation_metrics": {
+      "accuracy": 0.9998103126679523,
+      "precision": 0.9838709677419355,
+      "recall": 0.991869918699187,
+      "f1": 0.9878542510121457,
+      "confusion_matrix": [
+        [
+          31381,
+          4
+        ],
+        [
+          2,
+          244
+        ]
+      ],
+      "rows": 31631
+    },
+    "test_metrics": {
+      "accuracy": 0.9998735417786349,
+      "precision": 0.9879032258064516,
+      "recall": 0.9959349593495935,
+      "f1": 0.9919028340080972,
+      "confusion_matrix": [
+        [
+          31382,
+          3
+        ],
+        [
+          1,
+          245
+        ]
+      ],
+      "rows": 31631
+    },
+    "external_evaluation": {
+      "sha256": "D96F38E7496ABA83475031E6FB8C6FDF1ABF6AA1B71325A917798F3C7DE93DE1",
+      "removed": 3,
+      "metrics": {
+        "accuracy": 0.8070954330640946,
+        "precision": 0.16993464052287582,
+        "recall": 0.0001812377141741834,
+        "f1": 0.0003620892550013578,
+        "confusion_matrix": [
+          [
+            600612,
+            127
+          ],
+          [
+            143432,
+            26
+          ]
+        ],
+        "rows": 744197
+      }
+    },
+    "activation": {
+      "accepted": false,
+      "reasons": [
+        "external precision below threshold",
+        "external F1 below threshold"
+      ]
+    }
+  },
+  "infiltration": {
+    "version": "lab-aggregate-v2",
+    "feature_order": [
+      "duration_seconds",
+      "source_packets",
+      "destination_packets",
+      "source_bytes",
+      "destination_bytes",
+      "packets_per_second",
+      "bytes_per_second",
+      "fwd_pkt_len_max",
+      "fwd_pkt_len_std",
+      "bwd_pkt_len_max",
+      "bwd_pkt_len_std",
+      "flow_iat_std",
+      "fwd_iat_mean",
+      "bwd_iat_mean",
+      "pkt_len_std",
+      "fwd_header_len",
+      "bwd_header_len",
+      "active_mean",
+      "idle_mean",
+      "fin_flag_cnt",
+      "syn_flag_cnt",
+      "psh_flag_cnt",
+      "ack_flag_cnt"
+    ],
+    "contract_version": "cic-aggregate-2",
+    "threshold": 0.8,
+    "training_sha256": "B0534C5D7D8B41E03DF71C6966C995D116A8ED28E61F377C8B14CDF5D28F4EDF",
+    "validation_metrics": {
+      "accuracy": 0.7900864029104139,
+      "precision": 0.8783433994823123,
+      "recall": 0.10070234444554357,
+      "f1": 0.18068867589634363,
+      "confusion_matrix": [
+        [
+          33730,
+          141
+        ],
+        [
+          9091,
+          1018
+        ]
+      ],
+      "rows": 43980
+    },
+    "test_metrics": {
+      "accuracy": 0.7904956798544793,
+      "precision": 0.8949691085613416,
+      "recall": 0.10030665743396973,
+      "f1": 0.18039494751823518,
+      "confusion_matrix": [
+        [
+          33752,
+          119
+        ],
+        [
+          9095,
+          1014
+        ]
+      ],
+      "rows": 43980
+    },
+    "external_evaluation": {
+      "sha256": "6BCDA3857C2504676034E3EA57762D38393CC734CB377A726BD5CB153961B1B5",
+      "removed": 17,
+      "metrics": {
+        "accuracy": 0.8846102117998956,
+        "precision": 0.0001400494841510667,
+        "recall": 0.08823529411764706,
+        "f1": 0.00027965509205313445,
+        "confusion_matrix": [
+          [
+            164431,
+            21418
+          ],
+          [
+            31,
+            3
+          ]
+        ],
+        "rows": 185883
+      }
+    },
+    "activation": {
+      "accepted": false,
+      "reasons": [
+        "internal F1 below threshold",
+        "external precision below threshold",
+        "external F1 below threshold"
+      ]
+    }
+  }
+}

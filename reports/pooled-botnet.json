@@ -1,0 +1,198 @@
+{
+  "version": "dev-20261213-pooled.1",
+  "contract_version": "1.0.0",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "development_only": true,
+  "family": "botnet",
+  "selected_algorithm": "logistic_regression",
+  "checked_at": "2026-12-13T11:57:34.124389+00:00",
+  "development_sources": [
+    {
+      "dataset": "cic_ids2017",
+      "path": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "sha256": "53A41C24D570EA83B7AC55B2E94DF94E7A8216AEB80A2AF0246B6BC8BB543000",
+      "prepared_rows": 145150
+    },
+    {
+      "dataset": "cse_cic_ids2018",
+      "path": "data/raw/cse-cic-ids2018/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+      "sha256": "D96F38E7496ABA83475031E6FB8C6FDF1ABF6AA1B71325A917798F3C7DE93DE1",
+      "prepared_rows": 579453
+    },
+    {
+      "dataset": "ctu13_bidirectional",
+      "path": "data/raw/CTU-13/capture20110818-2.binetflow.2format",
+      "sha256": "A78E3A297FD07FE4B9A076A93C94B06732679947D96179EBE662CEC4339374FC",
+      "prepared_rows": 2235
+    }
+  ],
+  "validation_folds": {
+    "logistic_regression": [
+      {
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "removed_feature_overlaps": 1535,
+        "accuracy": 0.8455871601155868,
+        "precision": 0.004184896328704584,
+        "recall": 0.06646525679758308,
+        "f1": 0.007874015748031496,
+        "confusion_matrix": [
+          [
+            121351,
+            20940
+          ],
+          [
+            1236,
+            88
+          ]
+        ],
+        "rows": 143615
+      },
+      {
+        "capture": "data/raw/cse-cic-ids2018/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+        "removed_feature_overlaps": 1740,
+        "accuracy": 0.3890790063578282,
+        "precision": 0.003883811527010413,
+        "recall": 0.07281715174405688,
+        "f1": 0.0073743035614342485,
+        "confusion_matrix": [
+          [
+            223465,
+            336244
+          ],
+          [
+            16693,
+            1311
+          ]
+        ],
+        "rows": 577713
+      },
+      {
+        "capture": "data/raw/CTU-13/capture20110818-2.binetflow.2format",
+        "removed_feature_overlaps": 0,
+        "accuracy": 0.5991051454138703,
+        "precision": 0.01744186046511628,
+        "recall": 0.00410958904109589,
+        "f1": 0.0066518847006651885,
+        "confusion_matrix": [
+          [
+            1336,
+            169
+          ],
+          [
+            727,
+            3
+          ]
+        ],
+        "rows": 2235
+      }
+    ],
+    "hist_gradient_boosting": [
+      {
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "removed_feature_overlaps": 1535,
+        "accuracy": 0.9861643978693033,
+        "precision": 0.2984802431610942,
+        "recall": 0.37084592145015105,
+        "f1": 0.3307510946446615,
+        "confusion_matrix": [
+          [
+            141137,
+            1154
+          ],
+          [
+            833,
+            491
+          ]
+        ],
+        "rows": 143615
+      },
+      {
+        "capture": "data/raw/cse-cic-ids2018/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+        "removed_feature_overlaps": 1740,
+        "accuracy": 0.9694277262239209,
+        "precision": 0.6887417218543046,
+        "recall": 0.034658964674516776,
+        "f1": 0.06599682707562136,
+        "confusion_matrix": [
+          [
+            559427,
+            282
+          ],
+          [
+            17380,
+            624
+          ]
+        ],
+        "rows": 577713
+      },
+      {
+        "capture": "data/raw/CTU-13/capture20110818-2.binetflow.2format",
+        "removed_feature_overlaps": 0,
+        "accuracy": 0.6733780760626398,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            1505,
+            0
+          ],
+          [
+            730,
+            0
+          ]
+        ],
+        "rows": 2235
+      }
+    ]
+  },
+  "test_metrics": {
+    "precision": 0.003883811527010413,
+    "f1": 0.0066518847006651885
+  },
+  "external_evaluation": {
+    "dataset": "ctu13_bidirectional",
+    "path": "data/raw/CTU-13/capture20110816-2.binetflow.2format",
+    "sha256": "8CC97AAEA02190817675BA55EB924EEB7958986790F09F46650D8A360F5723CB",
+    "prepared_rows": 1618,
+    "removed_feature_overlaps": 88,
+    "class_rows": {
+      "0": 1467,
+      "1": 63
+    },
+    "metrics": {
+      "accuracy": 0.8784313725490196,
+      "precision": 0.07586206896551724,
+      "recall": 0.1746031746031746,
+      "f1": 0.10576923076923077,
+      "confusion_matrix": [
+        [
+          1333,
+          134
+        ],
+        [
+          52,
+          11
+        ]
+      ],
+      "rows": 1530
+    }
+  },
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  }
+}

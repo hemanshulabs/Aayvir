@@ -1,0 +1,66 @@
+{
+    "method":  "Byte length and SHA-256 matched to pinned public mirror objects",
+    "checked_at":  "2026-12-13T11:55:08.2495872Z",
+    "matches":  [
+                    {
+                        "local":  "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+                        "reference":  "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/blob/4e9edfa727f800b6f595bc2ee7420527156562b2/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+                        "size":  77123859,
+                        "sha256":  "6FF1580F5F81C0AE28A26F7631721018577F5F7C5E0FEAC28B795FCFE7B411EE"
+                    },
+                    {
+                        "local":  "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+                        "reference":  "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/blob/4e9edfa727f800b6f595bc2ee7420527156562b2/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+                        "size":  76906168,
+                        "sha256":  "CA1824C51BFBB7B3C72290A11BE04366BA8815878C6A1CC5C44CB1CEE269E99B"
+                    },
+                    {
+                        "local":  "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Morning.pcap_ISCX.csv",
+                        "reference":  "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/blob/4e9edfa727f800b6f595bc2ee7420527156562b2/Friday-WorkingHours-Morning.pcap_ISCX.csv",
+                        "size":  58316725,
+                        "sha256":  "53A41C24D570EA83B7AC55B2E94DF94E7A8216AEB80A2AF0246B6BC8BB543000"
+                    },
+                    {
+                        "local":  "data/raw/MachineLearningCSV/MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv",
+                        "reference":  "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/blob/4e9edfa727f800b6f595bc2ee7420527156562b2/Monday-WorkingHours.pcap_ISCX.csv",
+                        "size":  176927918,
+                        "sha256":  "852C4BEB34EDA186F32561FA79DF7A0747E92E1A6535B01270820DD9FFE17F34"
+                    },
+                    {
+                        "local":  "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+                        "reference":  "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/blob/4e9edfa727f800b6f595bc2ee7420527156562b2/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+                        "size":  83102436,
+                        "sha256":  "6BCDA3857C2504676034E3EA57762D38393CC734CB377A726BD5CB153961B1B5"
+                    },
+                    {
+                        "local":  "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+                        "reference":  "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/blob/4e9edfa727f800b6f595bc2ee7420527156562b2/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+                        "size":  52023263,
+                        "sha256":  "D67066211FB1689C78406F1506F4C44704ECB92088353D5C96D96D6474EB819D"
+                    },
+                    {
+                        "local":  "data/raw/MachineLearningCSV/MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv",
+                        "reference":  "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/blob/4e9edfa727f800b6f595bc2ee7420527156562b2/Tuesday-WorkingHours.pcap_ISCX.csv",
+                        "size":  135078995,
+                        "sha256":  "52B8692AE8C7D2ED04671FE2B98335693C0A92C7AB157D8C8B534D6523080851"
+                    },
+                    {
+                        "local":  "data/raw/MachineLearningCSV/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv",
+                        "reference":  "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/blob/4e9edfa727f800b6f595bc2ee7420527156562b2/Wednesday-workingHours.pcap_ISCX.csv",
+                        "size":  225166395,
+                        "sha256":  "893C27DC968BF7A8ADEF1689F90BE55CA4A4DC3088FB63D6FF247AC56856DF2A"
+                    },
+                    {
+                        "local":  "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_testing-set.csv",
+                        "reference":  "https://huggingface.co/datasets/Mireu-Lab/UNSW-NB15/blob/3eb02c4a0a29866b7abcb5ef77c45cf4fcc8f6b0/train.csv",
+                        "size":  15380800,
+                        "sha256":  "734FE6642EDF758F7C94D7D9149426B49D202FE8E7BF0BEF47392489C3C0A559"
+                    },
+                    {
+                        "local":  "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+                        "reference":  "https://huggingface.co/datasets/Mireu-Lab/UNSW-NB15/blob/3eb02c4a0a29866b7abcb5ef77c45cf4fcc8f6b0/test.csv",
+                        "size":  32293018,
+                        "sha256":  "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA"
+                    }
+                ]
+}

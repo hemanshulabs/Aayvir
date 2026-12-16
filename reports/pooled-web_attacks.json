@@ -1,0 +1,198 @@
+{
+  "version": "dev-20261213-pooled.1",
+  "contract_version": "1.0.0",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "development_only": true,
+  "family": "web_attacks",
+  "selected_algorithm": "hist_gradient_boosting",
+  "checked_at": "2026-12-13T11:57:58.634473+00:00",
+  "development_sources": [
+    {
+      "dataset": "cic_ids2017",
+      "path": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "sha256": "D67066211FB1689C78406F1506F4C44704ECB92088353D5C96D96D6474EB819D",
+      "prepared_rows": 128764
+    },
+    {
+      "dataset": "cse_cic_ids2018",
+      "path": "data/raw/cse-cic-ids2018/Thursday-22-02-2018_TrafficForML_CICFlowMeter.kaggle.csv",
+      "sha256": "DA33C927018274F9D49B145BAA00E4CE0526C25B3B890B34C489E247B5E24544",
+      "prepared_rows": 732377
+    },
+    {
+      "dataset": "ton_iot_network",
+      "path": "data/raw/ton-iot/train_test_network.kaggle.csv",
+      "sha256": "26DDC513552DE36DE6428B2E578EFAED2B57504C716DFBA847CC0109A64E1974",
+      "prepared_rows": 31429
+    }
+  ],
+  "validation_folds": {
+    "logistic_regression": [
+      {
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+        "removed_feature_overlaps": 112,
+        "accuracy": 0.6707318969001648,
+        "precision": 0.006517531178791071,
+        "recall": 0.12788461538461537,
+        "f1": 0.012402956193318257,
+        "confusion_matrix": [
+          [
+            86025,
+            40547
+          ],
+          [
+            1814,
+            266
+          ]
+        ],
+        "rows": 128652
+      },
+      {
+        "capture": "data/raw/cse-cic-ids2018/Thursday-22-02-2018_TrafficForML_CICFlowMeter.kaggle.csv",
+        "removed_feature_overlaps": 105,
+        "accuracy": 0.4866251884545633,
+        "precision": 0.0006593990959851103,
+        "recall": 0.7607361963190185,
+        "f1": 0.0013176560598895932,
+        "confusion_matrix": [
+          [
+            356094,
+            375852
+          ],
+          [
+            78,
+            248
+          ]
+        ],
+        "rows": 732272
+      },
+      {
+        "capture": "data/raw/ton-iot/train_test_network.kaggle.csv",
+        "removed_feature_overlaps": 6,
+        "accuracy": 0.4591859465996245,
+        "precision": 0.16412456307594533,
+        "recall": 0.2419770438041696,
+        "f1": 0.19558837451481587,
+        "confusion_matrix": [
+          [
+            12363,
+            10522
+          ],
+          [
+            6472,
+            2066
+          ]
+        ],
+        "rows": 31423
+      }
+    ],
+    "hist_gradient_boosting": [
+      {
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+        "removed_feature_overlaps": 112,
+        "accuracy": 0.9149566271803004,
+        "precision": 0.1591136416096022,
+        "recall": 0.9942307692307693,
+        "f1": 0.2743251309942296,
+        "confusion_matrix": [
+          [
+            115643,
+            10929
+          ],
+          [
+            12,
+            2068
+          ]
+        ],
+        "rows": 128652
+      },
+      {
+        "capture": "data/raw/cse-cic-ids2018/Thursday-22-02-2018_TrafficForML_CICFlowMeter.kaggle.csv",
+        "removed_feature_overlaps": 105,
+        "accuracy": 0.9454232853365963,
+        "precision": 0.003904783359615529,
+        "recall": 0.4785276073619632,
+        "f1": 0.007746356481366537,
+        "confusion_matrix": [
+          [
+            692151,
+            39795
+          ],
+          [
+            170,
+            156
+          ]
+        ],
+        "rows": 732272
+      },
+      {
+        "capture": "data/raw/ton-iot/train_test_network.kaggle.csv",
+        "removed_feature_overlaps": 6,
+        "accuracy": 0.8056200871972758,
+        "precision": 0.9939024390243902,
+        "recall": 0.28636683063949403,
+        "f1": 0.44462629569012546,
+        "confusion_matrix": [
+          [
+            22870,
+            15
+          ],
+          [
+            6093,
+            2445
+          ]
+        ],
+        "rows": 31423
+      }
+    ]
+  },
+  "test_metrics": {
+    "precision": 0.003904783359615529,
+    "f1": 0.007746356481366537
+  },
+  "external_evaluation": {
+    "dataset": "cse_cic_ids2018",
+    "path": "data/raw/cse-cic-ids2018/Friday-23-02-2018_TrafficForML_CICFlowMeter.csv",
+    "sha256": "D0A7F5059D9823B6E9B392B759E306481A3502D190DEA7A1B5502AE079EA069B",
+    "prepared_rows": 730673,
+    "removed_feature_overlaps": 68305,
+    "class_rows": {
+      "0": 662064,
+      "1": 304
+    },
+    "metrics": {
+      "accuracy": 0.9767983960577805,
+      "precision": 0.01884502363613134,
+      "recall": 0.9703947368421053,
+      "f1": 0.036972051635543304,
+      "confusion_matrix": [
+        [
+          646705,
+          15359
+        ],
+        [
+          9,
+          295
+        ]
+      ],
+      "rows": 662368
+    }
+  },
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  }
+}

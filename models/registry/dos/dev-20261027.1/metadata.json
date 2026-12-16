@@ -1,0 +1,168 @@
+{
+  "algorithm": "standard_scaler_decision_tree",
+  "benchmark_candidates": [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest"
+  ],
+  "benchmark_results": {
+    "decision_tree": {
+      "validation_metrics": {
+        "accuracy": 0.9038069340584637,
+        "confusion_matrix": [
+          [
+            7470,
+            807
+          ],
+          [
+            42,
+            507
+          ]
+        ],
+        "f1": 0.5442834138486312,
+        "precision": 0.3858447488584475,
+        "recall": 0.9234972677595629,
+        "rows": 8826
+      }
+    },
+    "logistic_regression": {
+      "validation_metrics": {
+        "accuracy": 0.5561975980058916,
+        "confusion_matrix": [
+          [
+            4488,
+            3789
+          ],
+          [
+            128,
+            421
+          ]
+        ],
+        "f1": 0.17692792603488128,
+        "precision": 0.1,
+        "recall": 0.7668488160291439,
+        "rows": 8826
+      }
+    },
+    "random_forest": {
+      "validation_metrics": {
+        "accuracy": 0.8951960117833673,
+        "confusion_matrix": [
+          [
+            7374,
+            903
+          ],
+          [
+            22,
+            527
+          ]
+        ],
+        "f1": 0.5325922182920667,
+        "precision": 0.3685314685314685,
+        "recall": 0.9599271402550091,
+        "rows": 8826
+      }
+    }
+  },
+  "contract_version": "1.0.0",
+  "dataset_id": "unsw_nb15",
+  "development_only": true,
+  "external_evaluation": {
+    "contracted_overlap_removed": 1508,
+    "dataset_id": "unsw_nb15",
+    "metrics": {
+      "accuracy": 0.7912205950803824,
+      "confusion_matrix": [
+        [
+          20894,
+          5744
+        ],
+        [
+          87,
+          1204
+        ]
+      ],
+      "f1": 0.29226847918436705,
+      "precision": 0.1732872769142199,
+      "recall": 0.9326103795507359,
+      "rows": 27929
+    },
+    "preparation": {
+      "duplicate_rows_removed": 11652,
+      "invalid_rows_removed": 0,
+      "other_family_rows_removed": 14628,
+      "output_rows": 29437,
+      "source_rows": 82332,
+      "unsupported_rows_removed": 26615
+    },
+    "source_file": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_testing-set.csv",
+    "source_sha256": "734FE6642EDF758F7C94D7D9149426B49D202FE8E7BF0BEF47392489C3C0A559"
+  },
+  "family": "dos",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 24136,
+    "invalid_rows_removed": 0,
+    "other_family_rows_removed": 43884,
+    "output_rows": 44128,
+    "source_rows": 175341,
+    "unsupported_rows_removed": 63193
+  },
+  "random_seed": 42,
+  "selected_algorithm": "decision_tree",
+  "source_file": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA",
+  "split_rows": {
+    "test": 8826,
+    "train": 26476,
+    "validation": 8826
+  },
+  "test_metrics": {
+    "accuracy": 0.9107183322003173,
+    "confusion_matrix": [
+      [
+        7537,
+        740
+      ],
+      [
+        48,
+        501
+      ]
+    ],
+    "f1": 0.5597765363128492,
+    "precision": 0.40370668815471394,
+    "recall": 0.912568306010929,
+    "rows": 8826
+  },
+  "test_size": 0.2,
+  "trained_at": "2026-10-27T10:20:55.873081+00:00",
+  "validation_metrics": {
+    "accuracy": 0.9038069340584637,
+    "confusion_matrix": [
+      [
+        7470,
+        807
+      ],
+      [
+        42,
+        507
+      ]
+    ],
+    "f1": 0.5442834138486312,
+    "precision": 0.3858447488584475,
+    "recall": 0.9234972677595629,
+    "rows": 8826
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261027.1"
+}

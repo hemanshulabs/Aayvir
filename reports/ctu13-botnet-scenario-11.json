@@ -1,0 +1,59 @@
+{
+  "scope": "Exploratory capture-level external evaluation. Model activation was not changed.",
+  "dataset": "CTU-13",
+  "scenario": "11",
+  "source_url": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-52/capture20110818-2.binetflow.2format",
+  "source_file": "data/raw/CTU-13/capture20110818-2.binetflow.2format",
+  "source_sha256": "A78E3A297FD07FE4B9A076A93C94B06732679947D96179EBE662CEC4339374FC",
+  "source_bytes": 26305153,
+  "source_rows": 107251,
+  "excluded_label_rows": 96378,
+  "excluded_invalid_or_zero_duration_rows": 7476,
+  "removed_duplicate_feature_label_rows": 1162,
+  "removed_training_feature_label_overlaps": 0,
+  "model_version": "dev-20261027.2",
+  "family": "botnet",
+  "positive_rows": 730,
+  "benign_rows": 1505,
+  "internal_metrics": {
+    "accuracy": 0.9979676197037547,
+    "confusion_matrix": [
+      [
+        28711,
+        54
+      ],
+      [
+        5,
+        260
+      ]
+    ],
+    "f1": 0.8981001727115717,
+    "precision": 0.8280254777070064,
+    "recall": 0.9811320754716981,
+    "rows": 29030
+  },
+  "external_metrics": {
+    "accuracy": 0.6733780760626398,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "confusion_matrix": [
+      [
+        1505,
+        0
+      ],
+      [
+        730,
+        0
+      ]
+    ],
+    "rows": 2235
+  },
+  "gate_if_accepted_as_formal_evidence": {
+    "accepted": false,
+    "reasons": [
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  }
+}

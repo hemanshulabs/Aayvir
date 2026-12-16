@@ -1,0 +1,173 @@
+{
+  "algorithm": "standard_scaler_decision_tree",
+  "benchmark_candidates": [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest"
+  ],
+  "benchmark_results": {
+    "decision_tree": {
+      "validation_metrics": {
+        "accuracy": 0.5416093076957236,
+        "confusion_matrix": [
+          [
+            17145,
+            16626
+          ],
+          [
+            4019,
+            7248
+          ]
+        ],
+        "f1": 0.4125096041660738,
+        "precision": 0.3035938678059814,
+        "recall": 0.6432945770835182,
+        "rows": 45038
+      }
+    },
+    "logistic_regression": {
+      "validation_metrics": {
+        "accuracy": 0.3602513433100937,
+        "confusion_matrix": [
+          [
+            6916,
+            26855
+          ],
+          [
+            1958,
+            9309
+          ]
+        ],
+        "f1": 0.3925280934409985,
+        "precision": 0.2574106846587767,
+        "recall": 0.8262181592260583,
+        "rows": 45038
+      }
+    },
+    "random_forest": {
+      "validation_metrics": {
+        "accuracy": 0.6262045383898042,
+        "confusion_matrix": [
+          [
+            22353,
+            11418
+          ],
+          [
+            5417,
+            5850
+          ]
+        ],
+        "f1": 0.41002277904328016,
+        "precision": 0.3387769284225156,
+        "recall": 0.5192154078281708,
+        "rows": 45038
+      }
+    }
+  },
+  "contract_version": "1.0.0",
+  "dataset_id": "cse_cic_ids2018",
+  "development_only": true,
+  "external_evaluation": {
+    "contracted_overlap_removed": 907,
+    "dataset_id": "cic_ids2017",
+    "metrics": {
+      "accuracy": 0.41635239284735126,
+      "confusion_matrix": [
+        [
+          68321,
+          95778
+        ],
+        [
+          19,
+          17
+        ]
+      ],
+      "f1": 0.0003547912470912335,
+      "precision": 0.0001774622892635315,
+      "recall": 0.4722222222222222,
+      "rows": 164135
+    },
+    "preparation": {
+      "duplicate_rows_removed": 123349,
+      "invalid_rows_removed": 211,
+      "other_family_rows_removed": 0,
+      "output_rows": 165042,
+      "source_rows": 288602,
+      "unsupported_rows_removed": 0
+    },
+    "source_file": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+    "source_sha256": "6BCDA3857C2504676034E3EA57762D38393CC734CB377A726BD5CB153961B1B5"
+  },
+  "family": "infiltration",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 102990,
+    "invalid_rows_removed": 2919,
+    "other_family_rows_removed": 0,
+    "output_rows": 225191,
+    "source_rows": 331125,
+    "unsupported_rows_removed": 0
+  },
+  "random_seed": 42,
+  "selected_algorithm": "decision_tree",
+  "selection_rule": {
+    "primary_metric": "validation_f1",
+    "simplicity_tolerance": 0.001,
+    "tie_breaker": "prefer_simplest_candidate_within_tolerance_then_precision"
+  },
+  "source_file": "data/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "B0534C5D7D8B41E03DF71C6966C995D116A8ED28E61F377C8B14CDF5D28F4EDF",
+  "split_rows": {
+    "test": 45039,
+    "train": 135114,
+    "validation": 45038
+  },
+  "test_metrics": {
+    "accuracy": 0.5353804480561292,
+    "confusion_matrix": [
+      [
+        16913,
+        16858
+      ],
+      [
+        4068,
+        7200
+      ]
+    ],
+    "f1": 0.4076317726320557,
+    "precision": 0.29927674785933994,
+    "recall": 0.6389776357827476,
+    "rows": 45039
+  },
+  "test_size": 0.2,
+  "trained_at": "2026-10-27T10:23:46.830137+00:00",
+  "validation_metrics": {
+    "accuracy": 0.5416093076957236,
+    "confusion_matrix": [
+      [
+        17145,
+        16626
+      ],
+      [
+        4019,
+        7248
+      ]
+    ],
+    "f1": 0.4125096041660738,
+    "precision": 0.3035938678059814,
+    "recall": 0.6432945770835182,
+    "rows": 45038
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261027.2"
+}

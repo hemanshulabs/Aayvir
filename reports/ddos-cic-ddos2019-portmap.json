@@ -1,0 +1,60 @@
+{
+  "family": "ddos",
+  "model_version": "dev-20261027.2",
+  "source_url": "https://www.kaggle.com/datasets/rodrigorosasilva/cic-ddos2019-30gb-full-dataset-csv-files",
+  "internal_metrics": {
+    "accuracy": 0.9998695803385115,
+    "confusion_matrix": [
+      [
+        33216,
+        9
+      ],
+      [
+        0,
+        35783
+      ]
+    ],
+    "f1": 0.9998742577715682,
+    "precision": 0.9997485471613768,
+    "recall": 1.0,
+    "rows": 69008
+  },
+  "external_evaluation": {
+    "dataset_id": "cic_ddos2019_portmap",
+    "source_file": "data/raw/CIC-DDoS2019/03-11-Portmap.csv",
+    "source_sha256": "D0148DA21F3C645B32B21B59386721EDDD497A16E3DE4E2950391E575FCA2E28",
+    "contracted_overlap_removed": 1,
+    "preparation": {
+      "source_rows": 191694,
+      "invalid_rows_removed": 9800,
+      "duplicate_rows_removed": 177035,
+      "unsupported_rows_removed": 0,
+      "other_family_rows_removed": 0,
+      "output_rows": 4859
+    },
+    "metrics": {
+      "accuracy": 0.6580897488678469,
+      "precision": 0.06973848069738481,
+      "recall": 0.0577319587628866,
+      "f1": 0.0631697687535251,
+      "confusion_matrix": [
+        [
+          3141,
+          747
+        ],
+        [
+          914,
+          56
+        ]
+      ],
+      "rows": 4858
+    }
+  },
+  "gate_on_this_evaluation": {
+    "accepted": false,
+    "reasons": [
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  }
+}

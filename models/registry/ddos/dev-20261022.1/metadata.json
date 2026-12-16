@@ -1,0 +1,72 @@
+{
+  "algorithm": "standard_scaler_logistic_regression",
+  "contract_version": "1.0.0",
+  "dataset_id": "cse_cic_ids2018",
+  "development_only": true,
+  "family": "ddos",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 703536,
+    "invalid_rows_removed": 0,
+    "other_family_rows_removed": 0,
+    "output_rows": 345039,
+    "source_rows": 1048575,
+    "unsupported_rows_removed": 0
+  },
+  "random_seed": 42,
+  "source_file": "data/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "A5F4A1C2689E0AA6566C03A58466DE9C407C0BE0CBD3CC69306544026611BE04",
+  "split_rows": {
+    "test": 69008,
+    "train": 207023,
+    "validation": 69008
+  },
+  "test_metrics": {
+    "accuracy": 0.9998695803385115,
+    "confusion_matrix": [
+      [
+        33216,
+        9
+      ],
+      [
+        0,
+        35783
+      ]
+    ],
+    "f1": 0.9998742577715682,
+    "precision": 0.9997485471613768,
+    "recall": 1.0,
+    "rows": 69008
+  },
+  "test_size": 0.2,
+  "trained_at": "2026-10-22T11:53:18.470217+00:00",
+  "validation_metrics": {
+    "accuracy": 0.9997536517505217,
+    "confusion_matrix": [
+      [
+        33208,
+        17
+      ],
+      [
+        0,
+        35783
+      ]
+    ],
+    "f1": 0.9997625134459299,
+    "precision": 0.9995251396648045,
+    "recall": 1.0,
+    "rows": 69008
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261022.1"
+}

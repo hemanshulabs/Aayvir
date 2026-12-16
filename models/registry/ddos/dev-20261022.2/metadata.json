@@ -1,0 +1,103 @@
+{
+  "algorithm": "standard_scaler_logistic_regression",
+  "contract_version": "1.0.0",
+  "dataset_id": "cse_cic_ids2018",
+  "development_only": true,
+  "external_evaluation": {
+    "contracted_overlap_removed": 17,
+    "dataset_id": "cic_ids2017",
+    "metrics": {
+      "accuracy": 0.8322121678308314,
+      "confusion_matrix": [
+        [
+          66804,
+          15316
+        ],
+        [
+          19803,
+          107383
+        ]
+      ],
+      "f1": 0.8594593513015988,
+      "precision": 0.8751742067987515,
+      "recall": 0.8442989008224175,
+      "rows": 209306
+    },
+    "preparation": {
+      "duplicate_rows_removed": 16386,
+      "invalid_rows_removed": 36,
+      "other_family_rows_removed": 0,
+      "output_rows": 209323,
+      "source_rows": 225745,
+      "unsupported_rows_removed": 0
+    },
+    "source_file": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+    "source_sha256": "6FF1580F5F81C0AE28A26F7631721018577F5F7C5E0FEAC28B795FCFE7B411EE"
+  },
+  "family": "ddos",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 703536,
+    "invalid_rows_removed": 0,
+    "other_family_rows_removed": 0,
+    "output_rows": 345039,
+    "source_rows": 1048575,
+    "unsupported_rows_removed": 0
+  },
+  "random_seed": 42,
+  "source_file": "data/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "A5F4A1C2689E0AA6566C03A58466DE9C407C0BE0CBD3CC69306544026611BE04",
+  "split_rows": {
+    "test": 69008,
+    "train": 207023,
+    "validation": 69008
+  },
+  "test_metrics": {
+    "accuracy": 0.9998695803385115,
+    "confusion_matrix": [
+      [
+        33216,
+        9
+      ],
+      [
+        0,
+        35783
+      ]
+    ],
+    "f1": 0.9998742577715682,
+    "precision": 0.9997485471613768,
+    "recall": 1.0,
+    "rows": 69008
+  },
+  "test_size": 0.2,
+  "trained_at": "2026-10-22T12:15:38.501277+00:00",
+  "validation_metrics": {
+    "accuracy": 0.9997536517505217,
+    "confusion_matrix": [
+      [
+        33208,
+        17
+      ],
+      [
+        0,
+        35783
+      ]
+    ],
+    "f1": 0.9997625134459299,
+    "precision": 0.9995251396648045,
+    "recall": 1.0,
+    "rows": 69008
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261022.2"
+}

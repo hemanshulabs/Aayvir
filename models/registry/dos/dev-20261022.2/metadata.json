@@ -1,0 +1,103 @@
+{
+  "algorithm": "standard_scaler_logistic_regression",
+  "contract_version": "1.0.0",
+  "dataset_id": "unsw_nb15",
+  "development_only": true,
+  "external_evaluation": {
+    "contracted_overlap_removed": 1508,
+    "dataset_id": "unsw_nb15",
+    "metrics": {
+      "accuracy": 0.39883275448458594,
+      "confusion_matrix": [
+        [
+          10198,
+          16440
+        ],
+        [
+          350,
+          941
+        ]
+      ],
+      "f1": 0.10079263067694945,
+      "precision": 0.054139577699787125,
+      "recall": 0.7288923315259489,
+      "rows": 27929
+    },
+    "preparation": {
+      "duplicate_rows_removed": 11652,
+      "invalid_rows_removed": 0,
+      "other_family_rows_removed": 14628,
+      "output_rows": 29437,
+      "source_rows": 82332,
+      "unsupported_rows_removed": 26615
+    },
+    "source_file": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_testing-set.csv",
+    "source_sha256": "734FE6642EDF758F7C94D7D9149426B49D202FE8E7BF0BEF47392489C3C0A559"
+  },
+  "family": "dos",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 24136,
+    "invalid_rows_removed": 0,
+    "other_family_rows_removed": 43884,
+    "output_rows": 44128,
+    "source_rows": 175341,
+    "unsupported_rows_removed": 63193
+  },
+  "random_seed": 42,
+  "source_file": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA",
+  "split_rows": {
+    "test": 8826,
+    "train": 26476,
+    "validation": 8826
+  },
+  "test_metrics": {
+    "accuracy": 0.5594833446634943,
+    "confusion_matrix": [
+      [
+        4514,
+        3763
+      ],
+      [
+        125,
+        424
+      ]
+    ],
+    "f1": 0.17905405405405406,
+    "precision": 0.10126582278481013,
+    "recall": 0.7723132969034608,
+    "rows": 8826
+  },
+  "test_size": 0.2,
+  "trained_at": "2026-10-22T12:15:27.339603+00:00",
+  "validation_metrics": {
+    "accuracy": 0.5561975980058916,
+    "confusion_matrix": [
+      [
+        4488,
+        3789
+      ],
+      [
+        128,
+        421
+      ]
+    ],
+    "f1": 0.17692792603488128,
+    "precision": 0.1,
+    "recall": 0.7668488160291439,
+    "rows": 8826
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261022.2"
+}

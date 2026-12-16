@@ -1,0 +1,154 @@
+{
+  "version": "dev-20261213-pooled.1",
+  "contract_version": "1.0.0",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "development_only": true,
+  "family": "infiltration",
+  "selected_algorithm": "logistic_regression",
+  "checked_at": "2026-12-13T11:57:32.791380+00:00",
+  "development_sources": [
+    {
+      "dataset": "cse_cic_ids2018",
+      "path": "data/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+      "sha256": "B0534C5D7D8B41E03DF71C6966C995D116A8ED28E61F377C8B14CDF5D28F4EDF",
+      "prepared_rows": 225191
+    },
+    {
+      "dataset": "cic_ids2017",
+      "path": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "sha256": "6BCDA3857C2504676034E3EA57762D38393CC734CB377A726BD5CB153961B1B5",
+      "prepared_rows": 165042
+    }
+  ],
+  "validation_folds": {
+    "logistic_regression": [
+      {
+        "capture": "data/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+        "removed_feature_overlaps": 1607,
+        "accuracy": 0.6895126663804207,
+        "precision": 0.26721167488683195,
+        "recall": 0.1421690211725799,
+        "f1": 0.18559361801970906,
+        "confusion_matrix": [
+          [
+            146254,
+            21692
+          ],
+          [
+            47728,
+            7910
+          ]
+        ],
+        "rows": 223584
+      },
+      {
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "removed_feature_overlaps": 1058,
+        "accuracy": 0.6514538003707678,
+        "precision": 0.0002449779519843214,
+        "recall": 0.3888888888888889,
+        "f1": 0.00048964745383324,
+        "confusion_matrix": [
+          [
+            106814,
+            57134
+          ],
+          [
+            22,
+            14
+          ]
+        ],
+        "rows": 163984
+      }
+    ],
+    "hist_gradient_boosting": [
+      {
+        "capture": "data/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+        "removed_feature_overlaps": 1607,
+        "accuracy": 0.7510242235580363,
+        "precision": 0.41420118343195267,
+        "recall": 0.0012581329307307955,
+        "f1": 0.002508645868797821,
+        "confusion_matrix": [
+          [
+            167847,
+            99
+          ],
+          [
+            55568,
+            70
+          ]
+        ],
+        "rows": 223584
+      },
+      {
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "removed_feature_overlaps": 1058,
+        "accuracy": 0.6206154258952092,
+        "precision": 0.00024113041940617615,
+        "recall": 0.4166666666666667,
+        "f1": 0.00048198190961232587,
+        "confusion_matrix": [
+          [
+            101756,
+            62192
+          ],
+          [
+            21,
+            15
+          ]
+        ],
+        "rows": 163984
+      }
+    ]
+  },
+  "test_metrics": {
+    "precision": 0.0002449779519843214,
+    "f1": 0.00048964745383324
+  },
+  "external_evaluation": {
+    "dataset": "cse_cic_ids2018",
+    "path": "data/raw/cse-cic-ids2018/Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv",
+    "sha256": "F15E2A12304446058A0186C8AD67DE2BD15735A9BA5C70C9A1F4C4242AB06771",
+    "prepared_rows": 406909,
+    "removed_feature_overlaps": 24901,
+    "class_rows": {
+      "0": 340539,
+      "1": 41469
+    },
+    "metrics": {
+      "accuracy": 0.7853945467110637,
+      "precision": 0.1108506877737647,
+      "recall": 0.13914008054209168,
+      "f1": 0.12339474556516718,
+      "confusion_matrix": [
+        [
+          294257,
+          46282
+        ],
+        [
+          35699,
+          5770
+        ]
+      ],
+      "rows": 382008
+    }
+  },
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  }
+}

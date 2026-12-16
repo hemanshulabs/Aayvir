@@ -1,0 +1,61 @@
+{
+  "family": "web_attacks",
+  "model_version": "dev-20261027.2",
+  "source_url": "https://registry.opendata.aws/cse-cic-ids2018/",
+  "internal_metrics": {
+    "accuracy": 0.9924668970605366,
+    "confusion_matrix": [
+      [
+        25146,
+        189
+      ],
+      [
+        5,
+        413
+      ]
+    ],
+    "f1": 0.8098039215686275,
+    "precision": 0.686046511627907,
+    "recall": 0.9880382775119617,
+    "rows": 25753
+  },
+  "external_evaluation": {
+    "dataset_id": "cse_cic_ids2018",
+    "source_file": "data/raw/cse-cic-ids2018/Thursday-22-02-2018_TrafficForML_CICFlowMeter.kaggle.csv",
+    "source_sha256": "DA33C927018274F9D49B145BAA00E4CE0526C25B3B890B34C489E247B5E24544",
+    "contracted_overlap_removed": 101,
+    "preparation": {
+      "source_rows": 1048575,
+      "invalid_rows_removed": 5619,
+      "duplicate_rows_removed": 310579,
+      "unsupported_rows_removed": 0,
+      "other_family_rows_removed": 0,
+      "output_rows": 732377
+    },
+    "metrics": {
+      "accuracy": 0.9956887840104004,
+      "precision": 0.01038781163434903,
+      "recall": 0.0911854103343465,
+      "f1": 0.018650917003419334,
+      "confusion_matrix": [
+        [
+          729089,
+          2858
+        ],
+        [
+          299,
+          30
+        ]
+      ],
+      "rows": 732276
+    }
+  },
+  "gate_on_this_evaluation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  }
+}

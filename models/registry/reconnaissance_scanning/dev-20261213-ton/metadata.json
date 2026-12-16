@@ -1,0 +1,173 @@
+{
+  "algorithm": "standard_scaler_random_forest",
+  "benchmark_candidates": [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest"
+  ],
+  "benchmark_results": {
+    "decision_tree": {
+      "validation_metrics": {
+        "accuracy": 0.9930428414500183,
+        "confusion_matrix": [
+          [
+            4545,
+            32
+          ],
+          [
+            6,
+            879
+          ]
+        ],
+        "f1": 0.9788418708240535,
+        "precision": 0.964873765093304,
+        "recall": 0.9932203389830508,
+        "rows": 5462
+      }
+    },
+    "logistic_regression": {
+      "validation_metrics": {
+        "accuracy": 0.740388136213841,
+        "confusion_matrix": [
+          [
+            3176,
+            1401
+          ],
+          [
+            17,
+            868
+          ]
+        ],
+        "f1": 0.5504121750158529,
+        "precision": 0.38254737769942704,
+        "recall": 0.9807909604519774,
+        "rows": 5462
+      }
+    },
+    "random_forest": {
+      "validation_metrics": {
+        "accuracy": 0.9945075064079092,
+        "confusion_matrix": [
+          [
+            4554,
+            23
+          ],
+          [
+            7,
+            878
+          ]
+        ],
+        "f1": 0.9832026875699889,
+        "precision": 0.974472807991121,
+        "recall": 0.992090395480226,
+        "rows": 5462
+      }
+    }
+  },
+  "contract_version": "1.0.0",
+  "dataset_id": "ton_iot_network",
+  "development_only": true,
+  "external_evaluation": {
+    "contracted_overlap_removed": 0,
+    "dataset_id": "cic_ids2017",
+    "metrics": {
+      "accuracy": 0.6289281407391644,
+      "confusion_matrix": [
+        [
+          61295,
+          35774
+        ],
+        [
+          843,
+          767
+        ]
+      ],
+      "f1": 0.040208644596471915,
+      "precision": 0.020990120686352316,
+      "recall": 0.4763975155279503,
+      "rows": 98679
+    },
+    "preparation": {
+      "duplicate_rows_removed": 187381,
+      "invalid_rows_removed": 407,
+      "other_family_rows_removed": 0,
+      "output_rows": 98679,
+      "source_rows": 286467,
+      "unsupported_rows_removed": 0
+    },
+    "source_file": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+    "source_sha256": "CA1824C51BFBB7B3C72290A11BE04366BA8815878C6A1CC5C44CB1CEE269E99B"
+  },
+  "family": "reconnaissance_scanning",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 42690,
+    "invalid_rows_removed": 0,
+    "other_family_rows_removed": 60000,
+    "output_rows": 27310,
+    "source_rows": 211043,
+    "unsupported_rows_removed": 81043
+  },
+  "random_seed": 42,
+  "selected_algorithm": "random_forest",
+  "selection_rule": {
+    "primary_metric": "validation_f1",
+    "simplicity_tolerance": 0.001,
+    "tie_breaker": "prefer_simplest_candidate_within_tolerance_then_precision"
+  },
+  "source_file": "data/raw/ton-iot/train_test_network.kaggle.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "26DDC513552DE36DE6428B2E578EFAED2B57504C716DFBA847CC0109A64E1974",
+  "split_rows": {
+    "test": 5462,
+    "train": 16386,
+    "validation": 5462
+  },
+  "test_metrics": {
+    "accuracy": 0.997436836323691,
+    "confusion_matrix": [
+      [
+        4568,
+        9
+      ],
+      [
+        5,
+        880
+      ]
+    ],
+    "f1": 0.992108229988726,
+    "precision": 0.9898762654668166,
+    "recall": 0.9943502824858758,
+    "rows": 5462
+  },
+  "test_size": 0.2,
+  "trained_at": "2026-12-13T11:41:53.209456+00:00",
+  "validation_metrics": {
+    "accuracy": 0.9945075064079092,
+    "confusion_matrix": [
+      [
+        4554,
+        23
+      ],
+      [
+        7,
+        878
+      ]
+    ],
+    "f1": 0.9832026875699889,
+    "precision": 0.974472807991121,
+    "recall": 0.992090395480226,
+    "rows": 5462
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261213-ton"
+}

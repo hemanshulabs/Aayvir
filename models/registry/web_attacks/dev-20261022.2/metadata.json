@@ -1,0 +1,72 @@
+{
+  "algorithm": "standard_scaler_logistic_regression",
+  "contract_version": "1.0.0",
+  "dataset_id": "cic_ids2017",
+  "development_only": true,
+  "family": "web_attacks",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 41456,
+    "invalid_rows_removed": 146,
+    "other_family_rows_removed": 0,
+    "output_rows": 128764,
+    "source_rows": 170366,
+    "unsupported_rows_removed": 0
+  },
+  "random_seed": 42,
+  "source_file": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "D67066211FB1689C78406F1506F4C44704ECB92088353D5C96D96D6474EB819D",
+  "split_rows": {
+    "test": 25753,
+    "train": 77258,
+    "validation": 25753
+  },
+  "test_metrics": {
+    "accuracy": 0.3716848522502233,
+    "confusion_matrix": [
+      [
+        9154,
+        16181
+      ],
+      [
+        0,
+        418
+      ]
+    ],
+    "f1": 0.0491273432449903,
+    "precision": 0.025182239893969515,
+    "recall": 1.0,
+    "rows": 25753
+  },
+  "test_size": 0.2,
+  "trained_at": "2026-10-22T12:15:43.478145+00:00",
+  "validation_metrics": {
+    "accuracy": 0.3763833339805071,
+    "confusion_matrix": [
+      [
+        9275,
+        16060
+      ],
+      [
+        0,
+        418
+      ]
+    ],
+    "f1": 0.049479166666666664,
+    "precision": 0.025367156208277702,
+    "recall": 1.0,
+    "rows": 25753
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261022.2"
+}

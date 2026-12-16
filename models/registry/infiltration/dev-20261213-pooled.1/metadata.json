@@ -1,0 +1,154 @@
+{
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  },
+  "checked_at": "2026-12-13T11:57:32.791380+00:00",
+  "contract_version": "1.0.0",
+  "development_only": true,
+  "development_sources": [
+    {
+      "dataset": "cse_cic_ids2018",
+      "path": "data/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+      "prepared_rows": 225191,
+      "sha256": "B0534C5D7D8B41E03DF71C6966C995D116A8ED28E61F377C8B14CDF5D28F4EDF"
+    },
+    {
+      "dataset": "cic_ids2017",
+      "path": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "prepared_rows": 165042,
+      "sha256": "6BCDA3857C2504676034E3EA57762D38393CC734CB377A726BD5CB153961B1B5"
+    }
+  ],
+  "external_evaluation": {
+    "class_rows": {
+      "0": 340539,
+      "1": 41469
+    },
+    "dataset": "cse_cic_ids2018",
+    "metrics": {
+      "accuracy": 0.7853945467110637,
+      "confusion_matrix": [
+        [
+          294257,
+          46282
+        ],
+        [
+          35699,
+          5770
+        ]
+      ],
+      "f1": 0.12339474556516718,
+      "precision": 0.1108506877737647,
+      "recall": 0.13914008054209168,
+      "rows": 382008
+    },
+    "path": "data/raw/cse-cic-ids2018/Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv",
+    "prepared_rows": 406909,
+    "removed_feature_overlaps": 24901,
+    "sha256": "F15E2A12304446058A0186C8AD67DE2BD15735A9BA5C70C9A1F4C4242AB06771"
+  },
+  "family": "infiltration",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "selected_algorithm": "logistic_regression",
+  "test_metrics": {
+    "f1": 0.00048964745383324,
+    "precision": 0.0002449779519843214
+  },
+  "validation_folds": {
+    "hist_gradient_boosting": [
+      {
+        "accuracy": 0.7510242235580363,
+        "capture": "data/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+        "confusion_matrix": [
+          [
+            167847,
+            99
+          ],
+          [
+            55568,
+            70
+          ]
+        ],
+        "f1": 0.002508645868797821,
+        "precision": 0.41420118343195267,
+        "recall": 0.0012581329307307955,
+        "removed_feature_overlaps": 1607,
+        "rows": 223584
+      },
+      {
+        "accuracy": 0.6206154258952092,
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "confusion_matrix": [
+          [
+            101756,
+            62192
+          ],
+          [
+            21,
+            15
+          ]
+        ],
+        "f1": 0.00048198190961232587,
+        "precision": 0.00024113041940617615,
+        "recall": 0.4166666666666667,
+        "removed_feature_overlaps": 1058,
+        "rows": 163984
+      }
+    ],
+    "logistic_regression": [
+      {
+        "accuracy": 0.6895126663804207,
+        "capture": "data/Thursday-01-03-2018_TrafficForML_CICFlowMeter.csv",
+        "confusion_matrix": [
+          [
+            146254,
+            21692
+          ],
+          [
+            47728,
+            7910
+          ]
+        ],
+        "f1": 0.18559361801970906,
+        "precision": 0.26721167488683195,
+        "recall": 0.1421690211725799,
+        "removed_feature_overlaps": 1607,
+        "rows": 223584
+      },
+      {
+        "accuracy": 0.6514538003707678,
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "confusion_matrix": [
+          [
+            106814,
+            57134
+          ],
+          [
+            22,
+            14
+          ]
+        ],
+        "f1": 0.00048964745383324,
+        "precision": 0.0002449779519843214,
+        "recall": 0.3888888888888889,
+        "removed_feature_overlaps": 1058,
+        "rows": 163984
+      }
+    ]
+  },
+  "version": "dev-20261213-pooled.1"
+}

@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-12-16T14:37:17.394016+00:00",
+  "summary": "All T1-T10 Acceptance Demonstrations Passed Successfully",
+  "total_demonstrations": 10,
+  "passed": 10,
+  "failed": 0,
+  "evidence": {
+    "T1": {
+      "title": "Known-family detection",
+      "status": "PASSED",
+      "family": "ddos",
+      "confidence": 1.0,
+      "severity": "critical",
+      "incident_id": "INC-D22AA1D132D9"
+    },
+    "T2": {
+      "title": "High-severity control action selection",
+      "status": "PASSED",
+      "policy_id": "PB-THREAT-HIGH",
+      "actions": [
+        "restrict_access",
+        "isolate_simulated_target",
+        "increase_monitoring"
+      ]
+    },
+    "T3": {
+      "title": "Unique bounded scenario published only to lab",
+      "status": "PASSED",
+      "scenario_id": "SCN-E05F54A1E24A",
+      "target": "127.0.0.1",
+      "external_rejection_code": 422
+    },
+    "T4": {
+      "title": "Successful prevention shows blocked/contained outcome",
+      "status": "PASSED",
+      "outcome": "blocked",
+      "policy_id": "PB-THREAT-HIGH",
+      "timestamp": "2026-12-16T14:37:16.421832",
+      "control_actions_applied": 3
+    },
+    "T5": {
+      "title": "Controlled bypass shows bypass outcome and captured evidence",
+      "status": "PASSED",
+      "outcome": "bypassed",
+      "case_id": "CASE-695845994098"
+    },
+    "T6": {
+      "title": "Bypass automatically creates weakness classification and learning case",
+      "status": "PASSED",
+      "weakness": "policy_mismatch",
+      "candidate_policy": "PB-ADAPT-DDOS",
+      "candidate_status": "inactive_pending_validation",
+      "proposed_actions": [
+        "restrict_access",
+        "isolate_simulated_target",
+        "increase_monitoring",
+        "quarantine"
+      ]
+    },
+    "T7": {
+      "title": "Candidate validation shows evidence, benign regression and preserves versions",
+      "status": "PASSED",
+      "validation_status": "passed",
+      "bypass_retest_blocked": true,
+      "benign_cases_tested": 5,
+      "benign_false_positives": 0
+    },
+    "T8": {
+      "title": "Approved policy retests bypass and records rollback",
+      "status": "PASSED",
+      "activated_policy": "PB-ADAPT-DDOS",
+      "replayed_outcome": "blocked",
+      "rollback_status": "rolled_back"
+    },
+    "T9": {
+      "title": "MTD rotates external alias, preserves hidden stable identity and service continuity",
+      "status": "PASSED",
+      "old_alias": "ext-c35a4ae4acbc42a6",
+      "new_alias": "ext-f06c22932ee1416c",
+      "stable_identity_hidden": true
+    },
+    "T10": {
+      "title": "Incident, policy and learning/audit reports export successfully",
+      "status": "PASSED",
+      "incidents_exported_json": 6,
+      "incidents_exported_csv_bytes": 2651,
+      "adaptive_bundle_exported": true
+    }
+  }
+}

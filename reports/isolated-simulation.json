@@ -1,0 +1,23 @@
+{
+  "original_receipt": {
+    "service": "protected-target-service",
+    "timestamp": "2026-12-16T14:50:29.713536+00:00"
+  },
+  "original_http": 200,
+  "candidate_http": 423,
+  "checked_at": "2026-12-16T14:50:34.145583+00:00",
+  "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "loopback_bind_succeeded": true,
+  "http_smoke": {
+    "api_mode": "simulation-only",
+    "detected_family": "ddos",
+    "stored_incident": true
+  },
+  "simulation_checks_passed": 10,
+  "simulation_checks_total": 10,
+  "scope": "Isolated loopback HTTP gateway and simulated control outage"
+}

@@ -1,0 +1,60 @@
+{
+  "family": "ddos",
+  "model_version": "dev-20261027.2",
+  "source_url": "https://www.kaggle.com/datasets/arnobbhowmik/ton-iot-network-dataset",
+  "internal_metrics": {
+    "accuracy": 0.9998695803385115,
+    "confusion_matrix": [
+      [
+        33216,
+        9
+      ],
+      [
+        0,
+        35783
+      ]
+    ],
+    "f1": 0.9998742577715682,
+    "precision": 0.9997485471613768,
+    "recall": 1.0,
+    "rows": 69008
+  },
+  "external_evaluation": {
+    "dataset_id": "ton_iot_network",
+    "source_file": "data/raw/ton-iot/train_test_network.kaggle.csv",
+    "source_sha256": "26DDC513552DE36DE6428B2E578EFAED2B57504C716DFBA847CC0109A64E1974",
+    "contracted_overlap_removed": 1,
+    "preparation": {
+      "source_rows": 211043,
+      "invalid_rows_removed": 0,
+      "duplicate_rows_removed": 35240,
+      "unsupported_rows_removed": 81043,
+      "other_family_rows_removed": 60000,
+      "output_rows": 34760
+    },
+    "metrics": {
+      "accuracy": 0.240283092148796,
+      "precision": 0.0472867734097564,
+      "recall": 0.0639211723092471,
+      "f1": 0.05435989256938228,
+      "confusion_matrix": [
+        [
+          7593,
+          15292
+        ],
+        [
+          11115,
+          759
+        ]
+      ],
+      "rows": 34759
+    }
+  },
+  "gate_on_this_evaluation": {
+    "accepted": false,
+    "reasons": [
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  }
+}

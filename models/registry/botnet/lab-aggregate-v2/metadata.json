@@ -1,0 +1,93 @@
+{
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  },
+  "contract_version": "cic-aggregate-2",
+  "external_evaluation": {
+    "metrics": {
+      "accuracy": 0.8070954330640946,
+      "confusion_matrix": [
+        [
+          600612,
+          127
+        ],
+        [
+          143432,
+          26
+        ]
+      ],
+      "f1": 0.0003620892550013578,
+      "precision": 0.16993464052287582,
+      "recall": 0.0001812377141741834,
+      "rows": 744197
+    },
+    "removed": 3,
+    "sha256": "D96F38E7496ABA83475031E6FB8C6FDF1ABF6AA1B71325A917798F3C7DE93DE1"
+  },
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second",
+    "fwd_pkt_len_max",
+    "fwd_pkt_len_std",
+    "bwd_pkt_len_max",
+    "bwd_pkt_len_std",
+    "flow_iat_std",
+    "fwd_iat_mean",
+    "bwd_iat_mean",
+    "pkt_len_std",
+    "fwd_header_len",
+    "bwd_header_len",
+    "active_mean",
+    "idle_mean",
+    "fin_flag_cnt",
+    "syn_flag_cnt",
+    "psh_flag_cnt",
+    "ack_flag_cnt"
+  ],
+  "test_metrics": {
+    "accuracy": 0.9998735417786349,
+    "confusion_matrix": [
+      [
+        31382,
+        3
+      ],
+      [
+        1,
+        245
+      ]
+    ],
+    "f1": 0.9919028340080972,
+    "precision": 0.9879032258064516,
+    "recall": 0.9959349593495935,
+    "rows": 31631
+  },
+  "threshold": 0.9,
+  "training_sha256": "53A41C24D570EA83B7AC55B2E94DF94E7A8216AEB80A2AF0246B6BC8BB543000",
+  "validation_metrics": {
+    "accuracy": 0.9998103126679523,
+    "confusion_matrix": [
+      [
+        31381,
+        4
+      ],
+      [
+        2,
+        244
+      ]
+    ],
+    "f1": 0.9878542510121457,
+    "precision": 0.9838709677419355,
+    "recall": 0.991869918699187,
+    "rows": 31631
+  },
+  "version": "lab-aggregate-v2"
+}

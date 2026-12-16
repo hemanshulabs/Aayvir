@@ -1,0 +1,198 @@
+{
+  "algorithm": "flow_features_hist_gradient_boosting",
+  "benchmark_candidates": [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest",
+    "hist_gradient_boosting"
+  ],
+  "benchmark_results": {
+    "decision_tree": {
+      "threshold": 0.5,
+      "validation_metrics": {
+        "accuracy": 0.9985970058830094,
+        "confusion_matrix": [
+          [
+            61160,
+            83
+          ],
+          [
+            5,
+            1475
+          ]
+        ],
+        "f1": 0.9710335747202107,
+        "precision": 0.9467265725288831,
+        "recall": 0.9966216216216216,
+        "rows": 62723
+      }
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.9,
+      "validation_metrics": {
+        "accuracy": 0.9992825598265389,
+        "confusion_matrix": [
+          [
+            61210,
+            33
+          ],
+          [
+            12,
+            1468
+          ]
+        ],
+        "f1": 0.9849043944984904,
+        "precision": 0.978014656895403,
+        "recall": 0.9918918918918919,
+        "rows": 62723
+      }
+    },
+    "logistic_regression": {
+      "threshold": 0.5,
+      "validation_metrics": {
+        "accuracy": 0.9670455813656872,
+        "confusion_matrix": [
+          [
+            59238,
+            2005
+          ],
+          [
+            62,
+            1418
+          ]
+        ],
+        "f1": 0.5784213746685702,
+        "precision": 0.4142565001460707,
+        "recall": 0.9581081081081081,
+        "rows": 62723
+      }
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "validation_metrics": {
+        "accuracy": 0.9985810627680436,
+        "confusion_matrix": [
+          [
+            61161,
+            82
+          ],
+          [
+            7,
+            1473
+          ]
+        ],
+        "f1": 0.9706754530477759,
+        "precision": 0.9472668810289389,
+        "recall": 0.9952702702702703,
+        "rows": 62723
+      }
+    }
+  },
+  "contract_version": "1.0.0",
+  "dataset_id": "cic_ids2017",
+  "development_only": true,
+  "external_evaluation": {
+    "contracted_overlap_removed": 211,
+    "dataset_id": "cse_cic_ids2018",
+    "metrics": {
+      "accuracy": 0.8345265263445015,
+      "confusion_matrix": [
+        [
+          458880,
+          209
+        ],
+        [
+          90789,
+          47
+        ]
+      ],
+      "f1": 0.0010319237693760155,
+      "precision": 0.18359375,
+      "recall": 0.0005174160024659826,
+      "rows": 549925
+    },
+    "preparation": {
+      "duplicate_rows_removed": 494610,
+      "invalid_rows_removed": 3829,
+      "other_family_rows_removed": 0,
+      "output_rows": 550136,
+      "source_rows": 1048575,
+      "unsupported_rows_removed": 0
+    },
+    "source_file": "data/raw/cse-cic-ids2018/Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv",
+    "source_sha256": "ACFF8BC61376EE031D80878EE6099E0B1A87A1BD711D8068298421418C9F8147"
+  },
+  "family": "brute_force",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 132012,
+    "invalid_rows_removed": 281,
+    "other_family_rows_removed": 0,
+    "output_rows": 313616,
+    "source_rows": 445909,
+    "unsupported_rows_removed": 0
+  },
+  "random_seed": 42,
+  "selected_algorithm": "hist_gradient_boosting",
+  "selection_rule": {
+    "primary_metric": "validation_f1",
+    "simplicity_tolerance": 0.001,
+    "tie_breaker": "prefer_simplest_candidate_within_tolerance_then_precision"
+  },
+  "source_file": "data/raw/MachineLearningCSV/MachineLearningCVE/Tuesday-WorkingHours.pcap_ISCX.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "52B8692AE8C7D2ED04671FE2B98335693C0A92C7AB157D8C8B534D6523080851",
+  "split_rows": {
+    "test": 62724,
+    "train": 188169,
+    "validation": 62723
+  },
+  "test_metrics": {
+    "accuracy": 0.9993144569861616,
+    "confusion_matrix": [
+      [
+        61209,
+        35
+      ],
+      [
+        8,
+        1472
+      ]
+    ],
+    "f1": 0.9856042852360227,
+    "precision": 0.9767750497677505,
+    "recall": 0.9945945945945946,
+    "rows": 62724
+  },
+  "test_size": 0.2,
+  "threshold": 0.9,
+  "trained_at": "2026-12-13T12:44:50.021939+00:00",
+  "validation_metrics": {
+    "accuracy": 0.9992825598265389,
+    "confusion_matrix": [
+      [
+        61210,
+        33
+      ],
+      [
+        12,
+        1468
+      ]
+    ],
+    "f1": 0.9849043944984904,
+    "precision": 0.978014656895403,
+    "recall": 0.9918918918918919,
+    "rows": 62723
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261213.2"
+}

@@ -1,0 +1,95 @@
+{
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  },
+  "contract_version": "cic-aggregate-2",
+  "external_evaluation": {
+    "metrics": {
+      "accuracy": 0.9981710356304778,
+      "confusion_matrix": [
+        [
+          726719,
+          1139
+        ],
+        [
+          193,
+          230
+        ]
+      ],
+      "f1": 0.25669642857142855,
+      "precision": 0.16800584368151936,
+      "recall": 0.5437352245862884,
+      "rows": 728281
+    },
+    "removed": 61503,
+    "sha256": "D0A7F5059D9823B6E9B392B759E306481A3502D190DEA7A1B5502AE079EA069B"
+  },
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second",
+    "fwd_pkt_len_max",
+    "fwd_pkt_len_std",
+    "bwd_pkt_len_max",
+    "bwd_pkt_len_std",
+    "flow_iat_std",
+    "fwd_iat_mean",
+    "bwd_iat_mean",
+    "pkt_len_std",
+    "fwd_header_len",
+    "bwd_header_len",
+    "active_mean",
+    "idle_mean",
+    "fin_flag_cnt",
+    "syn_flag_cnt",
+    "psh_flag_cnt",
+    "ack_flag_cnt"
+  ],
+  "test_metrics": {
+    "accuracy": 0.9990267270854268,
+    "confusion_matrix": [
+      [
+        158034,
+        147
+      ],
+      [
+        7,
+        41
+      ]
+    ],
+    "f1": 0.3474576271186441,
+    "precision": 0.21808510638297873,
+    "recall": 0.8541666666666666,
+    "rows": 158229
+  },
+  "threshold": 0.85,
+  "training_sha256": "DA33C927018274F9D49B145BAA00E4CE0526C25B3B890B34C489E247B5E24544",
+  "validation_metrics": {
+    "accuracy": 0.9989824809768183,
+    "confusion_matrix": [
+      [
+        158021,
+        159
+      ],
+      [
+        2,
+        46
+      ]
+    ],
+    "f1": 0.36363636363636365,
+    "precision": 0.22439024390243903,
+    "recall": 0.9583333333333334,
+    "rows": 158228
+  },
+  "version": "lab-aggregate-v2"
+}

@@ -1,0 +1,154 @@
+{
+  "version": "dev-20261213-pooled.1",
+  "contract_version": "1.0.0",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "development_only": true,
+  "family": "reconnaissance_scanning",
+  "selected_algorithm": "logistic_regression",
+  "checked_at": "2026-12-13T11:53:19.401056+00:00",
+  "development_sources": [
+    {
+      "dataset": "unsw_nb15",
+      "path": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+      "sha256": "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA",
+      "prepared_rows": 46747
+    },
+    {
+      "dataset": "cic_ids2017",
+      "path": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "sha256": "CA1824C51BFBB7B3C72290A11BE04366BA8815878C6A1CC5C44CB1CEE269E99B",
+      "prepared_rows": 98679
+    }
+  ],
+  "validation_folds": {
+    "logistic_regression": [
+      {
+        "capture": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+        "removed_feature_overlaps": 0,
+        "accuracy": 0.8852974522429247,
+        "precision": 1.0,
+        "recall": 0.00018646280067126608,
+        "f1": 0.0003728560775540641,
+        "confusion_matrix": [
+          [
+            41384,
+            0
+          ],
+          [
+            5362,
+            1
+          ]
+        ],
+        "rows": 46747
+      },
+      {
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "removed_feature_overlaps": 0,
+        "accuracy": 0.5088215324435796,
+        "precision": 0.030461532295236377,
+        "recall": 0.9440993788819876,
+        "f1": 0.05901881224640354,
+        "confusion_matrix": [
+          [
+            48690,
+            48379
+          ],
+          [
+            90,
+            1520
+          ]
+        ],
+        "rows": 98679
+      }
+    ],
+    "hist_gradient_boosting": [
+      {
+        "capture": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+        "removed_feature_overlaps": 0,
+        "accuracy": 0.8852760604958607,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            41384,
+            0
+          ],
+          [
+            5363,
+            0
+          ]
+        ],
+        "rows": 46747
+      },
+      {
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "removed_feature_overlaps": 0,
+        "accuracy": 0.9422065485057611,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            92976,
+            4093
+          ],
+          [
+            1610,
+            0
+          ]
+        ],
+        "rows": 98679
+      }
+    ]
+  },
+  "test_metrics": {
+    "precision": 0.030461532295236377,
+    "f1": 0.0003728560775540641
+  },
+  "external_evaluation": {
+    "dataset": "ton_iot_network",
+    "path": "data/raw/ton-iot/train_test_network.kaggle.csv",
+    "sha256": "26DDC513552DE36DE6428B2E578EFAED2B57504C716DFBA847CC0109A64E1974",
+    "prepared_rows": 27310,
+    "removed_feature_overlaps": 5,
+    "class_rows": {
+      "0": 22885,
+      "1": 4420
+    },
+    "metrics": {
+      "accuracy": 0.3618384911188427,
+      "precision": 0.1899289495016928,
+      "recall": 0.901131221719457,
+      "f1": 0.31373321255562997,
+      "confusion_matrix": [
+        [
+          5897,
+          16988
+        ],
+        [
+          437,
+          3983
+        ]
+      ],
+      "rows": 27305
+    }
+  },
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  }
+}

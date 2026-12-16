@@ -1,0 +1,223 @@
+{
+  "timestamp": "2026-12-16T14:50:33.597702+00:00",
+  "summary": "All T1-T10 Acceptance Demonstrations Passed Successfully",
+  "total_demonstrations": 10,
+  "passed": 10,
+  "failed": 0,
+  "evidence": {
+    "T1": {
+      "title": "Known-family detection",
+      "status": "PASSED",
+      "family": "ddos",
+      "confidence": 1.0,
+      "severity": "critical",
+      "incident_id": "INC-312454B7F99F"
+    },
+    "T2": {
+      "title": "High-severity control action selection",
+      "status": "PASSED",
+      "policy_id": "PB-THREAT-HIGH",
+      "actions": [
+        "restrict_access",
+        "isolate_simulated_target",
+        "increase_monitoring"
+      ]
+    },
+    "T3": {
+      "title": "Unique bounded scenario published only to lab",
+      "status": "PASSED",
+      "scenario_id": "SCN-5D9B9BC6456C",
+      "target": "127.0.0.1",
+      "external_rejection_code": 422
+    },
+    "T4": {
+      "title": "Successful prevention shows blocked/contained outcome",
+      "status": "PASSED",
+      "outcome": "blocked",
+      "policy_id": "PB-THREAT-HIGH",
+      "timestamp": "2026-12-16T14:50:29.254102",
+      "control_actions_applied": 3
+    },
+    "T5": {
+      "title": "Controlled bypass shows bypass outcome and captured evidence",
+      "status": "PASSED",
+      "outcome": "bypassed",
+      "case_id": "CASE-C69737B6D0A2"
+    },
+    "T6": {
+      "title": "Bypass automatically creates weakness classification and learning case",
+      "status": "PASSED",
+      "weakness": "policy_mismatch",
+      "candidate_policy": "PB-ADAPT-DDOS",
+      "candidate_status": "inactive_pending_validation",
+      "proposed_actions": [
+        "restrict_access",
+        "isolate_simulated_target",
+        "increase_monitoring",
+        "quarantine"
+      ]
+    },
+    "T7": {
+      "comparison": {
+        "baseline": {
+          "core_reached": true,
+          "destination": "core",
+          "http_status": 200,
+          "inspected": false,
+          "receipt": {
+            "service": "protected-target-service",
+            "timestamp": "2026-12-16T14:50:29.713536+00:00"
+          },
+          "token": "f77601b2d803453fb731b2e95660ac34",
+          "transport": "namespace",
+          "unavailable": [
+            "increase_monitoring",
+            "isolate_simulated_target",
+            "restrict_access"
+          ]
+        },
+        "baseline_actions": [
+          "restrict_access",
+          "isolate_simulated_target",
+          "increase_monitoring"
+        ],
+        "baseline_policy": "PB-THREAT-HIGH",
+        "baseline_version": 1,
+        "benign_outcomes": [
+          "observed",
+          "observed",
+          "observed",
+          "observed",
+          "observed"
+        ],
+        "blocked_cases_tested": 3,
+        "candidate": {
+          "core_reached": false,
+          "destination": "core",
+          "http_status": 423,
+          "inspected": false,
+          "receipt": null,
+          "token": "d1476c515a6f4f3094be003677029da2",
+          "transport": "namespace",
+          "unavailable": [
+            "increase_monitoring",
+            "isolate_simulated_target",
+            "restrict_access"
+          ]
+        },
+        "candidate_actions": [
+          "restrict_access",
+          "isolate_simulated_target",
+          "increase_monitoring",
+          "quarantine"
+        ],
+        "candidate_policy": "PB-ADAPT-DDOS",
+        "candidate_version": 2,
+        "outage_reproduced": true,
+        "regressions": []
+      },
+      "title": "Candidate validation shows evidence, benign regression and preserves versions",
+      "status": "PASSED",
+      "validation_status": "passed",
+      "bypass_retest_blocked": true,
+      "benign_cases_tested": 5,
+      "benign_false_positives": 0
+    },
+    "T8": {
+      "title": "Approved policy retests bypass and records rollback",
+      "status": "PASSED",
+      "activated_policy": "PB-ADAPT-DDOS",
+      "replayed_outcome": "blocked",
+      "rollback_status": "rolled_back"
+    },
+    "T9": {
+      "title": "MTD rotates external alias, preserves hidden stable identity and service continuity",
+      "status": "PASSED",
+      "old_alias": "ext-4fe6025f05aa4225",
+      "new_alias": "ext-738686b2b0c14966",
+      "stable_identity_hidden": true
+    },
+    "T10": {
+      "title": "Incident, policy and learning/audit reports export successfully",
+      "status": "PASSED",
+      "incidents_exported_json": 6,
+      "incidents_exported_csv_bytes": 2651,
+      "adaptive_bundle_exported": true
+    }
+  },
+  "profile_checks": [
+    {
+      "expected": "reconnaissance_scanning",
+      "active_prediction": "reconnaissance_scanning",
+      "active_match": true,
+      "diagnostic_prediction": "reconnaissance_scanning",
+      "scores_available": 8,
+      "scenario_id": "SCN-C978110FF68A",
+      "incident_id": "INC-DADE8F253315"
+    },
+    {
+      "expected": "brute_force",
+      "active_prediction": "unknown",
+      "active_match": false,
+      "diagnostic_prediction": "brute_force",
+      "scores_available": 8,
+      "scenario_id": "SCN-544B5F03B282",
+      "incident_id": "INC-BFF461110534"
+    },
+    {
+      "expected": "dos",
+      "active_prediction": "exploitation",
+      "active_match": false,
+      "diagnostic_prediction": "exploitation",
+      "scores_available": 8,
+      "scenario_id": "SCN-82684EB8EC4A",
+      "incident_id": "INC-FA393E359B8A"
+    },
+    {
+      "expected": "ddos",
+      "active_prediction": "ddos",
+      "active_match": true,
+      "diagnostic_prediction": "ddos",
+      "scores_available": 8,
+      "scenario_id": "SCN-082141F575B5",
+      "incident_id": "INC-B9B8DB10D5D9"
+    },
+    {
+      "expected": "web_attacks",
+      "active_prediction": "ddos",
+      "active_match": false,
+      "diagnostic_prediction": "ddos",
+      "scores_available": 8,
+      "scenario_id": "SCN-90C22C8150C8",
+      "incident_id": "INC-75BEE5D93CEE"
+    },
+    {
+      "expected": "botnet",
+      "active_prediction": "unknown",
+      "active_match": false,
+      "diagnostic_prediction": "botnet",
+      "scores_available": 8,
+      "scenario_id": "SCN-E007F7F3BB9E",
+      "incident_id": "INC-7EA26CAD440C"
+    },
+    {
+      "expected": "infiltration",
+      "active_prediction": "unknown",
+      "active_match": false,
+      "diagnostic_prediction": "unknown",
+      "scores_available": 8,
+      "scenario_id": "SCN-E8980FF10084",
+      "incident_id": "INC-BB00E5349E8D"
+    },
+    {
+      "expected": "exploitation",
+      "active_prediction": "exploitation",
+      "active_match": true,
+      "diagnostic_prediction": "exploitation",
+      "scores_available": 8,
+      "scenario_id": "SCN-87281FD806F0",
+      "incident_id": "INC-929F0E82AC7F"
+    }
+  ],
+  "scope": "T1-T10 use the DDoS demo. Profile comparisons are separate, training-derived examples."
+}

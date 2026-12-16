@@ -1,0 +1,94 @@
+{
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  },
+  "contract_version": "cic-aggregate-2",
+  "external_evaluation": {
+    "metrics": {
+      "accuracy": 0.8846102117998956,
+      "confusion_matrix": [
+        [
+          164431,
+          21418
+        ],
+        [
+          31,
+          3
+        ]
+      ],
+      "f1": 0.00027965509205313445,
+      "precision": 0.0001400494841510667,
+      "recall": 0.08823529411764706,
+      "rows": 185883
+    },
+    "removed": 17,
+    "sha256": "6BCDA3857C2504676034E3EA57762D38393CC734CB377A726BD5CB153961B1B5"
+  },
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second",
+    "fwd_pkt_len_max",
+    "fwd_pkt_len_std",
+    "bwd_pkt_len_max",
+    "bwd_pkt_len_std",
+    "flow_iat_std",
+    "fwd_iat_mean",
+    "bwd_iat_mean",
+    "pkt_len_std",
+    "fwd_header_len",
+    "bwd_header_len",
+    "active_mean",
+    "idle_mean",
+    "fin_flag_cnt",
+    "syn_flag_cnt",
+    "psh_flag_cnt",
+    "ack_flag_cnt"
+  ],
+  "test_metrics": {
+    "accuracy": 0.7904956798544793,
+    "confusion_matrix": [
+      [
+        33752,
+        119
+      ],
+      [
+        9095,
+        1014
+      ]
+    ],
+    "f1": 0.18039494751823518,
+    "precision": 0.8949691085613416,
+    "recall": 0.10030665743396973,
+    "rows": 43980
+  },
+  "threshold": 0.8,
+  "training_sha256": "B0534C5D7D8B41E03DF71C6966C995D116A8ED28E61F377C8B14CDF5D28F4EDF",
+  "validation_metrics": {
+    "accuracy": 0.7900864029104139,
+    "confusion_matrix": [
+      [
+        33730,
+        141
+      ],
+      [
+        9091,
+        1018
+      ]
+    ],
+    "f1": 0.18068867589634363,
+    "precision": 0.8783433994823123,
+    "recall": 0.10070234444554357,
+    "rows": 43980
+  },
+  "version": "lab-aggregate-v2"
+}

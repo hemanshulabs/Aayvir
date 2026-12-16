@@ -1,0 +1,43 @@
+{
+  "checked_at": "2026-12-13T11:59:24.081700+00:00",
+  "captures": [
+    {
+      "path": "data/raw/cse-cic-ids2018/Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv",
+      "bytes": 375945899,
+      "sha256": "fa2947a8256d81ee9103ae16139d62d0e17aa23e696ee80d9e76fb51c01c9c4b",
+      "publisher_etag": "eb1dc2ec76efe09c8995f28bfa4c8656-23",
+      "publisher_object": "https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv",
+      "download": "https://www.kaggle.com/datasets/solarmainframe/ids-intrusion-csv"
+    },
+    {
+      "path": "data/raw/cse-cic-ids2018/Friday-23-02-2018_TrafficForML_CICFlowMeter.csv",
+      "bytes": 382840456,
+      "sha256": "d0a7f5059d9823b6e9b392b759e306481a3502d190dea7a1b5502ae079ea069b",
+      "publisher_etag": "472d63fb3c1285ce2f1e25617ba8cba5-23",
+      "publisher_object": "https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Friday-23-02-2018_TrafficForML_CICFlowMeter.csv",
+      "download": "https://www.kaggle.com/datasets/solarmainframe/ids-intrusion-csv"
+    },
+    {
+      "path": "data/raw/cse-cic-ids2018/Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv",
+      "bytes": 209249758,
+      "sha256": "f15e2a12304446058a0186c8ad67de2bd15735a9ba5c70c9a1f4c4242ab06771",
+      "publisher_etag": "af10d2362a17be6331cfc6d1ce2474f2-13",
+      "publisher_object": "https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Wednesday-28-02-2018_TrafficForML_CICFlowMeter.csv",
+      "download": "https://www.kaggle.com/datasets/solarmainframe/ids-intrusion-csv"
+    },
+    {
+      "path": "data/raw/cse-cic-ids2018/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+      "bytes": 352368373,
+      "sha256": "d96f38e7496aba83475031e6fb8c6fdf1abf6aa1b71325a917798f3c7de93de1",
+      "publisher_etag": "2cef2d9c87fc74df84d7424f6949f1b3-22",
+      "publisher_object": "https://cse-cic-ids2018.s3.ca-central-1.amazonaws.com/Processed%20Traffic%20Data%20for%20ML%20Algorithms/Friday-02-03-2018_TrafficForML_CICFlowMeter.csv",
+      "download": "https://www.kaggle.com/datasets/solarmainframe/ids-intrusion-csv"
+    },
+    {
+      "path": "data/raw/CTU-13/capture20110816-2.binetflow.2format",
+      "bytes": 28202650,
+      "sha256": "8cc97aaea02190817675ba55eb924eeb7958986790f09f46650d8a360f5723cb",
+      "publisher_object": "https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-48/capture20110816-2.binetflow.2format"
+    }
+  ]
+}

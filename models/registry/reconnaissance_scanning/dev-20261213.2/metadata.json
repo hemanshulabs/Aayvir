@@ -1,0 +1,204 @@
+{
+  "algorithm": "flow_features_hist_gradient_boosting",
+  "benchmark_candidates": [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest",
+    "hist_gradient_boosting"
+  ],
+  "benchmark_results": {
+    "decision_tree": {
+      "threshold": 0.5,
+      "validation_metrics": {
+        "accuracy": 0.9809625668449198,
+        "confusion_matrix": [
+          [
+            8116,
+            161
+          ],
+          [
+            17,
+            1056
+          ]
+        ],
+        "f1": 0.9222707423580786,
+        "precision": 0.8677074774034511,
+        "recall": 0.9841565703634669,
+        "rows": 9350
+      }
+    },
+    "hist_gradient_boosting": {
+      "threshold": 0.9,
+      "validation_metrics": {
+        "accuracy": 0.9863101604278075,
+        "confusion_matrix": [
+          [
+            8208,
+            69
+          ],
+          [
+            59,
+            1014
+          ]
+        ],
+        "f1": 0.9406307977736549,
+        "precision": 0.9362880886426593,
+        "recall": 0.9450139794967382,
+        "rows": 9350
+      }
+    },
+    "logistic_regression": {
+      "threshold": 0.5,
+      "validation_metrics": {
+        "accuracy": 0.7191443850267379,
+        "confusion_matrix": [
+          [
+            5659,
+            2618
+          ],
+          [
+            8,
+            1065
+          ]
+        ],
+        "f1": 0.44785534062237176,
+        "precision": 0.2891664404018463,
+        "recall": 0.9925442684063374,
+        "rows": 9350
+      }
+    },
+    "random_forest": {
+      "threshold": 0.5,
+      "validation_metrics": {
+        "accuracy": 0.9631016042780749,
+        "confusion_matrix": [
+          [
+            7955,
+            322
+          ],
+          [
+            23,
+            1050
+          ]
+        ],
+        "f1": 0.8588957055214724,
+        "precision": 0.7653061224489796,
+        "recall": 0.97856477166822,
+        "rows": 9350
+      }
+    }
+  },
+  "benign_augmentation": {
+    "dataset_id": "cic_ids2017",
+    "rows_added_to_train": 5000,
+    "source_file": "data/raw/MachineLearningCSV/MachineLearningCVE/Monday-WorkingHours.pcap_ISCX.csv",
+    "source_sha256": "852C4BEB34EDA186F32561FA79DF7A0747E92E1A6535B01270820DD9FFE17F34"
+  },
+  "contract_version": "1.0.0",
+  "dataset_id": "unsw_nb15",
+  "development_only": true,
+  "external_evaluation": {
+    "contracted_overlap_removed": 1532,
+    "dataset_id": "unsw_nb15",
+    "metrics": {
+      "accuracy": 0.9815677891859691,
+      "confusion_matrix": [
+        [
+          26232,
+          406
+        ],
+        [
+          120,
+          1779
+        ]
+      ],
+      "f1": 0.8712047012732616,
+      "precision": 0.814187643020595,
+      "recall": 0.9368088467614534,
+      "rows": 28537
+    },
+    "preparation": {
+      "duplicate_rows_removed": 10427,
+      "invalid_rows_removed": 0,
+      "other_family_rows_removed": 15221,
+      "output_rows": 30069,
+      "source_rows": 82332,
+      "unsupported_rows_removed": 26615
+    },
+    "source_file": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_testing-set.csv",
+    "source_sha256": "734FE6642EDF758F7C94D7D9149426B49D202FE8E7BF0BEF47392489C3C0A559"
+  },
+  "family": "reconnaissance_scanning",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "imbalance_handling": "class_weight_balanced_on_training_estimator_only",
+  "preparation": {
+    "duplicate_rows_removed": 19744,
+    "invalid_rows_removed": 0,
+    "other_family_rows_removed": 45657,
+    "output_rows": 46747,
+    "source_rows": 175341,
+    "unsupported_rows_removed": 63193
+  },
+  "random_seed": 42,
+  "selected_algorithm": "hist_gradient_boosting",
+  "selection_rule": {
+    "primary_metric": "validation_f1",
+    "simplicity_tolerance": 0.001,
+    "tie_breaker": "prefer_simplest_candidate_within_tolerance_then_precision"
+  },
+  "source_file": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+  "source_provenance_verified": false,
+  "source_sha256": "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA",
+  "split_rows": {
+    "test": 9350,
+    "train": 28047,
+    "validation": 9350
+  },
+  "test_metrics": {
+    "accuracy": 0.9862032085561497,
+    "confusion_matrix": [
+      [
+        8210,
+        67
+      ],
+      [
+        62,
+        1011
+      ]
+    ],
+    "f1": 0.9400278940027894,
+    "precision": 0.937847866419295,
+    "recall": 0.9422180801491147,
+    "rows": 9350
+  },
+  "test_size": 0.2,
+  "threshold": 0.9,
+  "trained_at": "2026-12-13T12:44:20.920592+00:00",
+  "validation_metrics": {
+    "accuracy": 0.9863101604278075,
+    "confusion_matrix": [
+      [
+        8208,
+        69
+      ],
+      [
+        59,
+        1014
+      ]
+    ],
+    "f1": 0.9406307977736549,
+    "precision": 0.9362880886426593,
+    "recall": 0.9450139794967382,
+    "rows": 9350
+  },
+  "validation_size": 0.2,
+  "version": "dev-20261213.2"
+}

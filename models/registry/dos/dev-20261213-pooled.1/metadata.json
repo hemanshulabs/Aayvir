@@ -1,0 +1,198 @@
+{
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  },
+  "checked_at": "2026-12-13T11:56:34.188211+00:00",
+  "contract_version": "1.0.0",
+  "development_only": true,
+  "development_sources": [
+    {
+      "dataset": "cic_ids2017",
+      "path": "data/raw/MachineLearningCSV/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv",
+      "prepared_rows": 502388,
+      "sha256": "893C27DC968BF7A8ADEF1689F90BE55CA4A4DC3088FB63D6FF247AC56856DF2A"
+    },
+    {
+      "dataset": "unsw_nb15",
+      "path": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+      "prepared_rows": 44128,
+      "sha256": "BEC7DD5EC88DC2A0CCC7A07879D338395ED7421750F675FD0339E07DFE0648FA"
+    },
+    {
+      "dataset": "ton_iot_network",
+      "path": "data/raw/ton-iot/train_test_network.kaggle.csv",
+      "prepared_rows": 29176,
+      "sha256": "26DDC513552DE36DE6428B2E578EFAED2B57504C716DFBA847CC0109A64E1974"
+    }
+  ],
+  "external_evaluation": {
+    "class_rows": {
+      "0": 642794,
+      "1": 50397
+    },
+    "dataset": "cse_cic_ids2018",
+    "metrics": {
+      "accuracy": 0.831987143514558,
+      "confusion_matrix": [
+        [
+          555758,
+          87036
+        ],
+        [
+          29429,
+          20968
+        ]
+      ],
+      "f1": 0.26474580337245346,
+      "precision": 0.19414095774230583,
+      "recall": 0.4160565113002758,
+      "rows": 693191
+    },
+    "path": "data/raw/cse-cic-ids2018/Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv",
+    "prepared_rows": 693403,
+    "removed_feature_overlaps": 212,
+    "sha256": "FA2947A8256D81EE9103AE16139D62D0E17AA23E696EE80D9E76FB51C01C9C4B"
+  },
+  "family": "dos",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "selected_algorithm": "hist_gradient_boosting",
+  "test_metrics": {
+    "f1": 0.004311893639956881,
+    "precision": 0.11009541360037826
+  },
+  "validation_folds": {
+    "hist_gradient_boosting": [
+      {
+        "accuracy": 0.3724099491395527,
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv",
+        "confusion_matrix": [
+          [
+            168920,
+            146804
+          ],
+          [
+            168469,
+            18162
+          ]
+        ],
+        "f1": 0.10331146170189165,
+        "precision": 0.11009541360037826,
+        "recall": 0.09731502269183576,
+        "removed_feature_overlaps": 33,
+        "rows": 502355
+      },
+      {
+        "accuracy": 0.9372054024655547,
+        "capture": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+        "confusion_matrix": [
+          [
+            41351,
+            33
+          ],
+          [
+            2738,
+            6
+          ]
+        ],
+        "f1": 0.004311893639956881,
+        "precision": 0.15384615384615385,
+        "recall": 0.002186588921282799,
+        "removed_feature_overlaps": 0,
+        "rows": 44128
+      },
+      {
+        "accuracy": 0.4838067791958282,
+        "capture": "data/raw/ton-iot/train_test_network.kaggle.csv",
+        "confusion_matrix": [
+          [
+            11877,
+            11008
+          ],
+          [
+            4038,
+            2225
+          ]
+        ],
+        "f1": 0.22825194911776775,
+        "precision": 0.16814025542205094,
+        "recall": 0.355261057001437,
+        "removed_feature_overlaps": 28,
+        "rows": 29148
+      }
+    ],
+    "logistic_regression": [
+      {
+        "accuracy": 0.5261717311463009,
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Wednesday-workingHours.pcap_ISCX.csv",
+        "confusion_matrix": [
+          [
+            204578,
+            111146
+          ],
+          [
+            126884,
+            59747
+          ]
+        ],
+        "f1": 0.33422651346483034,
+        "precision": 0.34961642665293485,
+        "recall": 0.32013438281957446,
+        "removed_feature_overlaps": 33,
+        "rows": 502355
+      },
+      {
+        "accuracy": 0.9335569253081943,
+        "capture": "data/raw/OneDrive_1_30-09-2026/UNSW_NB15_training-set.csv",
+        "confusion_matrix": [
+          [
+            41196,
+            188
+          ],
+          [
+            2744,
+            0
+          ]
+        ],
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "removed_feature_overlaps": 0,
+        "rows": 44128
+      },
+      {
+        "accuracy": 0.33563194730341706,
+        "capture": "data/raw/ton-iot/train_test_network.kaggle.csv",
+        "confusion_matrix": [
+          [
+            8736,
+            14149
+          ],
+          [
+            5216,
+            1047
+          ]
+        ],
+        "f1": 0.09758143436320425,
+        "precision": 0.06889971045011845,
+        "recall": 0.16717228165415934,
+        "removed_feature_overlaps": 28,
+        "rows": 29148
+      }
+    ]
+  },
+  "version": "dev-20261213-pooled.1"
+}

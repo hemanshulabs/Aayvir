@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-13T12:04:47.971598+00:00",
+  "kernel_release": "6.18.58.1-microsoft-standard-WSL2",
+  "interfaces": [
+    "lo"
+  ],
+  "default_routes": [],
+  "loopback_bind_succeeded": true,
+  "http_smoke": {
+    "api_mode": "simulation-only",
+    "detected_family": "ddos",
+    "stored_incident": true
+  },
+  "simulation_checks_passed": 10,
+  "simulation_checks_total": 10,
+  "scope": "Loopback-isolated feature-level simulation"
+}

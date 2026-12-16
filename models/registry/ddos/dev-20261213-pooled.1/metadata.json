@@ -1,0 +1,198 @@
+{
+  "activation": {
+    "accepted": false,
+    "reasons": [
+      "internal precision below threshold",
+      "internal F1 below threshold",
+      "external precision below threshold",
+      "external F1 below threshold"
+    ]
+  },
+  "checked_at": "2026-12-13T11:53:46.022597+00:00",
+  "contract_version": "1.0.0",
+  "development_only": true,
+  "development_sources": [
+    {
+      "dataset": "cic_ids2017",
+      "path": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "prepared_rows": 209323,
+      "sha256": "6FF1580F5F81C0AE28A26F7631721018577F5F7C5E0FEAC28B795FCFE7B411EE"
+    },
+    {
+      "dataset": "cse_cic_ids2018",
+      "path": "data/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+      "prepared_rows": 345039,
+      "sha256": "A5F4A1C2689E0AA6566C03A58466DE9C407C0BE0CBD3CC69306544026611BE04"
+    },
+    {
+      "dataset": "ton_iot_network",
+      "path": "data/raw/ton-iot/train_test_network.kaggle.csv",
+      "prepared_rows": 34760,
+      "sha256": "26DDC513552DE36DE6428B2E578EFAED2B57504C716DFBA847CC0109A64E1974"
+    }
+  ],
+  "external_evaluation": {
+    "class_rows": {
+      "0": 3859,
+      "1": 970
+    },
+    "dataset": "cic_ddos2019_portmap",
+    "metrics": {
+      "accuracy": 0.4048457237523297,
+      "confusion_matrix": [
+        [
+          1853,
+          2006
+        ],
+        [
+          868,
+          102
+        ]
+      ],
+      "f1": 0.06627680311890838,
+      "precision": 0.04838709677419355,
+      "recall": 0.10515463917525773,
+      "rows": 4829
+    },
+    "path": "data/raw/CIC-DDoS2019/03-11-Portmap.csv",
+    "prepared_rows": 4859,
+    "removed_feature_overlaps": 30,
+    "sha256": "D0148DA21F3C645B32B21B59386721EDDD497A16E3DE4E2950391E575FCA2E28"
+  },
+  "family": "ddos",
+  "feature_order": [
+    "duration_seconds",
+    "source_packets",
+    "destination_packets",
+    "source_bytes",
+    "destination_bytes",
+    "packets_per_second",
+    "bytes_per_second"
+  ],
+  "selected_algorithm": "logistic_regression",
+  "test_metrics": {
+    "f1": 0.021528269362743775,
+    "precision": 0.0344201959462962
+  },
+  "validation_folds": {
+    "hist_gradient_boosting": [
+      {
+        "accuracy": 0.6113098573337357,
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "confusion_matrix": [
+          [
+            47680,
+            33943
+          ],
+          [
+            47219,
+            79967
+          ]
+        ],
+        "f1": 0.66336231210804,
+        "precision": 0.7020191379158985,
+        "recall": 0.6287405846555438,
+        "removed_feature_overlaps": 514,
+        "rows": 208809
+      },
+      {
+        "accuracy": 0.48153544735505405,
+        "capture": "data/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+        "confusion_matrix": [
+          [
+            165901,
+            205
+          ],
+          [
+            178419,
+            0
+          ]
+        ],
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "removed_feature_overlaps": 514,
+        "rows": 344525
+      },
+      {
+        "accuracy": 0.6435147888134423,
+        "capture": "data/raw/ton-iot/train_test_network.kaggle.csv",
+        "confusion_matrix": [
+          [
+            22269,
+            616
+          ],
+          [
+            11774,
+            97
+          ]
+        ],
+        "f1": 0.015416401780038143,
+        "precision": 0.13604488078541374,
+        "recall": 0.00817117344789824,
+        "removed_feature_overlaps": 4,
+        "rows": 34756
+      }
+    ],
+    "logistic_regression": [
+      {
+        "accuracy": 0.1328199455004334,
+        "capture": "data/raw/MachineLearningCSV/MachineLearningCVE/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "confusion_matrix": [
+          [
+            25742,
+            55881
+          ],
+          [
+            125194,
+            1992
+          ]
+        ],
+        "f1": 0.021528269362743775,
+        "precision": 0.0344201959462962,
+        "recall": 0.015662101174657588,
+        "removed_feature_overlaps": 514,
+        "rows": 208809
+      },
+      {
+        "accuracy": 0.5769363616573543,
+        "capture": "data/Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv",
+        "confusion_matrix": [
+          [
+            164154,
+            1952
+          ],
+          [
+            143804,
+            34615
+          ]
+        ],
+        "f1": 0.32202096880727116,
+        "precision": 0.9466185358383242,
+        "recall": 0.19400960660019392,
+        "removed_feature_overlaps": 514,
+        "rows": 344525
+      },
+      {
+        "accuracy": 0.3826389688111405,
+        "capture": "data/raw/ton-iot/train_test_network.kaggle.csv",
+        "confusion_matrix": [
+          [
+            5066,
+            17819
+          ],
+          [
+            3638,
+            8233
+          ]
+        ],
+        "f1": 0.43419560688764075,
+        "precision": 0.3160218025487487,
+        "recall": 0.6935388762530537,
+        "removed_feature_overlaps": 4,
+        "rows": 34756
+      }
+    ]
+  },
+  "version": "dev-20261213-pooled.1"
+}
