@@ -298,7 +298,7 @@ def operator_portal() -> HTMLResponse:
     return HTMLResponse(get_portal_html())
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health() -> dict[str, Any]:
     """Health check reflecting runtime mode and emergency stop status."""
     status = emergency_stop_manager.get_status()

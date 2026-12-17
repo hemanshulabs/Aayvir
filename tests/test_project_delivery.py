@@ -480,3 +480,14 @@ def test_dual_zone_honeypot_isolates_internal_vault_and_auto_learns(lab, fixture
     assert status["summary"]["honeypot_trapped_count"] == 3
     assert status["summary"]["internal_authorized_count"] == 1
     assert status["summary"]["auto_learned_from_traps"] == 1
+
+
+def test_health_supports_get_and_head(lab):
+    client, _ = lab
+    get_res = client.get("/health")
+    assert get_res.status_code == 200
+    assert get_res.json()["status"] == "ok"
+
+    head_res = client.head("/health")
+    assert head_res.status_code == 200
+    assert head_res.text == ""
